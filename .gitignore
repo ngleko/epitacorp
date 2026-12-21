@@ -1,0 +1,34 @@
+# Secrets : jamais dans ce dépôt, même chiffrés (ils vivent dans le dépôt privé epitacorp-secrets)
+.env
+.env.*
+*.vault
+vault.yml
+!vault.example.yml
+.vault_pass*
+.vault-pass*
+IDENTIFIANTS*
+*.p12
+*.pfx
+*.key
+*.pem
+!**/certs/racine*.pem
+*_creds*
+*-Recovery-Codes*
+outils/qr-totp*
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Python, éditeurs, système
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+*.swp
+.DS_Store

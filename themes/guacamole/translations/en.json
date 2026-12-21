@@ -1,0 +1,12 @@
+{
+  "APP": { "NAME": "EpitaCorp Bastion" },
+  "LOGIN": { "ERROR_TOO_MANY_ATTEMPTS": "Too many failed attempts. Try again in a few minutes." },
+  "TOTP": {
+    "INFO_ENROLL_REQUIRED": "Two-factor authentication is required.",
+    "HELP_ENROLL_BARCODE": "Scan this QR code with your authenticator app.",
+    "HELP_ENROLL_VERIFY": "Enter the {DIGITS}-digit code shown after scanning the QR code.",
+    "FIELD_PLACEHOLDER_CODE": "Authentication code",
+    "INFO_CODE_REQUIRED": "Enter the code from your authenticator app.",
+    "INFO_VERIFICATION_FAILED": "Incorrect code. Try again."
+  }
+}

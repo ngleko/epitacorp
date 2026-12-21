@@ -1,0 +1,12 @@
+{
+  "APP": { "NAME": "Bastion EpitaCorp" },
+  "LOGIN": { "ERROR_TOO_MANY_ATTEMPTS": "Trop de tentatives échouées. Réessayez dans quelques minutes." },
+  "TOTP": {
+    "INFO_ENROLL_REQUIRED": "La double authentification est requise.",
+    "HELP_ENROLL_BARCODE": "Scannez ce QR code avec votre application d'authentification.",
+    "HELP_ENROLL_VERIFY": "Saisissez le code à {DIGITS} chiffres affiché après avoir scanné le QR code.",
+    "FIELD_PLACEHOLDER_CODE": "Code d'authentification",
+    "INFO_CODE_REQUIRED": "Saisissez le code de votre application d'authentification.",
+    "INFO_VERIFICATION_FAILED": "Code incorrect. Réessayez."
+  }
+}

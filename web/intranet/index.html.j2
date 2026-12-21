@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr" data-domaine-mail="{{ domaine_mail }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intranet — EpitaCorp</title>
+<meta name="description" content="Intranet des collaborateurs EpitaCorp">
+<meta name="theme-color" content="#060912">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/polices/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/epitacorp-orbite.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="evitement" href="#outils" data-i18n="evitement">Aller aux outils</a>
+
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="nav__logo" href="#haut" aria-label="EpitaCorp"><img src="/logo.svg" alt="EpitaCorp" width="190" height="38"></a>
+    <nav class="nav__liens" aria-label="Sections">
+      <a href="#outils" data-i18n="nav_outils">Outils</a>
+      <a href="#pratique" data-i18n="nav_pratique">Pratique</a>
+      <a href="#admin" data-i18n="nav_admin">Administration</a>
+    </nav>
+    <div class="nav__droite">
+      <div class="langue" role="group" aria-label="Langue / Language">
+        <button type="button" data-langue="fr" aria-pressed="true" lang="fr">FR</button>
+        <button type="button" data-langue="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="btn btn--contour btn--petit" href="https://glpi.{{ domaine }}/"><span data-i18n="nav_support">Support</span> <span class="fleche-diag" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="haut">
+  <canvas class="hero__toile" id="toile" aria-hidden="true"></canvas>
+  <div class="hero__voile" aria-hidden="true"></div>
+  <div class="hero__contenu">
+    <p class="badge"><span class="badge__point" aria-hidden="true"></span><span id="badge" data-i18n="badge">Intranet des collaborateurs</span></p>
+    <h1 class="hero__titre">
+      <span class="ligne-titre" data-i18n="titre_1">Tous vos outils,</span>
+      <span class="ligne-titre degrade" data-i18n="titre_2">au même endroit.</span>
+    </h1>
+    <p class="hero__texte" data-i18n="hero_texte">Bureau d'études au service de l'industrie tech. Un seul compte, une connexion sécurisée, tous les services de l'entreprise.</p>
+    <div class="hero__actions">
+      <a class="btn btn--plein" href="#outils"><span data-i18n="cta_outils">Accéder aux outils</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--contour" href="https://glpi.{{ domaine }}/" data-i18n="cta_aide">Demander de l'aide</a>
+    </div>
+  </div>
+  <div class="hero__pied">
+    <a class="mono hero__defiler" href="#outils"><span aria-hidden="true">↓</span> <span data-i18n="defiler">Défiler</span></a>
+    <p class="mono hero__legende"><span aria-hidden="true">○</span> <span data-i18n="legende">Fig. 01 — Réseau EpitaCorp</span></p>
+  </div>
+</section>
+
+<section class="section" id="outils">
+  <div class="conteneur">
+    <header class="section__tete revele">
+      <p class="mono surtitre">01 — <span data-i18n="sur_outils">Applications</span></p>
+      <h2 data-i18n="h_outils">Vos outils</h2>
+      <div class="recherche">
+        <label class="visuel-cache" for="filtre" data-i18n="rechercher">Rechercher un outil</label>
+        <input id="filtre" type="search" placeholder="ERP, e-mail, coffre-fort…" data-i18n-ph="rechercher_ph" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+    </header>
+    <ol class="grille" id="liste">
+      <li class="carte revele" data-mots="erp crm facturation achats clients devis odoo invoicing"><a href="https://erp.{{ domaine }}/"><span class="mono carte__num">01</span><h3>ERP / CRM</h3><p data-i18n="d_erp">Clients, devis, achats et facturation.</p><code>erp.{{ domaine }}</code><span class="carte__fleche" aria-hidden="true">↗</span></a></li>
+      <li class="carte revele" data-mots="e-mail email courriel webmail messagerie mail"><a href="https://webmail.{{ domaine }}/"><span class="mono carte__num">02</span><h3 data-i18n="t_mail">E-mail</h3><p data-i18n="d_mail">Messagerie de l'entreprise.</p><code>webmail.{{ domaine }}</code><span class="carte__fleche" aria-hidden="true">↗</span></a></li>
+      <li class="carte revele" data-mots="messagerie instantanée chat discussions équipe element matrix team"><a href="https://chat.{{ domaine }}/"><span class="mono carte__num">03</span><h3 data-i18n="t_chat">Messagerie instantanée</h3><p data-i18n="d_chat">Discussions d'équipe et salons projets.</p><code>chat.{{ domaine }}</code><span class="carte__fleche" aria-hidden="true">↗</span></a></li>
+      <li class="carte revele" data-mots="assistant ia intelligence artificielle llm ai"><a href="https://ia.{{ domaine }}/"><span class="mono carte__num">04</span><h3 data-i18n="t_ia">Assistant IA</h3><p data-i18n="d_ia">Assistant interne, hébergé dans l'entreprise.</p><code>ia.{{ domaine }}</code><span class="carte__fleche" aria-hidden="true">↗</span></a></li>
+      <li class="carte revele" data-mots="git gitlab code projets versionnés forge"><a href="https://git.{{ domaine }}/"><span class="mono carte__num">05</span><h3 data-i18n="t_git">Forge Git</h3><p data-i18n="d_git">Code et projets versionnés.</p><code>git.{{ domaine }}</code><span class="carte__fleche" aria-hidden="true">↗</span></a></li>
+      <li class="carte revele" data-mots="coffre-fort mots de passe vault bitwarden password"><a href="https://vault.{{ domaine }}/"><span class="mono carte__num">06</span><h3 data-i18n="t_vault">Coffre-fort</h3><p data-i18n="d_vault">Mots de passe personnels et partagés.</p><code>vault.{{ domaine }}</code><span class="carte__fleche" aria-hidden="true">↗</span></a></li>
+      <li class="carte revele" data-mots="support informatique glpi demandes incidents ticket aide help"><a href="https://glpi.{{ domaine }}/"><span class="mono carte__num">07</span><h3 data-i18n="t_glpi">Support informatique</h3><p data-i18n="d_glpi">Demandes et incidents.</p><code>glpi.{{ domaine }}</code><span class="carte__fleche" aria-hidden="true">↗</span></a></li>
+      <li class="carte revele" data-mots="fichiers dossiers partagés partage nas files"><a href="#pratique"><span class="mono carte__num">08</span><h3 data-i18n="t_fichiers">Fichiers</h3><p data-i18n="d_fichiers">Dossiers des services et partage commun.</p><code>fichiers.{{ domaine }}</code><span class="carte__fleche" aria-hidden="true">↓</span></a></li>
+      <li class="carte revele" data-mots="état des services disponibilité status"><a href="https://status.{{ domaine }}/"><span class="mono carte__num">09</span><h3 data-i18n="t_status">État des services</h3><p data-i18n="d_status">Disponibilité en temps réel.</p><code>status.{{ domaine }}</code><span class="carte__fleche" aria-hidden="true">↗</span></a></li>
+    </ol>
+    <p class="liste__vide" id="vide" hidden data-i18n="vide">Aucun outil ne correspond à cette recherche.</p>
+  </div>
+</section>
+
+<section class="section section--alt" id="pratique">
+  <div class="conteneur">
+    <header class="section__tete revele">
+      <p class="mono surtitre">02 — <span data-i18n="sur_pratique">Au quotidien</span></p>
+      <h2 data-i18n="h_pratique">Pratique</h2>
+    </header>
+    <div class="pratique">
+      <article class="bloc revele" id="messagerie">
+        <h3 data-i18n="t_mail">E-mail</h3>
+        <dl class="serveurs">
+          <div><dt data-i18n="imap">Réception (IMAP)</dt><dd><code>mail.{{ domaine }}</code> · 993 · SSL/TLS</dd></div>
+          <div><dt data-i18n="smtp">Envoi (SMTP)</dt><dd><code>mail.{{ domaine }}</code> · 587 · STARTTLS</dd></div>
+        </dl>
+        <p class="bloc__note" data-i18n="mail_id">Identifiant : prénom.nom@{{ domaine_mail }}</p>
+        <button class="copier" type="button" data-copie="mail.{{ domaine }}" data-i18n="copier_serveur">Copier le serveur</button>
+      </article>
+      <article class="bloc revele" id="fichiers">
+        <h3 data-i18n="t_fichiers">Fichiers</h3>
+        <ul class="chemins">
+          <li><span data-i18n="f_services">Dossiers des services</span><code>\\fichiers.{{ domaine }}</code><button class="copier" type="button" data-copie="\\fichiers.{{ domaine }}" data-i18n="copier">Copier</button></li>
+          <li><span data-i18n="f_commun">Partage commun</span><code>\\nas.{{ domaine }}\Partage</code><button class="copier" type="button" data-copie="\\nas.{{ domaine }}\Partage" data-i18n="copier">Copier</button></li>
+        </ul>
+      </article>
+      <article class="bloc revele" id="teletravail">
+        <h3 data-i18n="t_teletravail">Télétravail</h3>
+        <p data-i18n="vpn_texte">Client NetBird, serveur :</p>
+        <p><code class="long">{{ vpn_url }}</code></p>
+        <button class="copier" type="button" data-copie="{{ vpn_url }}" data-i18n="copier">Copier</button>
+      </article>
+      <article class="bloc bloc--large revele" id="certificat">
+        <div class="bloc__tete">
+          <h3 data-i18n="t_cert">Certificat de l'entreprise</h3>
+          <a class="btn btn--contour btn--petit" href="/epitacorp-root-ca.crt" download data-i18n="cert_dl">Télécharger</a>
+        </div>
+        <p class="mono empreinte">SHA-256 <code>{{ ca_empreinte_sha256 }}</code></p>
+        <div class="onglets" role="tablist" aria-label="Système">
+          <button role="tab" aria-selected="true" aria-controls="os-win" id="t-win" type="button">Windows</button>
+          <button role="tab" aria-selected="false" aria-controls="os-ff" id="t-ff" type="button">Firefox</button>
+          <button role="tab" aria-selected="false" aria-controls="os-lin" id="t-lin" type="button">Linux</button>
+        </div>
+        <div class="panneau" role="tabpanel" id="os-win" aria-labelledby="t-win"><p data-i18n="cert_win">Ouvrir le fichier → Installer le certificat → Ordinateur local → Autorités de certification racines de confiance.</p></div>
+        <div class="panneau" role="tabpanel" id="os-ff" aria-labelledby="t-ff" hidden><p data-i18n="cert_ff">Paramètres → Vie privée et sécurité → Afficher les certificats → Autorités → Importer.</p></div>
+        <div class="panneau" role="tabpanel" id="os-lin" aria-labelledby="t-lin" hidden><p><code>sudo cp epitacorp-root-ca.crt /usr/local/share/ca-certificates/ &amp;&amp; sudo update-ca-certificates</code></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="admin">
+  <div class="conteneur">
+    <header class="section__tete revele">
+      <p class="mono surtitre">03 — <span data-i18n="sur_admin">Équipe informatique</span></p>
+      <h2 data-i18n="h_admin">Administration</h2>
+    </header>
+    <div class="admin">
+      <a class="lien-admin revele" href="https://guacamole.{{ domaine }}/"><span data-i18n="a_bastion">Bastion</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+      <a class="lien-admin revele" href="https://monitoring.{{ domaine }}/"><span data-i18n="a_supervision">Supervision</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+      <a class="lien-admin revele" href="https://siem.{{ domaine }}/"><span>SIEM</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+      <a class="lien-admin revele" href="https://pbs.{{ domaine }}:8007/"><span data-i18n="a_sauvegardes">Sauvegardes</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+      <a class="lien-admin revele" href="https://nas.{{ domaine }}/"><span>NAS</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+      <a class="lien-admin revele" href="https://core-iam-01.{{ domaine }}/admin/"><span data-i18n="a_sso">Identités (SSO)</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+      <a class="lien-admin revele" href="https://status.{{ domaine }}/dashboard"><span data-i18n="a_status">Page d'état</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+      <a class="lien-admin revele" href="{{ vpn_url }}/"><span>VPN</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+      <a class="lien-admin revele" href="https://pare-feu.{{ domaine }}/"><span data-i18n="a_fw">Pare-feu</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+      <a class="lien-admin revele" href="https://proxmox.{{ domaine }}:8006/"><span data-i18n="a_hv">Hyperviseur</span><span class="fleche-diag" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="aide revele">
+  <div class="conteneur aide__in">
+    <h2 data-i18n="h_aide">Besoin d'aide ?</h2>
+    <p data-i18n="aide_texte">Ouvrez une demande ou écrivez à helpdesk@{{ domaine_mail }}. Le support ne vous demandera jamais votre mot de passe.</p>
+    <a class="btn btn--plein" href="https://glpi.{{ domaine }}/"><span data-i18n="aide_btn">Ouvrir une demande</span> <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur pied__in">
+    <img src="/logo.svg" alt="EpitaCorp" width="150" height="30">
+    <p class="mono" data-i18n="pied">Bureau d'études · Industrie tech</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "guacamoleVersion": "1.6.0",
+  "name": "EpitaCorp",
+  "namespace": "epitacorp",
+  "css": ["epitacorp.css"],
+  "js": ["epitacorp-orbite.js", "epitacorp.js"],
+  "translations": ["translations/en.json", "translations/fr.json"],
+  "resources": {
+    "images/logo.svg": "image/svg+xml",
+    "fonts/space-grotesk.woff2": "font/woff2",
+    "fonts/ibm-plex-sans.woff2": "font/woff2",
+    "fonts/ibm-plex-mono.woff2": "font/woff2"
+  }
+}

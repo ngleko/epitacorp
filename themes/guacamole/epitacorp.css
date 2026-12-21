@@ -1,0 +1,56 @@
+/* EpitaCorp — habillage du bastion Guacamole 1.6 */
+@font-face { font-family: "Space Grotesk"; src: url("app/ext/epitacorp/fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("app/ext/epitacorp/fonts/ibm-plex-sans.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("app/ext/epitacorp/fonts/ibm-plex-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+body, input, button, select, textarea { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Space Grotesk", "IBM Plex Sans", sans-serif; letter-spacing: -.02em; }
+
+/* Interface après connexion : fond clair conservé, accents EpitaCorp */
+button, input[type=submit], input[type=button], a.button, .button {
+  background-color: #2B3A8C; border: 1px solid #2B3A8C; color: #fff; border-radius: 6px; box-shadow: none; text-shadow: none; font-weight: 600; }
+button:hover, input[type=submit]:hover, input[type=button]:hover, a.button:hover, .button:hover { background-color: #3B4FB8; border-color: #3B4FB8; }
+button.danger, a.button.danger { background-color: #C23B3B; border-color: #C23B3B; }
+a { color: #3B4FB8; }
+.header { border-bottom: 1px solid #E3E6F0; }
+.user-menu .menu-dropdown .menu-title { font-family: "Space Grotesk", sans-serif; }
+
+/* Écran de connexion : fond nuit, orbite, carte sombre */
+div.login-ui { background: #060912; color: #EEF1FA; overflow: hidden; isolation: isolate; }
+div.login-ui::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, #060912 0%, rgba(6, 9, 18, .75) 40%, rgba(6, 9, 18, 0) 70%), linear-gradient(0deg, #060912 0%, transparent 25%); }
+div.login-ui .ec-toile { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.login-ui .login-dialog-middle { text-align: left; padding-left: clamp(24px, 9vw, 160px); }
+.login-ui .login-dialog { position: relative; background: rgba(10, 15, 30, .86); border: 1px solid #1D2642; border-radius: 12px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .7);
+  backdrop-filter: blur(10px); padding: 44px 40px 36px; width: 420px; max-width: calc(100vw - 32px); color: #EEF1FA; animation: ec-entree .9s cubic-bezier(.2, .7, .2, 1) both; }
+.login-ui .login-dialog .logo { background: url("app/ext/epitacorp/images/logo.svg") no-repeat left center / contain; width: 200px; height: 40px; margin: 0 0 30px; }
+.login-ui .login-dialog .version { margin: 0 0 26px; text-align: left; }
+.login-ui .login-dialog .version .app-name { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem .9rem; border: 1px solid #2C3864; border-radius: 999px;
+  font: 500 11px/1 "IBM Plex Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: #A3ACC4; }
+.login-ui .login-dialog .version .app-name::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9DB2FF; }
+.login-ui .login-dialog .version .version-number { display: none; }
+.login-ui .login-dialog .login-fields .labeled-field { margin-bottom: 14px; }
+.login-ui .login-dialog .login-fields .field-header { color: #A3ACC4; font: 500 11px/1 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.login-ui .login-dialog .login-fields input { width: 100%; box-sizing: border-box; border: 1px solid #2C3864; border-radius: 6px; padding: 13px 14px; font-size: 16px; color: #EEF1FA !important; background: #0E1428 !important; }
+.login-ui .login-dialog .login-fields .field-header { z-index: 1; }
+.login-ui .login-dialog .login-fields input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #0E1428 inset !important; -webkit-text-fill-color: #EEF1FA !important; }
+.login-ui .login-dialog .login-fields input::placeholder { color: #6E7893; }
+.login-ui .login-dialog .login-fields input:focus { border-color: #8E98FF; outline: none; box-shadow: 0 0 0 4px rgba(110, 130, 255, .18); }
+.login-ui .login-dialog .buttons input[type=submit], .login-ui .login-dialog .buttons button { width: 100%; padding: 15px; font: 600 15px/1 "Space Grotesk", sans-serif; margin-top: 10px;
+  background: #9DB2FF; border-color: #9DB2FF; color: #060912; border-radius: 6px; transition: background-color .25s, box-shadow .25s; }
+.login-ui .login-dialog .buttons input[type=submit]:hover, .login-ui .login-dialog .buttons button:hover { background: #B4C6FF; border-color: #B4C6FF; box-shadow: 0 10px 34px -10px rgba(157, 178, 255, .7); }
+.login-ui p.login-error, .login-ui.error p.login-error { background: #0E1428; color: #EEF1FA; border: 1px solid #2C3864; border-left: 3px solid #F27272; border-radius: 6px; text-align: left; }
+.login-ui .login-dialog a { color: #9DB2FF; }
+
+/* Double authentification : QR code et code, sans détails techniques */
+.totp-details-header, .totp-details, .totp-show-details, .totp-hide-details { display: none !important; }
+.totp-enroll p, .login-ui .login-dialog p { font-size: 15px; line-height: 1.55; color: #A3ACC4; }
+.totp-qr-code { text-align: left; margin: 14px 0; }
+.totp-qr-code img { padding: 10px; border-radius: 10px; background: #fff; }
+.login-ui.continuation .login-dialog { width: 460px; }
+
+@keyframes ec-entree { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  .login-ui .login-dialog-middle { padding: 0 16px; text-align: center; }
+  .login-ui .login-dialog { text-align: left; margin-top: 30vh; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

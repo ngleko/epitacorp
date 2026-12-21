@@ -1,0 +1,4 @@
+// Lignes à modifier dans /etc/roundcube/epitacorp.inc.php (le reste du fichier est inchangé)
+$config['product_name'] = 'Messagerie EpitaCorp';
+$config['skin_logo'] = ['elastic:login' => 'plugins/epitacorp/logo-negatif.svg', 'elastic:*' => 'plugins/epitacorp/logo.svg', 'elastic:*[small]' => 'plugins/epitacorp/symbole.svg'];
+$config['plugins'] = ['archive', 'zipdownload', 'markasjunk', 'epitacorp'];

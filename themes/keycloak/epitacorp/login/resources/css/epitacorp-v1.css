@@ -1,0 +1,141 @@
+/* EpitaCorp — page de connexion (même langage que l'intranet : fond nuit, orbite animée, titre gras en dégradé) */
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --ec-nuit: #060912; --ec-nuit-2: #0A0F1E; --ec-surface: #0E1428; --ec-surface-2: #131B34; --ec-trait: #1D2642; --ec-trait-fort: #2C3864;
+  --ec-texte: #EEF1FA; --ec-texte-2: #A3ACC4; --ec-texte-3: #6E7893;
+  --ec-bleu-clair: #B4C6FF; --ec-bleu: #9DB2FF; --ec-pervenche: #8E98FF; --ec-violet: #7B62F0;
+  --ec-degrade: linear-gradient(95deg, #B4C6FF 0%, #8E98FF 55%, #7B62F0 100%);
+  --ec-danger: #F27272; --ec-alerte: #F2B45A;
+  --ec-ease: cubic-bezier(.2, .7, .2, 1);
+  --pf-v5-global--FontFamily--text: "IBM Plex Sans", system-ui, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --pf-v5-global--primary-color--100: var(--ec-bleu);
+  --pf-v5-global--primary-color--200: var(--ec-bleu-clair);
+  --pf-v5-global--link--Color: var(--ec-bleu);
+  --pf-v5-global--link--Color--hover: var(--ec-bleu-clair);
+  --pf-v5-global--Color--100: var(--ec-texte);
+  --pf-v5-global--Color--200: var(--ec-texte-2);
+  --pf-v5-global--BackgroundColor--100: var(--ec-surface);
+  --pf-v5-global--BorderColor--100: var(--ec-trait-fort);
+  --pf-v5-global--BorderRadius--sm: 6px;
+}
+html.login-pf, body#keycloak-bg { background: var(--ec-nuit) !important; background-image: none !important; color: var(--ec-texte);
+  font-family: "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--ec-pervenche); color: var(--ec-nuit); }
+.pf-v5-c-login { min-height: 100vh; padding: 0 !important; display: block; background: none; }
+.pf-v5-c-login__container { display: grid !important; grid-template-columns: minmax(420px, 56%) 1fr; grid-template-areas: "header main";
+  min-height: 100vh; width: 100%; max-width: none !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; }
+
+/* Bannière : orbite + accroche */
+#kc-header.pf-v5-c-login__header { grid-area: header; position: sticky !important; top: 0; height: 100vh; align-self: start; overflow: hidden; isolation: isolate;
+  margin: 0 !important; padding: clamp(40px, 6vw, 88px) !important; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  background: var(--ec-nuit); color: var(--ec-texte); }
+#kc-header::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, var(--ec-nuit) 0%, rgba(6, 9, 18, .7) 38%, rgba(6, 9, 18, 0) 70%), linear-gradient(0deg, var(--ec-nuit) 0%, transparent 25%); }
+#kc-header-wrapper.pf-v5-c-brand { position: absolute; top: clamp(32px, 4vw, 48px); left: clamp(40px, 6vw, 88px); z-index: 1; width: 190px; height: 38px; padding: 0; margin: 0;
+  font-size: 0 !important; color: transparent !important; background: url("../img/epitacorp-logo.svg") no-repeat left center / contain; }
+.ec-toile { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.ec-accroche { position: relative; max-width: 40rem; animation: ec-entree .9s var(--ec-ease) both; }
+.ec-badge { display: inline-flex; align-items: center; gap: .7rem; margin: 0 0 28px; padding: .55rem 1rem; border: 1px solid var(--ec-trait-fort); border-radius: 999px;
+  background: rgba(14, 20, 40, .6); font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--ec-texte-2); }
+.ec-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--ec-bleu); animation: ec-pulse 2.6s ease-out infinite; }
+.ec-accroche h2 { margin: 0; font: 700 clamp(40px, 4.6vw, 84px)/1.02 "Space Grotesk", sans-serif; letter-spacing: -.045em; color: var(--ec-texte); }
+.ec-accroche h2 span { display: block; padding-bottom: .05em; }
+.ec-degrade { background: var(--ec-degrade); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ec-texte { max-width: 30rem; margin: 26px 0 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.6; color: var(--ec-texte-2); }
+.ec-legende { position: absolute; right: clamp(40px, 6vw, 88px); bottom: 32px; margin: 0; font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--ec-texte-3); }
+/* Sans JavaScript */
+#kc-header::after { content: "EpitaCorp"; display: block; font: 700 clamp(40px, 4.6vw, 72px)/1.02 "Space Grotesk", sans-serif; letter-spacing: -.045em; color: var(--ec-texte); }
+html.ec-js #kc-header::after { display: none; }
+
+/* Formulaire */
+.pf-v5-c-login__main { grid-area: main; align-self: stretch; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: none;
+  margin: 0 !important; padding: 96px clamp(32px, 5vw, 80px) 56px; background: var(--ec-nuit-2) !important; border: 0 !important; border-left: 1px solid var(--ec-trait) !important;
+  box-shadow: none !important; animation: ec-entree .8s var(--ec-ease) .1s both; }
+.pf-v5-c-login__main > * { width: 100%; max-width: 440px; margin-inline: auto; }
+.pf-v5-c-login__main-header { padding: 0 0 30px !important; display: block; }
+#kc-page-title { font: 700 clamp(30px, 2.4vw, 40px)/1.1 "Space Grotesk", sans-serif; letter-spacing: -.035em; color: var(--ec-texte); }
+.pf-v5-c-login__main-body, .pf-v5-c-login__main-footer { padding-left: 0 !important; padding-right: 0 !important; }
+.pf-v5-c-form { gap: 22px; }
+.pf-v5-c-form__label-text { font: 500 12px/1.3 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--ec-texte-2); }
+.pf-v5-c-form__label-required { color: var(--ec-bleu); }
+.pf-v5-c-form-control { background: var(--ec-surface) !important; border-radius: 6px !important; transition: box-shadow .25s var(--ec-ease); }
+.pf-v5-c-form-control::before { border: 1px solid var(--ec-trait-fort) !important; border-radius: 6px !important; transition: border-color .25s; }
+.pf-v5-c-form-control::after { border: 0 !important; }
+.pf-v5-c-form-control:hover::before { border-color: #3B4A80 !important; }
+.pf-v5-c-form-control:focus-within::before { border-color: var(--ec-pervenche) !important; }
+.pf-v5-c-form-control:focus-within { box-shadow: 0 0 0 4px rgba(110, 130, 255, .18); }
+.pf-v5-c-form-control > input, .pf-v5-c-form-control > select { font-size: 16px; color: var(--ec-texte) !important; background: transparent !important; padding-top: 14px; padding-bottom: 14px; caret-color: var(--ec-bleu); }
+.pf-v5-c-form-control > input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px var(--ec-surface) inset !important; -webkit-text-fill-color: var(--ec-texte) !important; }
+.pf-v5-c-check__label, .pf-v5-c-login__main-footer-band, #kc-registration, .pf-v5-c-login__main-body p { color: var(--ec-texte-2); }
+.pf-v5-c-check__input { accent-color: var(--ec-bleu); }
+/* L'erreur est déjà écrite sous le champ : pas d'icône d'état qui chevauche l'œil */
+.pf-v5-c-form-control__utilities, .pf-v5-c-form-control__icon.pf-m-status { display: none !important; }
+/* « Afficher le mot de passe » dans le champ */
+.pf-v5-c-input-group { position: relative; }
+.pf-v5-c-input-group > .pf-v5-c-input-group__item:not(.pf-m-fill) { position: absolute; right: 2px; top: 2px; bottom: 2px; z-index: 2; }
+.pf-v5-c-input-group #password { padding-right: 52px; }
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control { height: 100%; width: 46px; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--ec-texte-3) !important; }
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::before, .pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after { border: 0 !important; }
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control:hover { color: var(--ec-bleu) !important; }
+/* Boutons */
+.pf-v5-c-button.pf-m-primary { background-color: var(--ec-bleu) !important; color: var(--ec-nuit) !important; border-radius: 6px !important;
+  font: 600 15px/1 "Space Grotesk", sans-serif; padding: 17px 24px; transition: background-color .25s var(--ec-ease), box-shadow .25s var(--ec-ease), transform .25s var(--ec-ease); }
+.pf-v5-c-button.pf-m-primary::after { content: "  →"; white-space: pre; border: 0 !important; position: static !important; display: inline-block; transition: transform .25s var(--ec-ease); }
+.pf-v5-c-button.pf-m-primary:hover { background-color: var(--ec-bleu-clair) !important; box-shadow: 0 10px 34px -10px rgba(157, 178, 255, .7); transform: translateY(-1px); }
+.pf-v5-c-button.pf-m-primary:hover::after { transform: translateX(4px); }
+.pf-v5-c-button.pf-m-secondary, .pf-v5-c-button.pf-m-link { color: var(--ec-texte) !important; }
+.pf-v5-c-button.pf-m-secondary { background: transparent !important; border-radius: 6px !important; }
+.pf-v5-c-button.pf-m-secondary::after { border: 1px solid var(--ec-trait-fort) !important; border-radius: 6px !important; }
+.pf-v5-c-button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ec-bleu); outline-offset: 3px; }
+a { color: var(--ec-bleu); }
+a:hover { color: var(--ec-bleu-clair); }
+/* Messages */
+.pf-v5-c-helper-text__item.pf-m-error, .kc-feedback-text, .pf-m-error { color: var(--ec-danger) !important; }
+.pf-v5-c-alert { border-radius: 6px; background: var(--ec-surface) !important; box-shadow: none !important; border: 1px solid var(--ec-trait-fort) !important; border-left: 3px solid var(--ec-bleu) !important; padding: 14px 16px; }
+.pf-v5-c-alert.pf-m-danger { border-left-color: var(--ec-danger) !important; }
+.pf-v5-c-alert.pf-m-warning { border-left-color: var(--ec-alerte) !important; }
+.pf-v5-c-alert::before { display: none !important; }
+.pf-v5-c-alert__title, .pf-v5-c-alert__title * { color: var(--ec-texte) !important; font: 500 14px/1.5 "IBM Plex Sans", sans-serif !important; }
+.pf-v5-c-alert__icon { color: var(--ec-bleu) !important; }
+.pf-v5-c-alert.pf-m-danger .pf-v5-c-alert__icon { color: var(--ec-danger) !important; }
+/* Enrôlement TOTP : une phrase, le QR code, le code */
+.ec-totp .pf-v5-c-alert { display: none; }
+#kc-totp-settings { list-style: none; padding: 0; margin: 0 0 8px; }
+#kc-totp-settings > li { margin: 0; }
+#kc-totp-settings > li:first-child, #kc-totp-settings > li:last-child, #kc-totp-supported-apps, #kc-totp-settings > li:has(#kc-totp-type) { display: none; }
+#kc-totp-settings > li p { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: var(--ec-texte-2); }
+#kc-totp-secret-qr-code { display: block; width: 184px; height: 184px; padding: 10px; border-radius: 10px; background: #fff; margin: 0 0 14px; }
+#kc-totp-secret-key { font: 500 15px/1.6 "IBM Plex Mono", monospace; letter-spacing: .06em; color: var(--ec-bleu-clair); background: var(--ec-surface); border: 1px solid var(--ec-trait-fort); border-radius: 6px; padding: 12px 14px; word-break: break-all; }
+#mode-manual, #mode-barcode { font-size: 14px; font-weight: 600; }
+.ec-masque { display: none !important; }
+/* Sélecteur de langue */
+.ec-langue { position: fixed; top: 32px; right: clamp(32px, 5vw, 80px); z-index: 5; display: flex; padding: 3px; border: 1px solid var(--ec-trait-fort); border-radius: 999px; background: rgba(10, 15, 30, .8); }
+.ec-langue a { font: 500 11px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; padding: 7px 10px; border-radius: 999px; color: var(--ec-texte-3); text-decoration: none; transition: background .2s, color .2s; }
+.ec-langue a:hover { color: var(--ec-texte); }
+.ec-langue a[aria-current="true"] { background: var(--ec-surface-2); color: var(--ec-texte); }
+/* Écrans secondaires */
+.pf-v5-c-login__main-body > form + p, #kc-logout-confirm form, .pf-v5-c-login__main-body .pf-v5-c-form__actions, #kc-form-buttons { margin-top: 28px; }
+#kc-logout-confirm p, .instruction, #kc-error-message p, #kc-info-message p { font-size: 16px; color: var(--ec-texte-2); margin: 0 0 4px; }
+#kc-info-message a, #kc-error-message a { display: inline-block; margin-top: 18px; font-weight: 600; }
+/* Aide */
+.ec-aide { margin: 40px auto 0 !important; padding-top: 22px; border-top: 1px solid var(--ec-trait); font: 400 14px/1.6 "IBM Plex Sans", sans-serif; color: var(--ec-texte-3); }
+.ec-aide a { font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+@keyframes ec-entree { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes ec-pulse { 0% { box-shadow: 0 0 0 0 rgba(157, 178, 255, .55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(157, 178, 255, 0); } }
+
+@media (max-width: 900px) {
+  .pf-v5-c-login__container { grid-template-columns: 1fr; grid-template-rows: auto 1fr; grid-template-areas: "header" "main"; }
+  #kc-header.pf-v5-c-login__header { position: relative !important; height: auto; min-height: 340px; padding: 100px 24px 40px !important; }
+  #kc-header-wrapper.pf-v5-c-brand { top: 28px; left: 24px; }
+  .ec-accroche h2 { font-size: 38px; }
+  .ec-legende { display: none; }
+  .ec-langue { top: 28px; right: 20px; }
+  .pf-v5-c-login__main { border-left: 0 !important; border-top: 1px solid var(--ec-trait) !important; padding: 40px 24px; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

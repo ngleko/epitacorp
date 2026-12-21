@@ -1,0 +1,14 @@
+/* EpitaCorp — couleurs de GLPI (Administration → Entités → entité racine → onglet « Personnalisation de l'interface » → CSS) */
+:root[data-glpi-theme] {
+  --tblr-primary-rgb: 59, 79, 184 !important;
+  --tblr-primary: #3B4FB8 !important;
+  --tblr-secondary: #5A6480 !important;
+  --tblr-link-color-rgb: 59, 79, 184 !important;
+  --glpi-mainmenu-bg: #0A0F1E !important;
+  --glpi-mainmenu-fg: #EEF1FA !important;
+  --glpi-helpdesk-header: #EEF1FA !important;
+  --tblr-border-radius: 6px !important;
+}
+.btn-primary { --tblr-btn-bg: #3B4FB8; --tblr-btn-border-color: #3B4FB8; --tblr-btn-hover-bg: #2B3A8C; --tblr-btn-hover-border-color: #2B3A8C; }
+.navbar-brand, .page-title, h1, h2, h3 { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.01em; }
+.badge.bg-orange, .badge.bg-warning { background-color: #F2B45A !important; color: #060912 !important; }

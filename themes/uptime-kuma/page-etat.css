@@ -1,0 +1,27 @@
+/* EpitaCorp — page d'état (Uptime Kuma : page « services » → Modifier → CSS personnalisé). Polices dans /opt/uptime-kuma/upload/. */
+@font-face { font-family: "Space Grotesk"; src: url("/upload/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/upload/ibm-plex-sans.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/upload/ibm-plex-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+body { font-family: "IBM Plex Sans", system-ui, sans-serif !important; background: #060912 !important; color: #EEF1FA; }
+.main { padding-top: 0 !important; }
+.main, .main *:not(svg):not(path):not(i), footer, footer * { font-family: "IBM Plex Sans", system-ui, sans-serif !important; }
+.main .title-flex, .main .title-flex > span, .main .group-title, .main .group-title * { font-family: "Space Grotesk", sans-serif !important; }
+.title-flex { margin: 0 calc(50% - 50vw) 28px !important; padding: 64px calc(50vw - 50% + 12px) 44px !important; border-bottom: 1px solid #1D2642;
+  background: radial-gradient(60% 140% at 85% 0%, rgba(123, 98, 240, .25), transparent 60%), radial-gradient(50% 120% at 60% 0%, rgba(64, 132, 255, .18), transparent 60%), #060912; }
+.title-flex, .title-flex > span { font: 700 clamp(32px, 4.4vw, 56px)/1.05 "Space Grotesk", sans-serif !important; letter-spacing: -.04em; color: #EEF1FA !important; }
+.title-flex .logo { border-radius: 10px !important; }
+.description, .description * { color: #A3ACC4 !important; font: 500 13px/1.4 "IBM Plex Mono", monospace !important; letter-spacing: .16em; text-transform: uppercase; }
+.overall-status { border-radius: 10px !important; box-shadow: none !important; border: 1px solid #2C3864; border-left: 4px solid #5BD6A2; background: #0E1428 !important; color: #EEF1FA !important; font-weight: 600; }
+.shadow-box, .card { border-radius: 10px !important; box-shadow: none !important; background: #0E1428 !important; border: 1px solid #1D2642 !important; color: #EEF1FA !important; }
+h2.group-title, .group-title { font: 700 22px/1.2 "Space Grotesk", sans-serif !important; color: #EEF1FA !important; }
+.monitor-list .item { border-radius: 0 !important; border-bottom: 1px solid #1D2642; color: #EEF1FA !important; }
+.monitor-list .item:hover { background: #131B34 !important; }
+.badge { border-radius: 999px !important; font-weight: 600; }
+.badge.bg-primary, .badge.bg-success { background-color: #5BD6A2 !important; color: #060912 !important; }
+.hp-bar-big .beat { border-radius: 2px !important; background-color: #5BD6A2 !important; }
+.hp-bar-big .beat.down { background-color: #F27272 !important; }
+.hp-bar-big .beat.pending, .hp-bar-big .beat.maintenance { background-color: #F2B45A !important; }
+.hp-bar-big .beat.empty { background-color: #1D2642 !important; }
+footer, footer * { color: #6E7893 !important; }
+footer .footer-text, footer p { font-size: 14px; }
+.btn-primary { background-color: #9DB2FF !important; border-color: #9DB2FF !important; color: #060912 !important; border-radius: 6px !important; }

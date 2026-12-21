@@ -2,7 +2,7 @@
   <img src="branding/logos/epitacorp-logo.svg" alt="EpitaCorp" height="56">
 </p>
 
-<h1 align="center">EpitaCorp — le système d'information complet d'une entreprise, construit de zéro</h1>
+<h1 align="center">EpitaCorp — le système d'information d'une entreprise,<br>construit de zéro et décrit en Infrastructure as Code</h1>
 
 <p align="center">
   <b>Infrastructure d'entreprise auto-hébergée et sécurisée</b> pour un bureau d'études de 44 personnes :<br>
@@ -12,15 +12,60 @@
 
 <p align="center">
   <img alt="Proxmox VE" src="https://img.shields.io/badge/Proxmox_VE-9-E57000?logo=proxmox&logoColor=white">
+  <img alt="Proxmox Backup Server" src="https://img.shields.io/badge/Proxmox_Backup_Server-E57000?logo=proxmox&logoColor=white">
+  <img alt="cloud-init" src="https://img.shields.io/badge/cloud--init-3E4A61">
+  <img alt="Ubuntu" src="https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white">
+  <img alt="Debian" src="https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white">
+  <img alt="Windows Server" src="https://img.shields.io/badge/Windows_Server-2022-0078D4">
+  <br>
   <img alt="OPNsense" src="https://img.shields.io/badge/OPNsense-26.7-D94F00?logo=opnsense&logoColor=white">
-  <img alt="Active Directory" src="https://img.shields.io/badge/Active_Directory-Windows_Server_2022-0078D4?logo=windows&logoColor=white">
+  <img alt="NetBird" src="https://img.shields.io/badge/NetBird-WireGuard-88171A?logo=wireguard&logoColor=white">
+  <img alt="Headscale" src="https://img.shields.io/badge/Headscale-242424?logo=tailscale&logoColor=white">
+  <img alt="Traefik" src="https://img.shields.io/badge/Traefik-24A1C1?logo=traefikproxy&logoColor=white">
+  <img alt="Let's Encrypt" src="https://img.shields.io/badge/Let's_Encrypt-003A70?logo=letsencrypt&logoColor=white">
+  <img alt="fail2ban" src="https://img.shields.io/badge/fail2ban-4D4D4D">
+  <img alt="ufw" src="https://img.shields.io/badge/ufw-4D4D4D">
+  <br>
+  <img alt="Active Directory" src="https://img.shields.io/badge/Active_Directory-LDAPS-0078D4">
   <img alt="Keycloak" src="https://img.shields.io/badge/Keycloak-26-4D4D4D?logo=keycloak&logoColor=white">
+  <img alt="Step-CA" src="https://img.shields.io/badge/Step--CA-1F2937">
+  <img alt="Windows LAPS" src="https://img.shields.io/badge/Windows_LAPS-0078D4">
+  <img alt="Apache Guacamole" src="https://img.shields.io/badge/Apache_Guacamole-578B34?logo=apache&logoColor=white">
+  <img alt="oauth2-proxy" src="https://img.shields.io/badge/oauth2--proxy-3E4A61">
+  <img alt="SSSD" src="https://img.shields.io/badge/SSSD-Kerberos-3E4A61">
+  <br>
+  <img alt="Odoo" src="https://img.shields.io/badge/Odoo-19-714B67?logo=odoo&logoColor=white">
+  <img alt="GitLab CE" src="https://img.shields.io/badge/GitLab_CE-19.6-FC6D26?logo=gitlab&logoColor=white">
+  <img alt="Matrix Synapse" src="https://img.shields.io/badge/Matrix_Synapse-000000?logo=matrix&logoColor=white">
+  <img alt="Element" src="https://img.shields.io/badge/Element-0DBD8B?logo=element&logoColor=white">
+  <img alt="Vaultwarden" src="https://img.shields.io/badge/Vaultwarden-175DDC?logo=vaultwarden&logoColor=white">
+  <img alt="GLPI" src="https://img.shields.io/badge/GLPI-12-2B3A8C">
+  <img alt="Postfix" src="https://img.shields.io/badge/Postfix-3E4A61">
+  <img alt="Dovecot" src="https://img.shields.io/badge/Dovecot-3E4A61">
+  <img alt="Roundcube" src="https://img.shields.io/badge/Roundcube-37BEFF?logo=roundcube&logoColor=white">
+  <img alt="Samba" src="https://img.shields.io/badge/Samba-3E4A61">
+  <img alt="Nginx" src="https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white">
+  <br>
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white">
+  <img alt="MariaDB" src="https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white">
+  <img alt="TrueNAS SCALE" src="https://img.shields.io/badge/TrueNAS_SCALE-ZFS-0095D5?logo=truenas&logoColor=white">
+  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-000000?logo=ollama&logoColor=white">
+  <img alt="Open WebUI" src="https://img.shields.io/badge/Open_WebUI-000000">
+  <img alt="LiteLLM" src="https://img.shields.io/badge/LiteLLM-3E4A61">
+  <img alt="llama-guard" src="https://img.shields.io/badge/llama--guard-0467DF?logo=meta&logoColor=white">
+  <br>
+  <img alt="Zabbix" src="https://img.shields.io/badge/Zabbix-7.0_LTS-D40000?logo=zabbix&logoColor=white">
+  <img alt="Uptime Kuma" src="https://img.shields.io/badge/Uptime_Kuma-5CDD8B?logo=uptimekuma&logoColor=white">
+  <img alt="Wazuh" src="https://img.shields.io/badge/Wazuh-4.14-3595F9">
+  <img alt="apt-cacher-ng" src="https://img.shields.io/badge/apt--cacher--ng-3E4A61">
+  <br>
   <img alt="Terraform" src="https://img.shields.io/badge/Terraform-bpg%2Fproxmox-844FBA?logo=terraform&logoColor=white">
   <img alt="Ansible" src="https://img.shields.io/badge/Ansible-vault-EE0000?logo=ansible&logoColor=white">
-  <img alt="WireGuard" src="https://img.shields.io/badge/NetBird-WireGuard-88171A?logo=wireguard&logoColor=white">
-  <img alt="Wazuh" src="https://img.shields.io/badge/Wazuh-4.14-3595F9">
-  <img alt="Zabbix" src="https://img.shields.io/badge/Zabbix-7.0_LTS-D40000?logo=zabbix&logoColor=white">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
+  <img alt="PowerShell" src="https://img.shields.io/badge/PowerShell-5391FE">
+  <img alt="Bash" src="https://img.shields.io/badge/Bash-4EAA25?logo=gnubash&logoColor=white">
+  <img alt="Azure" src="https://img.shields.io/badge/Azure-0078D4">
 </p>
 
 <p align="center">
@@ -76,6 +121,40 @@
 | Data | 40 | PostgreSQL (TLS obligatoire), NAS TrueNAS, Proxmox Backup Server, SIEM Wazuh |
 | Users | 50 | Postes Windows et Linux joints au domaine |
 | Management | 99 | Hyperviseur, joignable depuis le seul poste d'administration |
+
+### Inventaire des serveurs
+
+26 VM sur l'hyperviseur, plus 2 modèles cloud-init (Ubuntu 24.04 et Debian 12) qui servent à créer les nouvelles VM.
+
+| VMID | VM | VLAN | IP | Rôle |
+|---:|---|---:|---|---|
+| 100 | `GW-OPNSENSE-01` | trunk | 10.0.X.1 | Pare-feu OPNsense : routage inter-VLAN, DHCP, DNS, NTP |
+| 110 | `DMZ-PROXY-01` | 10 | 10.0.10.10 | Reverse proxy Nginx |
+| 111 | `DMZ-BASTION-01` | 10 | 10.0.10.11 | Bastion Apache Guacamole (RDP/SSH, sessions enregistrées, TOTP) |
+| 113 | `DMZ-VPN-01` | 10 | 10.0.10.13 | Routeur VPN NetBird vers les zones internes |
+| 210 | `CORE-AD-01` | 20 | 10.0.20.10 | Contrôleur de domaine secondaire, DNS |
+| 212 | `CORE-PKI-01` | 20 | 10.0.20.12 | Autorité de certification Step-CA |
+| 213 | `CORE-MON-01` | 20 | 10.0.20.13 | Zabbix 7.0, Uptime Kuma, miroir apt interne |
+| 214 | `CORE-ADMIN-01` | 20 | 10.0.20.14 | Poste d'administration Windows (RSAT), seul accès à l'hyperviseur |
+| 215 | `CORE-IAM-01` | 20 | 10.0.20.15 | SSO Keycloak (OIDC, TOTP) |
+| 216 | `CORE-AD-02` | 20 | 10.0.20.16 | Contrôleur de domaine principal (FSMO), DNS, LDAPS |
+| 310 | `METIER-MAIL-01` | 30 | 10.0.30.10 | Postfix, Dovecot, Roundcube (LDAP → AD) |
+| 311 | `METIER-SMB-01` | 30 | 10.0.30.11 | Serveur de fichiers Samba joint au domaine, 9 partages |
+| 312 | `METIER-WEB-01` | 30 | 10.0.30.12 | Intranet Nginx |
+| 313 | `METIER-ERP-01` | 30 | 10.0.30.13 | ERP / CRM Odoo 19 |
+| 314 | `METIER-CHAT-01` | 30 | 10.0.30.14 | Chat Matrix Synapse + Element (SSO) |
+| 315 | `METIER-GLPI-01` | 30 | 10.0.30.15 | GLPI 12 : helpdesk et inventaire (MariaDB) |
+| 316 | `METIER-VAULT-01` | 30 | 10.0.30.16 | Coffre-fort Vaultwarden (SSO) |
+| 317 | `METIER-GIT-01` | 30 | 10.0.30.17 | Forge GitLab CE (SSO) |
+| 320 | `IA-UI-01` | 30 | 10.0.30.20 | Assistant IA : Open WebUI + LiteLLM |
+| 350 | `IA-OLLAMA-01` | 35 | 10.0.35.10 | Moteur Ollama (llama3.2 + llama-guard), sans Internet |
+| 410 | `DATA-SGBD-01` | 40 | 10.0.40.10 | PostgreSQL 16 mutualisé, TLS obligatoire |
+| 411 | `DATA-PBS-01` | 40 | 10.0.40.13 | Proxmox Backup Server |
+| 412 | `DATA-SIEM-01` | 40 | 10.0.40.12 | SIEM Wazuh 4.14 |
+| 414 | `DATA-NAS-01` | 40 | 10.0.40.11 | NAS TrueNAS SCALE joint à l'AD (ZFS) |
+| 511 | `USERS-LNX-01` | 50 | 10.0.50.11 | Poste Ubuntu Desktop joint au domaine (SSSD) |
+| 514 | `USERS-WIN-01` | 50 | 10.0.50.10 | Poste Windows 10 joint au domaine |
+| — | Serveur NetBird | cloud | — | Coordination du VPN (Azure) |
 
 <details>
 <summary><b>Matrice des flux et accès distant</b></summary>
@@ -160,16 +239,16 @@ Thèmes et sources de la charte : [`themes/`](themes/) et [`branding/`](branding
 
 | Catégorie | Outils |
 |---|---|
-| Virtualisation | Proxmox VE 9, cloud-init, QEMU guest agent |
-| Réseau et sécurité | OPNsense, VLAN 802.1Q, Unbound, NetBird (WireGuard), Headscale, ufw, fail2ban |
-| Identité | Active Directory (Windows Server 2022), Keycloak (OIDC), LDAPS, Windows LAPS, TOTP |
+| Virtualisation et systèmes | Proxmox VE 9, cloud-init, QEMU guest agent, Ubuntu Server 24.04, Debian 12, Windows Server 2022, Windows 10, Ubuntu Desktop |
+| Réseau et sécurité | OPNsense, VLAN 802.1Q, Unbound, chrony, NetBird (WireGuard), Headscale, Traefik, Let's Encrypt, ufw, fail2ban |
+| Identité | Active Directory (Windows Server 2022), Keycloak (OIDC), LDAPS, Kerberos, SSSD, Windows LAPS, oauth2-proxy, TOTP |
 | PKI | Step-CA |
 | Applications | Postfix, Dovecot, Roundcube, Samba, Odoo 19, Matrix Synapse, Element, GLPI, Vaultwarden, GitLab CE, Nginx |
 | IA | Ollama, Open WebUI, LiteLLM, llama-guard |
 | Données | PostgreSQL 16, MariaDB, TrueNAS SCALE (ZFS) |
-| Supervision et sécurité | Zabbix 7.0, Uptime Kuma, Wazuh 4.14, Apache Guacamole |
+| Supervision et sécurité | Zabbix 7.0, Uptime Kuma, Wazuh 4.14, Apache Guacamole, apt-cacher-ng (miroir apt interne) |
 | Sauvegarde | Proxmox Backup Server |
-| Automatisation | Terraform, Ansible, ansible-vault, Python, PowerShell, Docker Compose |
+| Automatisation | Terraform, Ansible, ansible-vault, Python, PowerShell, Bash, Docker Compose |
 | Cloud | Microsoft Azure (serveur de coordination VPN) |
 
 ## Améliorations récentes

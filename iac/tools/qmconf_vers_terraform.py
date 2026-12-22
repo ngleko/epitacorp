@@ -13,14 +13,18 @@ import re
 import sys
 import urllib.parse
 
-EXCLUS = {"35000", "36000", "360"}  # modèles créés hors de ce projet, VM de labo personnelle (hors EpitaCorp)
+EXCLUS = {"35000", "36000", "360", "9000", "9001"}  # hors projet ; modèles 9000/9001 : terraform/templates.tf
 
 
 def nettoyer(texte):
     """Notes Proxmox publiées dans le dépôt : sans nom de serveur public ni mention d'auteur.
     (Terraform ignore la description des VM existantes : voir lifecycle dans main.tf.)"""
     texte = re.sub(r"\s*Serveur NetBird: [^ ]+\.", "", texte)
-    texte = re.sub(r" par Claude( pour Leonce)?", "", texte)
+    texte = re.sub(r" par [A-Z][a-z]+( pour [A-Z][a-z]+)?", "", texte)
+    texte = re.sub(r"\s*(Cree|Recree) le \d\d/\d\d/\d{4}( \(clone \d+\))?\.?", "", texte)
+    texte = re.sub(r" \(remplacera [^)]*\)", "", texte)
+    texte = texte.replace("Second controleur de domaine epitacorp.local (redondance", "Controleur de domaine secondaire epitacorp.local (redondance")
+    texte = re.sub(r"^Second controleur de domaine epitacorp.local\.", "Controleur de domaine principal epitacorp.local (FSMO).", texte)
     return texte.strip()
 
 

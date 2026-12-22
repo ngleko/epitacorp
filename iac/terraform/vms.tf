@@ -144,7 +144,7 @@ locals {
     }
     "DMZ-VPN-01" = {
       vm_id          = 113
-      description    = "Routeur VPN NetBird (routing peer) - VLAN10 DMZ - 10.0.10.13. Cree le 09/12/2026 (clone 9000)."
+      description    = "Routeur VPN NetBird (routing peer) - VLAN10 DMZ - 10.0.10.13."
       template       = false
       on_boot        = true
       startup_order  = null
@@ -198,7 +198,7 @@ locals {
     }
     "CORE-AD-01" = {
       vm_id          = 210
-      description    = "Second controleur de domaine epitacorp.local (redondance AD/DNS/LDAPS avec CORE-AD-02). 10.0.20.10. Recree le 09/12/2026."
+      description    = "Controleur de domaine secondaire epitacorp.local (redondance AD/DNS/LDAPS avec CORE-AD-02). 10.0.20.10."
       template       = false
       on_boot        = true
       startup_order  = 3
@@ -451,7 +451,7 @@ locals {
     }
     "CORE-AD-02" = {
       vm_id          = 216
-      description    = "Second controleur de domaine epitacorp.local (remplacera CORE-AD-01 dont la licence d evaluation expire). 10.0.20.16. Cree le 08/12/2026."
+      description    = "Controleur de domaine principal epitacorp.local (FSMO). 10.0.20.16."
       template       = false
       on_boot        = true
       startup_order  = 3
@@ -555,7 +555,7 @@ locals {
     }
     "METIER-SMB-01" = {
       vm_id          = 311
-      description    = "Samba membre du domaine - VLAN30 - 10.0.30.11 - 445. Cree le 08/12/2026 (clone 9000)."
+      description    = "Samba membre du domaine - VLAN30 - 10.0.30.11 - 445."
       template       = false
       on_boot        = true
       startup_order  = 10
@@ -609,7 +609,7 @@ locals {
     }
     "METIER-WEB-01" = {
       vm_id          = 312
-      description    = "Intranet Nginx HTTPS - VLAN30 - 10.0.30.12 - intranet.epitacorp.local. Cree le 08/12/2026 (clone 9000)."
+      description    = "Intranet Nginx HTTPS - VLAN30 - 10.0.30.12 - intranet.epitacorp.local."
       template       = false
       on_boot        = true
       startup_order  = 10
@@ -717,7 +717,7 @@ locals {
     }
     "METIER-CHAT-01" = {
       vm_id          = 314
-      description    = "Messagerie interne Matrix Synapse + Element - VLAN30 - 10.0.30.14 - chat.epitacorp.local / matrix.epitacorp.local. Cree le 08/12/2026 (clone 9000)."
+      description    = "Messagerie interne Matrix Synapse + Element - VLAN30 - 10.0.30.14 - chat.epitacorp.local / matrix.epitacorp.local."
       template       = false
       on_boot        = true
       startup_order  = 10
@@ -771,7 +771,7 @@ locals {
     }
     "METIER-GLPI-01" = {
       vm_id          = 315
-      description    = "GLPI helpdesk + inventaire du parc - VLAN30 - 10.0.30.15 - glpi.epitacorp.local. Cree le 09/12/2026 (clone 9000)."
+      description    = "GLPI helpdesk + inventaire du parc - VLAN30 - 10.0.30.15 - glpi.epitacorp.local."
       template       = false
       on_boot        = true
       startup_order  = 10
@@ -825,7 +825,7 @@ locals {
     }
     "METIER-VAULT-01" = {
       vm_id          = 316
-      description    = "Coffre-fort de mots de passe Vaultwarden - VLAN30 - 10.0.30.16 - vault.epitacorp.local. Cree le 09/12/2026 (clone 9000)."
+      description    = "Coffre-fort de mots de passe Vaultwarden - VLAN30 - 10.0.30.16 - vault.epitacorp.local."
       template       = false
       on_boot        = true
       startup_order  = 10
@@ -879,7 +879,7 @@ locals {
     }
     "METIER-GIT-01" = {
       vm_id          = 317
-      description    = "Forge Git GitLab CE - VLAN30 - 10.0.30.17 - git.epitacorp.local. Cree le 10/12/2026 (clone 9000)."
+      description    = "Forge Git GitLab CE - VLAN30 - 10.0.30.17 - git.epitacorp.local."
       template       = false
       on_boot        = true
       startup_order  = 10
@@ -933,7 +933,7 @@ locals {
     }
     "IA-UI-01" = {
       vm_id          = 320
-      description    = "Open WebUI + LiteLLM + Nginx - ia.epitacorp.local - 10.0.30.20:443. Cree le 08/12/2026."
+      description    = "Open WebUI + LiteLLM + Nginx - ia.epitacorp.local - 10.0.30.20:443."
       template       = false
       on_boot        = true
       startup_order  = 20
@@ -987,7 +987,7 @@ locals {
     }
     "IA-OLLAMA-01" = {
       vm_id          = 350
-      description    = "Moteur IA Ollama - VLAN35 isole - 10.0.35.10:11434 (IA-UI-01 seul). CPU host (AVX, pas AVX2). Cree le 08/12/2026."
+      description    = "Moteur IA Ollama - VLAN35 isole - 10.0.35.10:11434 (IA-UI-01 seul). CPU host (AVX, pas AVX2)."
       template       = false
       on_boot        = true
       startup_order  = 20
@@ -1041,7 +1041,7 @@ locals {
     }
     "DATA-SGBD-01" = {
       vm_id          = 410
-      description    = "PostgreSQL 16 - VLAN40 - 10.0.40.10 - 5432 depuis Metier et CORE-IAM-01. Cree le 08/12/2026 (clone 9000)."
+      description    = "PostgreSQL 16 - VLAN40 - 10.0.40.10 - 5432 depuis Metier et CORE-IAM-01."
       template       = false
       on_boot        = true
       startup_order  = 10
@@ -1095,7 +1095,7 @@ locals {
     }
     "DATA-PBS-01" = {
       vm_id          = 411
-      description    = "Proxmox Backup Server - VLAN40 - 10.0.40.13:8007. Datastore sur scsi1 = local-lvm (disque physique sda, separe du NVMe des VM). Cree le 08/12/2026."
+      description    = "Proxmox Backup Server - VLAN40 - 10.0.40.13:8007. Datastore sur scsi1 = local-lvm (disque physique sda, separe du NVMe des VM)."
       template       = false
       on_boot        = true
       startup_order  = 5
@@ -1341,114 +1341,6 @@ locals {
       ]
       cdroms     = []
       cloud_init = null
-    }
-    "tpl-ubuntu-2404-cloud" = {
-      vm_id          = 9000
-      description    = "Modele Ubuntu Server 24.04 cloud-init VIERGE (image noble-server-cloudimg). Cree le 08/12/2026. Ne rien installer dedans."
-      template       = true
-      on_boot        = false
-      startup_order  = null
-      agent          = true
-      cores          = 2
-      sockets        = 1
-      cpu_type       = "x86-64-v2-AES"
-      memory         = 2048
-      os_type        = "l26"
-      bios           = "seabios"
-      machine        = null
-      scsi_hardware  = "virtio-scsi-single"
-      smbios_uuid    = "7d88ae5e-afb9-49e0-8e74-324c033e926f"
-      serial_console = true
-      vga_serial     = true
-      boot_order     = ["scsi0"]
-      disks = [
-        {
-          interface    = "scsi0"
-          datastore_id = "nvme-data"
-          size         = 3
-          iothread     = true
-          discard      = "on"
-          serial       = null
-        }
-      ]
-      efi = null
-      tpm = null
-      networks = [
-        {
-          bridge       = "vmbr1"
-          vlan_id      = null
-          mac_address  = "BC:24:11:73:5A:39"
-          firewall     = false
-          trunks       = null
-          disconnected = false
-        }
-      ]
-      cdroms = []
-      cloud_init = {
-        interface         = "ide2"
-        datastore_id      = "nvme-data"
-        ipv4_address      = null
-        ipv4_gateway      = null
-        dns_servers       = []
-        dns_domain        = null
-        user_data_file_id = null
-        username          = null
-        ssh_keys          = []
-      }
-    }
-    "tpl-debian-12-cloud" = {
-      vm_id          = 9001
-      description    = "Modele Debian 12 cloud-init VIERGE (genericcloud). Cree le 08/12/2026 pour PBS."
-      template       = true
-      on_boot        = false
-      startup_order  = null
-      agent          = true
-      cores          = 2
-      sockets        = 1
-      cpu_type       = "x86-64-v2-AES"
-      memory         = 2048
-      os_type        = "l26"
-      bios           = "seabios"
-      machine        = null
-      scsi_hardware  = "virtio-scsi-single"
-      smbios_uuid    = "48863685-aeb8-4fc9-9d3a-da0e093bd96c"
-      serial_console = true
-      vga_serial     = true
-      boot_order     = ["scsi0"]
-      disks = [
-        {
-          interface    = "scsi0"
-          datastore_id = "nvme-data"
-          size         = 3
-          iothread     = true
-          discard      = "on"
-          serial       = null
-        }
-      ]
-      efi = null
-      tpm = null
-      networks = [
-        {
-          bridge       = "vmbr1"
-          vlan_id      = null
-          mac_address  = "BC:24:11:08:4A:8D"
-          firewall     = false
-          trunks       = null
-          disconnected = false
-        }
-      ]
-      cdroms = []
-      cloud_init = {
-        interface         = "ide2"
-        datastore_id      = "nvme-data"
-        ipv4_address      = null
-        ipv4_gateway      = null
-        dns_servers       = []
-        dns_domain        = null
-        user_data_file_id = null
-        username          = null
-        ssh_keys          = []
-      }
     }
   }
 }

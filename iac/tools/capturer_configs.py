@@ -80,7 +80,6 @@ SPECIFIQUE = {
                            "/etc/wazuh-indexer/opensearch.yml", "/etc/wazuh-dashboard/opensearch_dashboards.yml"]],
     "USERS-LNX-01": [511, ["/etc/sssd/sssd.conf", "/etc/krb5.conf", "/etc/pam.d/common-session",
                            "/etc/sudoers.d", "/etc/realmd.conf"]],
-    # Ajouté le 22/12/2026 (retour à la marque EpitaCorp) : la forge Git n'était pas relevée.
     "METIER-GIT-01": [317, ["/etc/gitlab/gitlab.rb"]],
 }
 
@@ -139,8 +138,7 @@ def releve_liens(vmid, chemins):
 
 def main():
     if sys.argv[1] == "--liens":
-        # Ajouté le 11/12/2026 (test IaC) : les liens étaient ignorés à l'extraction, si bien que les
-        # sites nginx activés (sites-enabled) n'étaient pas recréés. Écrit host_vars/<VM>/liens.yml.
+        # Liens symboliques (ex. sites nginx activés dans sites-enabled) -> host_vars/<VM>/liens.yml.
         racine = sys.argv[2]
         choix = set(sys.argv[3:])
         for nom, (vmid, chemins) in SPECIFIQUE.items():

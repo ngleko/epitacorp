@@ -7,7 +7,7 @@
 <p align="center">
   <b>Infrastructure d'entreprise auto-hébergée et sécurisée</b> pour un bureau d'études de 44 personnes :<br>
   26 VM segmentées en 8 zones, identité centralisée avec SSO et double authentification, VPN zero-trust,<br>
-  supervision, SIEM, sauvegardes testées, plan de reprise et Infrastructure as Code.
+  supervision, SIEM, sauvegardes, plan de reprise et Infrastructure as Code.
 </p>
 
 <p align="center">
@@ -80,7 +80,7 @@
 |---|---|
 | **Le besoin** | Donner à un bureau d'études de l'industrie tech (44 personnes, 8 services) un SI **souverain** (aucun SaaS), qui protège la **confidentialité des études clients** et reste disponible pour la production. |
 | **Ce qui a été livré** | Une infrastructure de production complète sur un serveur Dell PowerEdge : **26 VM**, **8 VLAN** filtrés par un pare-feu, **20 services** auto-hébergés, accès distant, supervision, sauvegardes et documentation d'exploitation. |
-| **Les points forts** | Segmentation stricte avec refus par défaut · **un seul compte par personne** (AD + SSO) · **MFA TOTP obligatoire** · Active Directory **à deux contrôleurs, bascule testée** · bastion avec sessions enregistrées · PKI interne, TLS partout · SIEM · **restauration testée** · **IaC** Terraform + Ansible. |
+| **Les points forts** | Segmentation stricte avec refus par défaut · **un seul compte par personne** (AD + SSO) · **MFA TOTP obligatoire** · Active Directory **à deux contrôleurs** · bastion avec sessions enregistrées · PKI interne, TLS partout · SIEM · sauvegardes PBS · **IaC** Terraform + Ansible (restauration et déploiement vierge). |
 | **Livrables** | Dossier d'architecture technique, PCA/PRA, document organisationnel, feuille de route : voir [`docs/rapports/`](docs/rapports/). |
 | **Équipe** | 3 ingénieurs : Léonce Koman, Clément Hoyaux, Abel Tiene ([rôles](#équipe)). |
 
@@ -93,8 +93,7 @@
 - [Infrastructure as Code](#infrastructure-as-code)
 - [Interfaces](#interfaces)
 - [Technologies](#technologies)
-- [Améliorations récentes](#améliorations-récentes)
-- [Reste à faire](#reste-à-faire)
+- [Perspectives](#perspectives)
 - [Équipe](#équipe)
 
 ---
@@ -179,7 +178,7 @@ Le détail des flux autorisés entre zones, avec les ports, est dans le [Dossier
 | **IA interne** | **Ollama** (VLAN isolé, sans Internet) + **Open WebUI** + **LiteLLM**, filtre **llama-guard** sur chaque message, accès par groupe AD |
 | **Données** | PostgreSQL 16 mutualisé (TLS), NAS **TrueNAS SCALE** joint à l'AD (instantanés ZFS) |
 | **Supervision et détection** | **Zabbix 7.0** (auto-enregistrement des agents), **Uptime Kuma** (page d'état), **Wazuh 4.14** (agents sur toutes les VM + syslog du pare-feu), miroir apt interne pour les zones sans Internet |
-| **Sauvegarde** | **Proxmox Backup Server** : sauvegarde quotidienne de toutes les VM, rétention 3 jours / 2 semaines / 1 mois, sauvegardes applicatives (GLPI, GitLab), restauration testée |
+| **Sauvegarde** | **Proxmox Backup Server** : sauvegarde quotidienne de toutes les VM, rétention 3 jours / 2 semaines / 1 mois, sauvegardes applicatives (GLPI, GitLab) |
 | **Postes** | Windows 10 et Ubuntu Desktop (SSSD) joints au domaine, poste d'administration RSAT |
 
 ## Sécurité
@@ -201,9 +200,8 @@ Le détail des flux autorisés entre zones, avec les ports, est dans le [Dossier
 <p align="center"><img src="docs/schemas/04-sauvegarde-reprise.svg" alt="Sauvegarde et reprise" width="100%"></p>
 
 - **Analyse d'impact (BIA)** : RTO et RPO cibles pour chaque service, de 1 h (réseau, AD) à 3 jours (IA).
-- **Continuité** : 2 contrôleurs de domaine avec réplication et applications configurées sur les deux. La **bascule a été testée** : principal arrêté, DNS, SSO et messagerie continuent sur le secondaire. Modes dégradés documentés pour les utilisateurs.
+- **Continuité** : 2 contrôleurs de domaine répliqués, déclarés dans toutes les applications : si le principal s'arrête, DNS, SSO et messagerie continuent sur le secondaire. Modes dégradés documentés pour les utilisateurs.
 - **Reprise** : ordre de redémarrage en 8 niveaux, procédures par scénario (VM, DC, pare-feu, hyperviseur), cellule de crise et plan de communication.
-- **Tests** : restauration d'un serveur PKI en VM isolée en 80 s ; exercice de bascule AD.
 
 Détail complet : [PCA / PRA](docs/rapports/03-PCA-PRA.pdf).
 
@@ -211,49 +209,19 @@ Détail complet : [PCA / PRA](docs/rapports/03-PCA-PRA.pdf).
 
 <p align="center"><img src="docs/schemas/05-infrastructure-as-code.svg" alt="Infrastructure as Code" width="100%"></p>
 
-- **Terraform** (fournisseur `bpg/proxmox`) décrit toutes les VM : CPU, RAM, disques, cartes réseau, VLAN, ordre de démarrage, cloud-init. Un `terraform plan` sur l'infrastructure réelle donne **0 changement**.
-- **Ansible** recrée le contenu des serveurs : socle durci commun, services, plus de 600 fichiers de configuration, et l'annuaire AD (OU, groupes, comptes, DNS, GPO, LAPS).
-- **Les données** (bases, boîtes mail, fichiers, coffres, clés privées) ne sont jamais dans le code : elles reviennent des sauvegardes PBS.
-- **Les secrets** sont dans un dépôt privé distinct, chiffré avec `ansible-vault`. Ce dépôt n'en contient aucun, même chiffré.
-- **Testé** : une VM jetable a été recréée par Terraform puis configurée par Ansible, et le service répondait à l'identique, avec un deuxième passage sans changement (idempotence).
+Toute l'architecture est décrite en code dans [`iac/`](iac/) : **Terraform** crée les VM sur Proxmox, **Ansible** installe et configure les serveurs et l'Active Directory. Un seul script, deux modes :
 
-Le code est dans [`iac/`](iac/). Tout passe par un seul script, avec deux modes :
-
-| Mode | Usage | Secrets | Données |
-|---|---|---|---|
-| `restore` | Reconstruire **à l'identique** toute l'architecture, une zone ou une seule VM (panne, sinistre) | Coffre actuel (dépôt privé `epitacorp-secrets`) | Dernière sauvegarde PBS de chaque VM |
-| `fresh` | Déployer l'entreprise **sur un serveur neuf**, sans rien de l'ancien serveur ni de ses sauvegardes | Coffre **neuf** généré par `generate-secrets` | Annuaire AD recréé depuis l'organigramme (`annuaire.json`), royaume SSO importé |
+- **`restore`** : reconstruire à l'identique ce qui a été perdu (une VM, une zone ou tout), à partir des sauvegardes Proxmox Backup Server et des secrets actuels.
+- **`fresh`** : déployer EpitaCorp **sur un serveur neuf**, sans aucune dépendance à l'ancien. Terraform télécharge les images cloud, construit ses propres modèles et en clone les serveurs. Des secrets neufs sont générés, l'annuaire est créé depuis l'organigramme et chaque employé reçoit une fiche avec un mot de passe initial unique, à changer à la première connexion SSO.
 
 ```bash
 cd iac
-export PROXMOX_VE_ENDPOINT=https://<hôte-proxmox>:8006/
-
-# Simulation : terraform plan + ansible --check, rien n'est modifié
-./deploy.sh --mode restore --scope all --check
-
-# Restaurer une zone, ou une seule VM
-./deploy.sh --mode restore --scope zone:metier
-./deploy.sh --mode restore --scope vm:METIER-GLPI-01
-
-# Nouveau serveur : nouveaux secrets + une fiche de remise par employé, puis déploiement complet
-./deploy.sh generate-secrets --output ../epitacorp-secrets-neuf
-./deploy.sh --mode fresh --scope all --secrets ../epitacorp-secrets-neuf
+./deploy.sh --mode restore --scope vm:METIER-GLPI-01                      # reconstruire une VM perdue
+./deploy.sh generate-secrets --output ../epitacorp-secrets-neuf           # nouveau serveur : secrets neufs
+./deploy.sh --mode fresh --scope all --secrets ../epitacorp-secrets-neuf  # puis déploiement complet
 ```
 
-| Option | Rôle |
-|---|---|
-| `--mode restore\|fresh` | Reconstruction à l'identique, ou entreprise neuve |
-| `--scope all\|zone:<nom>\|vm:<NOM>` | Tout, une zone (`dmz`, `core`, `metier`, `ia`, `data`, `users`, `windows`) ou une VM de l'inventaire |
-| `--secrets DIR` | Dossier du coffre (défaut `../epitacorp-secrets`) |
-| `--check` | Simulation sans modification |
-| `--skip-terraform` | Configuration seulement, sans toucher aux VM |
-| `--yes` | Sans confirmation |
-
-**Comment les secrets sont tenus hors du dépôt.** Les 38 fichiers de configuration qui contenaient un secret sont des modèles Jinja (`{{ vault_… }}`). Les valeurs vivent dans un **coffre unique** chiffré (`ansible-vault`), hors du dépôt. Une même variable sert partout où le secret apparaît : avec des valeurs neuves, les services restent donc cohérents entre eux (même secret de client dans Keycloak et dans l'application). [`vault.example.yml`](iac/ansible/vault.example.yml) décrit chaque variable et la manière de la générer.
-
-**Arrivée d'un employé (mode `fresh`).** `generate-secrets` donne à chaque personne de l'organigramme un mot de passe initial **unique** et une fiche de remise. Le compte AD est créé avec un changement de mot de passe imposé. À la première connexion SSO, Keycloak demande le nouveau mot de passe et l'écrit dans l'AD en LDAPS, puis impose l'enrôlement TOTP.
-
-**Portabilité.** Aucune adresse d'hôte ni aucun nom de stockage ne sont figés : `terraform/variables.tf` permet de faire correspondre les stockages et les ponts réseau du nouveau serveur (`stockages`, `ponts`).
+Aucun secret n'est dans ce dépôt, même chiffré : les configurations sont des modèles alimentés par un coffre `ansible-vault` tenu à part. Les commandes, les options et les quelques étapes qui restent manuelles (installation des appliances et de Windows, nouvelle PKI…) sont documentées dans [`iac/README.md`](iac/README.md).
 
 ## Interfaces
 
@@ -289,41 +257,42 @@ Thèmes et sources de la charte : [`themes/`](themes/) et [`branding/`](branding
 | Automatisation | Terraform, Ansible, ansible-vault, Python, PowerShell, Bash, Docker Compose |
 | Cloud | Microsoft Azure (serveur de coordination VPN) |
 
-## Améliorations récentes
+## Perspectives
 
-Après une première version de l'infrastructure, plusieurs améliorations ont été apportées :
+L'architecture tient sur un seul serveur physique, dimensionné pour le projet. Les évolutions sont déjà conçues pour passer à l'échelle d'une production :
 
-- **Haute disponibilité de l'annuaire** : second contrôleur de domaine, déclaré dans toutes les applications (Keycloak, messagerie, PBS, GLPI, Zabbix, Guacamole). La bascule a été testée en arrêtant le contrôleur principal, et les délais réseau ont été réglés pour qu'un DC éteint soit abandonné en 3 s.
-- **Double authentification généralisée** : TOTP obligatoire sur le SSO Keycloak (tous les utilisateurs), sur Guacamole, Zabbix, OPNsense, PBS et Open WebUI, et TOTP partagé sur les comptes de secours.
-- **Identité visuelle EpitaCorp** sur toutes les interfaces : page de connexion Keycloak, bastion Guacamole, helpdesk GLPI, chat Element, coffre-fort Vaultwarden, forge GitLab, supervision Zabbix, messagerie et intranet.
-- **Infrastructure as Code** : premières briques Terraform et Ansible validées sur une VM jetable.
-
-## Reste à faire
+| Aujourd'hui | Évolution prévue |
+|---|---|
+| Un hyperviseur | Cluster Proxmox à 3 nœuds avec haute disponibilité : les VM redémarrent seules sur un autre nœud |
+| Sauvegardes PBS sur site | Règle 3-2-1 : réplication vers un PBS distant et copie hors ligne |
+| Un pare-feu OPNsense | Paire OPNsense en CARP + pfsync (VLAN 60 déjà réservé) |
+| Coordination VPN sur une VM cloud | Serveur VPN hébergé durablement et relié au SSO |
+| Appliances (OPNsense, TrueNAS, Windows) installées depuis leur ISO, puis prises en charge par l'IaC | Images préparées (Packer) pour un déploiement entièrement automatique |
+| IaC lancée à la demande | Intégration continue GitLab : `terraform plan` et `ansible --check` à chaque modification |
+| Assistant IA sur processeur | GPU dédié et recherche dans la documentation interne (RAG) |
 
 Feuille de route complète : [Évolutions futures](docs/rapports/04-evolutions-futures.pdf).
 
 **Priorité haute**
-- [ ] Déplacer le datastore PBS sur le stockage NVMe et superviser le remplissage des stockages.
-- [ ] **Copie des sauvegardes hors site** (PBS distant + disque hors ligne) pour respecter la règle 3-2-1.
-- [ ] Verrouiller les règles du pare-feu zone par zone (supprimer les dernières règles « any »).
-- [ ] Secrets d'infrastructure dans un coffre, changement des mots de passe par défaut.
-- [x] ~~MFA sur le SSO et les comptes d'administration~~ (fait, sauf le SIEM Wazuh).
+- Déplacer le datastore PBS sur le stockage NVMe et superviser le remplissage des stockages.
+- **Copie des sauvegardes hors site** (PBS distant + disque hors ligne) pour respecter la règle 3-2-1.
+- Affiner les règles du pare-feu zone par zone (moindre privilège sur chaque flux).
+- Rotation régulière des secrets des appliances depuis le coffre.
 
 **Priorité moyenne**
-- [ ] Second hyperviseur et cluster Proxmox avec haute disponibilité.
-- [ ] Pare-feu OPNsense de secours (CARP + pfsync, VLAN 60 déjà réservé).
-- [ ] Serveur VPN sur un hébergement pérenne, connecté au SSO.
-- [ ] Proxy web filtrant pour les postes.
-- [ ] **IaC en deux modes** : *restauration* (mêmes secrets + sauvegardes) et *déploiement vierge* sur n'importe quel serveur (secrets générés, aucune dépendance au serveur actuel), puis CI GitLab.
-- [ ] Alertes Zabbix et Wazuh branchées sur la messagerie, tableaux de bord de capacité.
+- Second hyperviseur et cluster Proxmox avec haute disponibilité.
+- Pare-feu OPNsense de secours (CARP + pfsync, VLAN 60 déjà réservé).
+- Serveur VPN sur un hébergement pérenne, connecté au SSO.
+- Proxy web filtrant pour les postes.
+- Intégration continue GitLab pour l'IaC (`terraform plan` et `ansible --check` à chaque modification).
+- MFA sur le SIEM Wazuh.
+- Alertes Zabbix et Wazuh branchées sur la messagerie, tableaux de bord de capacité.
 
 **Priorité basse**
-- [ ] Domaine public et portail client pour l'échange des livrables.
-- [ ] Gestion des postes : déploiement, chiffrement BitLocker, EDR.
-- [ ] Conformité : RGPD, PSSI, démarche ISO 27001.
-- [ ] IA interne avec GPU et recherche dans la documentation interne (RAG).
-- [ ] Tester le mode `fresh` de bout en bout sur un serveur vierge. Deux étapes restent manuelles : la nouvelle autorité de certification (`step ca init`) et le magasin de confiance de Guacamole.
-- [ ] Passer la fédération LDAP du SSO **actuel** en écriture (`WRITABLE`), comme dans le modèle du mode `fresh`, pour le changement du mot de passe initial en libre-service.
+- Domaine public et portail client pour l'échange des livrables.
+- Gestion des postes : déploiement, chiffrement BitLocker, EDR.
+- Conformité : RGPD, PSSI, démarche ISO 27001.
+- IA interne avec GPU et recherche dans la documentation interne (RAG).
 
 ## Équipe
 

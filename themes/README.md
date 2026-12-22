@@ -30,4 +30,3 @@ Le préfixe `zz-` fait charger l'extension en dernier, après l'authentification
 - **Fichiers de messages Keycloak** : une apostrophe s'écrit `''` (format Java `MessageFormat`).
 - **Vaultwarden 2026.x** utilise l'échelle de couleurs `--color-brand-*`. Les anciennes variables `--color-primary-*` ne suffisent plus.
 - **Langue** : toutes les interfaces démarrent en français. L'anglais reste disponible : boutons FR / EN sur la connexion et l'intranet, préférences de chaque application ailleurs.
-- **Tests** : chaque thème a été vérifié dans un conteneur local de la même version que la production (Keycloak 26.0, Guacamole 1.6.0, Vaultwarden 1.37.5, Element 1.12.36, Roundcube).

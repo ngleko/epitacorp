@@ -57,7 +57,7 @@ services:
         # Valve » lit la vraie IP dans X-Forwarded-For, uniquement si la
         # requête vient du proxy (anti-usurpation).
         REMOTE_IP_VALVE_ENABLED: 'true'
-        # 12/12/2026 : le nginx du bastion (10.0.10.11) est aussi un relais de confiance.
+        # le nginx du bastion (10.0.10.11) est aussi un relais de confiance.
         PROXY_ALLOWED_IPS_REGEX: '10\.0\.10\.(10|11)'
         PROXY_IP_HEADER: 'X-Forwarded-For'
         PROXY_PROTOCOL_HEADER: 'X-Forwarded-Proto'
@@ -71,7 +71,7 @@ services:
       volumes:
         - ./recordings:/var/lib/guacamole/recordings:ro
         - ./certs:/etc/guacamole-certs:ro
-        - ./guacamole-home:/etc/guacamole:ro   # ldap-servers.yml, 2 DC - Claude 10/12/2026
+        - ./guacamole-home:/etc/guacamole:ro   # ldap-servers.yml, 2 DC
       depends_on:
         - guacd
         - guacamole-db

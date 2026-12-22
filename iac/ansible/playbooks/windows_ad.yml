@@ -1,6 +1,6 @@
 ---
-# EpitaCorp 2 — Active Directory : contrôleurs de domaine, OU, groupes, comptes, DNS, GPO, LAPS.
-# Données : files/ad/annuaire.json (exporté de CORE-AD-02 le 10/12/2026, sans aucun mot de passe)
+# EpitaCorp — Active Directory : contrôleurs de domaine, OU, groupes, comptes, DNS, GPO, LAPS.
+# Données : files/ad/annuaire.json (export de l'annuaire, sans aucun mot de passe)
 #           files/ad/gpo-sauvegarde.zip (Backup-GPO -All des 13 GPO).
 #
 # Prérequis : collections « ansible-galaxy collection install microsoft.ad ansible.windows »,

@@ -1619,7 +1619,7 @@
       "mail": "leonce.koman@epitacorp.fr",
       "titre": "Administrateur systèmes et réseaux (équipe projet EpitaCorp)",
       "service": "Informatique",
-      "description": "Compte utilisateur (usage quotidien) - créé par Claude le 09/12/2026 pour Léonce ; compte admin séparé : adm-leonce",
+      "description": "Compte utilisateur (usage quotidien); compte admin séparé : adm-leonce",
       "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
       "actif": true,
       "mdp_n_expire_jamais": false
@@ -1633,7 +1633,7 @@
       "mail": "clement.hoyaux@epitacorp.fr",
       "titre": "Administrateur systèmes et réseaux (équipe projet EpitaCorp)",
       "service": "Informatique",
-      "description": "Compte utilisateur (usage quotidien) - créé par Claude le 09/12/2026 pour Clément ; compte admin séparé : adm-clement",
+      "description": "Compte utilisateur (usage quotidien); compte admin séparé : adm-clement",
       "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
       "actif": true,
       "mdp_n_expire_jamais": false
@@ -1647,7 +1647,7 @@
       "mail": "abel.tiene@epitacorp.fr",
       "titre": "Administrateur systèmes et réseaux (équipe projet EpitaCorp)",
       "service": "Informatique",
-      "description": "Compte utilisateur (usage quotidien) - créé par Claude le 09/12/2026 pour Abel ; compte admin séparé : adm-abel",
+      "description": "Compte utilisateur (usage quotidien); compte admin séparé : adm-abel",
       "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
       "actif": true,
       "mdp_n_expire_jamais": false
@@ -1703,7 +1703,7 @@
       "mail": null,
       "titre": null,
       "service": null,
-      "description": "Jonction du NAS DATA-NAS-01 au domaine uniquement (cree par Claude 09/12/2026)",
+      "description": "Jonction du NAS DATA-NAS-01 au domaine uniquement",
       "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
       "actif": true,
       "mdp_n_expire_jamais": true

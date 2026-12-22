@@ -52,7 +52,7 @@
     state: present
     update_cache: true
     # Dépôts ajoutés juste avant (Zabbix, Wazuh…) : rafraîchir tout de suite, sinon apt les ignore
-    # pendant 1 h (défaut corrigé au test IaC du 11/12/2026).
+    # pendant 1 h.
     cache_valid_time: "{{ 0 if (base is changed or wazuh_tmp is changed) else 3600 }}"
 
 - name: "Agent GLPI (pas de dépôt, paquet officiel 1.21 rangé dans files/paquets/, SHA-256 a17c94e6…)"
@@ -80,7 +80,7 @@
 
 # Les agents de supervision ne démarrent qu'en fin de playbook (site.yml), une fois leur vraie
 # configuration copiée par fichiers_hote : l'agent Wazuh refuse de démarrer avec le fichier
-# d'usine (MANAGER_IP), constaté au test IaC du 11/12/2026.
+# d'usine (MANAGER_IP).
 - name: Agents de supervision activés au boot (démarrés en fin de playbook)
   ansible.builtin.service:
     name: "{{ item }}"

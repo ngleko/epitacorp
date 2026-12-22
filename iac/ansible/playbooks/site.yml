@@ -1,5 +1,5 @@
 ---
-# EpitaCorp 2 — configuration de tous les serveurs Linux, depuis DMZ-BASTION-01.
+# EpitaCorp — configuration de tous les serveurs Linux, depuis DMZ-BASTION-01.
 # Vérifier sans rien modifier :  ansible-playbook playbooks/site.yml --check --diff
 # Appliquer :                    ansible-playbook playbooks/site.yml [--limit NOM-VM]
 - name: Serveurs Linux EpitaCorp

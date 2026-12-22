@@ -1,4 +1,4 @@
-# Guacamole (bastion) — HTTPS Step-CA, cree par Claude le 09/12/2026
+# Guacamole (bastion) — HTTPS Step-CA
 server {
 	listen 80;
 	server_name guacamole.epitacorp.local bastion.epitacorp.local bastion.epitacorp.fr dmz-bastion-01.epitacorp.local;

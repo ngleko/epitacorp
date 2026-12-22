@@ -50,7 +50,7 @@ write_files:
       maxretry = 4
       bantime = 1h
   # Canal serveur Vaultwarden -> Keycloak : CORE-IAM-01 en direct (METIER -> DMZ 443 fermé).
-  # Dans le modèle cloud-init, sinon /etc/hosts est réécrit au démarrage (incident GLPI du 09/12/2026).
+  # Dans le modèle cloud-init, sinon /etc/hosts est réécrit à chaque démarrage.
   - path: /etc/cloud/templates/hosts.debian.tmpl
     append: true
     content: |

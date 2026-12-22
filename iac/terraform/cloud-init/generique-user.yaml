@@ -1,0 +1,23 @@
+#cloud-config
+# Serveurs installés à l'origine depuis un ISO (proxy, bastion, supervision, messagerie, SIEM,
+# poste Linux) : en déploiement vierge, ils sont clonés du modèle Ubuntu avec ce socle minimal.
+# Ansible applique ensuite toute leur configuration (playbooks/site.yml).
+manage_etc_hosts: true
+timezone: Europe/Paris
+ssh_pwauth: false
+disable_root: true
+users:
+  - name: epitacorp
+    gecos: EpitaCorp admin
+    shell: /bin/bash
+    lock_passwd: false
+    passwd: "__EPITADMIN_PASSWD_HASH__"
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILL152Nqg5urJDPwmbSogAtTKtDEdWCLQnK16GBXOiVA clement@clement-ThinkBook-16-G7-ARP
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGHUUOSwBJeerzVpUR28AJJyBfyLNAN/5JARPVFDnMHH keynox@kali
+package_update: true
+packages:
+  - qemu-guest-agent
+runcmd:
+  - [systemctl, enable, --now, qemu-guest-agent]

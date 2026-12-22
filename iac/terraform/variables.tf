@@ -13,7 +13,7 @@ variable "reconstruction" {
 variable "vms_eteintes" {
   description = "VM laissées éteintes"
   type        = list(string)
-  default     = ["DMZ-MANAGEMENT"]
+  default     = []
 }
 
 variable "modeles_clone" {
@@ -37,7 +37,7 @@ variable "modeles_clone" {
   }
 }
 
-# --- Portabilité vers un autre serveur (mode « fresh ») : ajout du 22/12/2026 -----------------------
+# --- Portabilité vers un autre serveur ------------------------------------------------------------
 variable "stockages" {
   description = "Correspondance stockage d'origine → stockage du serveur cible, ex. { \"nvme-data\" = \"local-lvm\" }. Vide = mêmes noms."
   type        = map(string)
@@ -60,4 +60,36 @@ variable "cloudinit_passwd_hashes" {
   type        = map(string)
   sensitive   = true
   default     = {}
+}
+
+# --- Déploiement vierge -------------------------------------------------------------------------
+variable "vierge" {
+  description = "true = serveur neuf : modèles construits par Terraform, aucune VM existante importée, lecteurs CD vides, serveurs Linux tous clonés."
+  type        = bool
+  default     = false
+}
+
+variable "construire_modeles" {
+  description = "Reconstruire seulement les modèles 9000/9001 (ex. modèles perdus en mode restore)."
+  type        = bool
+  default     = false
+}
+
+variable "stockage_images" {
+  description = "Stockage « iso » de l'hôte où Terraform télécharge les images cloud."
+  type        = string
+  default     = "local"
+}
+
+variable "linux_sans_cloudinit" {
+  description = "Serveurs Linux installés à l'origine depuis un ISO : adresse donnée au clone en déploiement vierge."
+  type        = map(object({ ip = string, passerelle = string }))
+  default = {
+    "DMZ-PROXY-01"   = { ip = "10.0.10.10/24", passerelle = "10.0.10.1" }
+    "DMZ-BASTION-01" = { ip = "10.0.10.11/24", passerelle = "10.0.10.1" }
+    "CORE-MON-01"    = { ip = "10.0.20.13/24", passerelle = "10.0.20.1" }
+    "METIER-MAIL-01" = { ip = "10.0.30.10/24", passerelle = "10.0.30.1" }
+    "DATA-SIEM-01"   = { ip = "10.0.40.12/24", passerelle = "10.0.40.1" }
+    "USERS-LNX-01"   = { ip = "10.0.50.11/24", passerelle = "10.0.50.1" }
+  }
 }

@@ -44,7 +44,7 @@ services:
       - ./realm-epitacorp.json:/opt/keycloak/data/import/realm-epitacorp.json:ro
       # CA interne pour valider LDAPS vers l'AD
       - ./epitacorp-ca.crt:/opt/keycloak/conf/truststores/epitacorp-ca.crt:ro
-      # Thème de connexion EpitaCorp (charte du 22/12/2026)
+      # Thème de connexion EpitaCorp
       - ./themes/epitacorp:/opt/keycloak/themes/epitacorp:ro
     ports:
       - "10.0.20.15:8080:8080"

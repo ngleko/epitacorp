@@ -23,7 +23,7 @@ server {
     # Page d'accueil EpitaCorp (contourne le bug Element 1.12.36 : bouton Create account non masque)
     location = /welcome-epitacorp.html { alias /var/www/chat/welcome-epitacorp.html; }
     location = /logo-epitacorp.svg { alias /var/www/chat/logo-epitacorp.svg; }
-    # EpitaCorp (22/12/2026) : page d'accueil, logos et fond
+    # EpitaCorp : page d'accueil, logos et fond
     location ^~ /epitacorp/ { alias /var/www/chat/epitacorp/; }
     location / { proxy_pass http://127.0.0.1:8080; }
 }

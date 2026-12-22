@@ -112,7 +112,7 @@ echo "2. Entité racine\n";
 (new Entity())->update([
     'id'               => 0,
     'name'             => 'EpitaCorp',
-    'enable_custom_css' => 1,                       // charte EpitaCorp (22/12/2026)
+    'enable_custom_css' => 1,                       // charte EpitaCorp
     'custom_css_code'  => file_get_contents(__DIR__ . '/epitacorp-glpi.css'),
     'auto_assign_mode' => Entity::AUTO_ASSIGN_CATEGORY_HARDWARE, // groupe de la catégorie, sinon du matériel
 ]);

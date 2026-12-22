@@ -1,7 +1,7 @@
 # Fichiers cloud-init (snippets) utilisés par les VM Linux, stockés sur « local:snippets ».
 # Envoyés uniquement en reconstruction : en temps normal ils sont déjà sur l'hôte.
 resource "proxmox_virtual_environment_file" "cloud_init" {
-  for_each = var.reconstruction ? fileset("${path.module}/cloud-init", "*.yaml") : toset([])
+  for_each = var.reconstruction || var.vierge ? fileset("${path.module}/cloud-init", "*.yaml") : toset([])
 
   node_name    = var.node_name
   datastore_id = "local"

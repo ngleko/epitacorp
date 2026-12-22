@@ -70,7 +70,7 @@ catalogue_services:
     compose: /opt/vaultwarden
     note: "Coffre (données chiffrées des utilisateurs, /opt/vaultwarden/data) : restaurer depuis PBS."
   gitlab:
-    # Ajouté le 22/12/2026 : forge Git (GitLab CE Omnibus), dépôt de paquets officiel GitLab.
+    # Forge Git (GitLab CE Omnibus), depuis le dépôt de paquets officiel GitLab.
     installer:
       - cmd: "curl -fsSL https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh | bash && apt-get install -y gitlab-ce"
         cree: /opt/gitlab/bin/gitlab-ctl

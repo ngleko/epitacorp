@@ -83,7 +83,7 @@ oidc_providers:
         email_template: "{{ '{{' }} user.email }}"
 
 # Tous les clients VPN arrivent via 10.0.10.13 (passerelle NetBird) : la limite par adresse est relevee,
-# les limites par compte et par echec restent actives (Claude 09/12/2026)
+# les limites par compte et par echec restent actives
 rc_login:
   address:
     per_second: 1

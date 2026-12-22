@@ -1,4 +1,4 @@
-# EpitaCorp 2 — machines virtuelles de l'hôte Proxmox « pve »
+# EpitaCorp — machines virtuelles de l'hôte Proxmox « pve »
 #
 # Une ressource par VM, décrite dans vms.tf (généré depuis les « qm config » réels).
 # - Infra existante : les blocs « import » (imports.tf) rattachent chaque VM réelle à ce code ;
@@ -8,7 +8,8 @@
 #   à restaurer depuis PBS ou à réinstaller, voir README).
 
 resource "proxmox_virtual_environment_vm" "vm" {
-  for_each = local.vms
+  for_each   = local.vms
+  depends_on = [proxmox_virtual_environment_vm.modele, proxmox_virtual_environment_file.cloud_init]
 
   node_name   = var.node_name
   vm_id       = each.value.vm_id
@@ -17,7 +18,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
   template    = each.value.template
   on_boot     = each.value.on_boot
   started     = each.value.template ? false : !contains(var.vms_eteintes, each.key)
-  protection  = true # refus de suppression (protection Proxmox activée le 10/12/2026)
+  protection  = true # Proxmox refuse la suppression de la VM
 
   bios          = each.value.bios
   machine       = each.value.machine
@@ -26,9 +27,9 @@ resource "proxmox_virtual_environment_vm" "vm" {
 
   # Reconstruction des serveurs Linux : clone du modèle cloud-init correspondant.
   dynamic "clone" {
-    for_each = var.reconstruction && contains(keys(var.modeles_clone), each.key) ? [1] : []
+    for_each = (var.reconstruction || var.vierge) && (contains(keys(var.modeles_clone), each.key) || (var.vierge && contains(keys(var.linux_sans_cloudinit), each.key))) ? [1] : []
     content {
-      vm_id = var.modeles_clone[each.key]
+      vm_id = lookup(var.modeles_clone, each.key, 9000)
       full  = true
     }
   }
@@ -134,12 +135,17 @@ resource "proxmox_virtual_environment_vm" "vm" {
     for_each = slice(each.value.cdroms, 0, min(1, length(each.value.cdroms)))
     content {
       interface = cdrom.value.interface
-      file_id   = cdrom.value.file_id
+      file_id   = var.vierge ? "none" : cdrom.value.file_id # serveur neuf : ISO à insérer à la main
     }
   }
 
   dynamic "initialization" {
-    for_each = each.value.cloud_init == null ? [] : [each.value.cloud_init]
+    for_each = each.value.cloud_init != null ? [each.value.cloud_init] : (
+      var.vierge && contains(keys(var.linux_sans_cloudinit), each.key) ? [{
+        interface    = "ide2", datastore_id = "nvme-data", ipv4_address = var.linux_sans_cloudinit[each.key].ip,
+        ipv4_gateway = var.linux_sans_cloudinit[each.key].passerelle, dns_servers = [var.linux_sans_cloudinit[each.key].passerelle],
+        dns_domain   = "epitacorp.local", user_data_file_id = "local:snippets/generique-user.yaml", username = null, ssh_keys = []
+    }] : [])
     content {
       interface         = initialization.value.interface
       datastore_id      = lookup(var.stockages, initialization.value.datastore_id, initialization.value.datastore_id)
@@ -182,5 +188,4 @@ resource "proxmox_virtual_environment_vm" "vm" {
     ignore_changes = [clone, smbios, scsi_hardware, description]
   }
 
-  depends_on = [proxmox_virtual_environment_file.cloud_init]
 }

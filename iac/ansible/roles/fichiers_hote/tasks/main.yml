@@ -4,7 +4,7 @@
 # Les fichiers chiffrés par ansible-vault sont déchiffrés à la volée par Ansible.
 
 # Sur un serveur neuf, certains dossiers n'existent pas encore (ex. /var/www/intranet) : on les crée
-# (root, 0755). Un dossier déjà présent n'est pas modifié (ajout du 11/12/2026, test IaC).
+# (root, 0755). Un dossier déjà présent n'est pas modifié.
 - name: Dossiers des fichiers de configuration
   ansible.builtin.file:
     path: "{{ item }}"
@@ -23,7 +23,7 @@
   register: copies_simples
 
 # Fichiers qui contiennent des secrets : ce sont des modèles Jinja ({{ vault_* }}). Les valeurs viennent
-# du coffre unique (dépôt epitacorp-secrets, ou coffre neuf de « deploy.sh generate-secrets »). Depuis le 22/12/2026.
+# du coffre unique (dépôt epitacorp-secrets, ou coffre neuf de « deploy.sh generate-secrets »).
 - name: Fichiers de configuration avec secrets (modèles rendus avec le coffre)
   ansible.builtin.template:
     src: "{{ inventory_dir }}/../host_files/{{ inventory_hostname }}{{ item.path }}"
@@ -43,7 +43,7 @@
   ansible.builtin.set_fact:
     copies: { results: "{{ copies_simples.results + (copies_secrets.results | rejectattr('skipped', 'defined') | list) }}" }
 
-# Liens symboliques relevés (host_vars/<VM>/liens.yml, ex. sites nginx activés). Ajout du 11/12/2026.
+# Liens symboliques relevés (host_vars/<VM>/liens.yml, ex. sites nginx activés).
 - name: Liens symboliques
   ansible.builtin.file:
     path: "{{ item.path }}"

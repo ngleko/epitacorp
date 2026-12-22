@@ -13,7 +13,7 @@ provider "proxmox" {
     agent    = false
     username = "root"
     # Adresse de l'hôte vue depuis la machine qui lance Terraform (sinon le fournisseur vise l'adresse
-    # locale de l'hôte, souvent injoignable). Corrigé le 11/12/2026, paramétré le 22/12/2026.
+    # locale de l'hôte, souvent injoignable).
     node {
       name    = var.node_name
       address = var.proxmox_ssh_address

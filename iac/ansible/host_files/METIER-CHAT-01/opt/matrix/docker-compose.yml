@@ -2,7 +2,7 @@
 # TLS terminé par nginx sur la VM (certificat Step-CA) ; les conteneurs n'écoutent que sur 127.0.0.1
 # (Docker contourne ufw : ne jamais publier ces ports sur 0.0.0.0).
 # Base PostgreSQL : DATA-SGBD-01 (10.0.40.10, TLS obligatoire), base « synapse ».
-# Versions épinglées au déploiement du 08/12/2026 (mettre à jour volontairement, après snapshot).
+# Versions épinglées (mettre à jour volontairement, après snapshot).
 services:
   synapse:
     image: matrixdotorg/synapse:v1.167.0

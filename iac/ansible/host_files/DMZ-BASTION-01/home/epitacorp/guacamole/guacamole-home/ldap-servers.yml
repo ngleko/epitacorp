@@ -1,4 +1,4 @@
-# Serveurs AD utilises par Guacamole, essayes dans l'ordre (Claude, 10/12/2026).
+# Serveurs AD utilises par Guacamole, essayes dans l'ordre.
 # Les autres parametres LDAP viennent de ldap.env.
 - hostname: core-ad-02.epitacorp.local
 - hostname: core-ad-01.epitacorp.local

@@ -1,4 +1,4 @@
-Acquire::http::Proxy "http://apt.epitacorp.local:3142";  // miroir interne apt-cacher-ng (Claude 09/12/2026)
+Acquire::http::Proxy "http://apt.epitacorp.local:3142";  // miroir interne apt-cacher-ng
 Acquire::https::Proxy "DIRECT";  // depots tiers HTTPS en direct
 Acquire::https::Proxy::repo.zabbix.com "http://apt.epitacorp.local:3142";
 Acquire::https::Proxy::packages.wazuh.com "http://apt.epitacorp.local:3142";

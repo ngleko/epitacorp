@@ -77,6 +77,11 @@ if [[ $SKIP_TF -eq 0 ]]; then
   export PROXMOX_VE_PASSWORD="${PROXMOX_VE_PASSWORD:-$(coffre vault_proxmox_root_password)}"
   export PROXMOX_VE_SSH_PASSWORD="$PROXMOX_VE_PASSWORD"
   export TF_VAR_proxmox_ssh_address="$HOTE" TF_VAR_reconstruction=true
+  if [[ "$MODE" == "fresh" ]]; then
+    export TF_VAR_vierge=true          # modèles construits par Terraform, rien d'existant importé
+  elif ! ssh "$SSH_PVE" "qm status 9000 && qm status 9001" >/dev/null 2>&1; then
+    export TF_VAR_construire_modeles=true   # modèles perdus : Terraform les reconstruit
+  fi
   export TF_VAR_cloudinit_passwd_hashes="$(coffre vault_cloudinit_passwd_hashes)"
 
   if [[ "$MODE" == "restore" ]]; then
@@ -95,7 +100,7 @@ if [[ $SKIP_TF -eq 0 ]]; then
   cd "$ICI/terraform"
   terraform init -input=false >/dev/null
   CIBLES=(); for vm in "${VMS[@]}"; do CIBLES+=("-target=proxmox_virtual_environment_vm.vm[\"$vm\"]"); done
-  CIBLES+=("-target=proxmox_virtual_environment_file.cloud_init")
+  CIBLES+=("-target=proxmox_virtual_environment_file.cloud_init" "-target=proxmox_virtual_environment_vm.modele")
   if [[ $CHECK -eq 1 ]]; then terraform plan -input=false "${CIBLES[@]}"
   else terraform apply -input=false "${CIBLES[@]}" $([[ $YES -eq 1 ]] && echo -auto-approve); fi
   cd "$ICI/ansible"

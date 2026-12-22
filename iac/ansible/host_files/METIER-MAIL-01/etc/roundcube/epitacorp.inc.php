@@ -1,5 +1,5 @@
 <?php
-// Messagerie web EpitaCorp (Claude 09/12/2026, charte EpitaCorp 22/12/2026)
+// Messagerie web EpitaCorp
 $config['imap_host'] = 'ssl://mail.epitacorp.local:993';
 $config['smtp_host'] = 'tls://mail.epitacorp.local:587';
 $config['smtp_user'] = '%u';

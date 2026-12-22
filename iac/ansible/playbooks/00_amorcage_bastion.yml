@@ -1,5 +1,5 @@
 ---
-# EpitaCorp 2 — amorçage : fait de DMZ-BASTION-01 le contrôleur Ansible.
+# EpitaCorp — amorçage : fait de DMZ-BASTION-01 le contrôleur Ansible.
 # À lancer UNE fois, depuis le PC d'administration (accès Tailscale à l'hôte Proxmox) :
 #   ansible-playbook playbooks/00_amorcage_bastion.yml -k        (-k : mot de passe root de l'hôte)
 #

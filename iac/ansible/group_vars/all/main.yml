@@ -6,7 +6,7 @@ serveur_zabbix: 10.0.20.13
 serveur_wazuh: 10.0.40.12
 
 # Paquets du socle (tous les serveurs Linux)
-# Version de l'agent Wazuh = version du serveur DATA-SIEM-01 (relevée le 11/12/2026).
+# Version de l'agent Wazuh = version du serveur DATA-SIEM-01.
 wazuh_version: "4.14.11-1"
 
 paquets_socle:

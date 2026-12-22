@@ -1,4 +1,4 @@
-# EpitaCorp - service IA (cree le 08/12/2026). Versions FIGEES : ne pas passer en latest/main.
+# EpitaCorp - service IA. Versions FIGEES : ne pas passer en latest/main.
 services:
   open-webui:
     image: ghcr.io/open-webui/open-webui:v0.13.5

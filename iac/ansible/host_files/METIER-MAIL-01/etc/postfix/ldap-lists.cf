@@ -1,0 +1,13 @@
+server_host = ldaps://core-ad-02.epitacorp.local ldaps://core-ad-01.epitacorp.local
+version = 3
+bind = yes
+bind_dn = svc-mail-ldap@epitacorp.local
+bind_pw = {{ vault_ad_svc_mail_ldap_password }}
+tls_ca_cert_file = /etc/ssl/certs/ca-certificates.crt
+tls_require_cert = yes
+domain = epitacorp.fr
+search_base = OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local
+scope = sub
+query_filter = (&(objectClass=group)(mail=%s))
+special_result_attribute = member
+leaf_result_attribute = mail

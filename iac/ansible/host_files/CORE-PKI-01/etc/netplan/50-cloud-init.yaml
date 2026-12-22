@@ -1,0 +1,18 @@
+network:
+  version: 2
+  ethernets:
+    eth0:
+      match:
+        macaddress: "bc:24:11:ac:20:e6"
+      addresses:
+      - "10.0.20.12/24"
+      nameservers:
+        addresses:
+        - 10.0.20.16
+        - 10.0.20.1
+        search:
+        - epita.fr
+      set-name: "eth0"
+      routes:
+      - to: "default"
+        via: "10.0.20.1"

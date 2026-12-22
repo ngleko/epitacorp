@@ -1,0 +1,95 @@
+#cloud-config
+# METIER-GIT-01 (VMID 317, 10.0.30.17, VLAN 30) — forge Git interne (GitLab CE, paquet Omnibus)
+# https://git.epitacorp.local : nginx intégré (TLS Step-CA) ; Git SSH par gitlab-sshd sur 2222
+# PostgreSQL et Redis intégrés au paquet ; connexion SSO EpitaCorp (Keycloak, client « gitlab »)
+# 4 vCPU / 8 Go / 60 Go (prérequis GitLab : 8 Go recommandés)
+hostname: metier-git-01
+fqdn: metier-git-01.epitacorp.local
+manage_etc_hosts: true
+timezone: Europe/Paris
+ssh_pwauth: false
+disable_root: true
+users:
+  - name: epitadmin
+    gecos: EpitaCorp admin
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILL152Nqg5urJDPwmbSogAtTKtDEdWCLQnK16GBXOiVA clement@clement-ThinkBook-16-G7-ARP
+package_update: true
+package_upgrade: false   # mise à jour faite ensuite dans une unité systemd détachée (cf. vm-build-gotchas)
+packages:
+  - qemu-guest-agent
+  - ufw
+  - chrony
+  - unattended-upgrades
+  - fail2ban
+  - gnupg
+  - ca-certificates
+  - openssh-server
+  - jq
+  - curl
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      AllowUsers epitadmin
+      MaxAuthTries 3
+      X11Forwarding no
+  - path: /etc/chrony/sources.d/epitacorp.sources
+    content: |
+      server 10.0.30.1 iburst
+  - path: /etc/fail2ban/jail.d/sshd.local
+    content: |
+      [sshd]
+      enabled = true
+      maxretry = 4
+      bantime = 1h
+  # Canal serveur GitLab -> Keycloak : CORE-IAM-01 en direct (le DNS AD répond 10.0.10.10 = proxy DMZ,
+  # fermé depuis Métier). Dans le modèle cloud-init, sinon /etc/hosts est réécrit au démarrage.
+  - path: /etc/cloud/templates/hosts.debian.tmpl
+    append: true
+    content: |
+
+      # EpitaCorp : GitLab -> Keycloak (CORE-IAM-01), indépendant du DNS
+      10.0.20.15 sso.epitacorp.local
+  # Racine EpitaCorp (publique) : Keycloak, PostgreSQL et SMTP en TLS vérifié
+  - path: /usr/local/share/ca-certificates/epitacorp-root-ca.crt
+    content: |
+      -----BEGIN CERTIFICATE-----
+      MIIBpzCCAU2gAwIBAgIUInd0UtCXL1GS8eCDwbFHWqVBcPUwCgYIKoZIzj0EAwIw
+      MDESMBAGA1UECgwJRXBpdGFDb3JwMRowGAYDVQQDDBFFcGl0YUNvcnAgUm9vdCBD
+      QTAeFw0yNjEwMjcxMjQwMDRaFw0zNjEwMjQxMjQwMDRaMDAxEjAQBgNVBAoMCUVw
+      aXRhQ29ycDEaMBgGA1UEAwwRRXBpdGFDb3JwIFJvb3QgQ0EwWTATBgcqhkjOPQIB
+      BggqhkjOPQMBBwNCAASk55u2Qas7cZ68OjB+mudaCX2Eyi3OUVNj8eig3XM+1NT9
+      9J/fsjnUQFkpOz6AhF7xDzdzENPR9t+1xXObPkTuo0UwQzASBgNVHRMBAf8ECDAG
+      AQH/AgEBMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUNlHgVxJpGAh+SAl+7Dk1
+      hoefrNowCgYIKoZIzj0EAwIDSAAwRQIgUYLqS4W5W1OfeGRX/fV0/FwKrIYxf1Cc
+      LfC5vMfIzAECIQDaPK2YCgAg9O1dLffHz/M500w3Lhv2CdV+NhNi09Uz/w==
+      -----END CERTIFICATE-----
+runcmd:
+  - [update-ca-certificates]
+  - [sed, -i, 's/^pool /#pool /', /etc/chrony/chrony.conf]
+  - [systemctl, enable, --now, qemu-guest-agent]
+  - [systemctl, restart, ssh]
+  - [systemctl, restart, chrony]
+  - [systemctl, restart, fail2ban]
+  - [mkdir, -p, /etc/ssl/epitacorp]
+  - [ufw, default, deny, incoming]
+  - [ufw, default, allow, outgoing]
+  # Administration : bastion + zone Core
+  - [ufw, allow, from, 10.0.10.11, to, any, port, '22', proto, tcp]
+  - [ufw, allow, from, 10.0.20.0/24, to, any, port, '22', proto, tcp]
+  # HTTPS + Git SSH (2222) : postes, Core, Métier, VPN NetBird (DMZ-VPN-01)
+  - [ufw, allow, from, 10.0.50.0/24, to, any, port, '443,2222', proto, tcp]
+  - [ufw, allow, from, 10.0.20.0/24, to, any, port, '443,2222', proto, tcp]
+  - [ufw, allow, from, 10.0.30.0/24, to, any, port, '443,2222', proto, tcp]
+  - [ufw, allow, from, 10.0.10.13, to, any, port, '443,2222', proto, tcp, comment, 'VPN NetBird via DMZ-VPN-01']
+  - [ufw, allow, from, 10.0.50.0/24, to, any, port, '80', proto, tcp]
+  - [ufw, allow, from, 10.0.10.13, to, any, port, '80', proto, tcp, comment, 'VPN NetBird via DMZ-VPN-01']
+  # Supervision
+  - [ufw, allow, from, 10.0.20.13, to, any, port, '10050', proto, tcp]
+  - [ufw, --force, enable]

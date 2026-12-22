@@ -1,0 +1,15 @@
+server { listen 80; server_name webmail.epitacorp.local; return 301 https://webmail.epitacorp.local$request_uri; }
+server {
+    listen 443 ssl http2;
+    server_name webmail.epitacorp.local;
+    ssl_certificate /etc/nginx/ssl/webmail.crt; ssl_certificate_key /etc/nginx/ssl/webmail.key;
+    ssl_protocols TLSv1.2 TLSv1.3; server_tokens off;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header X-Content-Type-Options nosniff always;
+    root /var/lib/roundcube/public_html; index index.php;
+    client_max_body_size 25m;
+    location ~ ^/(config|temp|logs|bin|SQL|installer)/ { deny all; }
+    location / { try_files $uri $uri/ /index.php; }
+    location ~ \.php$ { include snippets/fastcgi-php.conf; fastcgi_pass unix:/run/php/php8.3-fpm.sock; }
+}

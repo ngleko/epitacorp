@@ -217,6 +217,44 @@ Détail complet : [PCA / PRA](docs/rapports/03-PCA-PRA.pdf).
 - **Les secrets** sont dans un dépôt privé distinct, chiffré avec `ansible-vault`. Ce dépôt n'en contient aucun, même chiffré.
 - **Testé** : une VM jetable a été recréée par Terraform puis configurée par Ansible, et le service répondait à l'identique, avec un deuxième passage sans changement (idempotence).
 
+Le code est dans [`iac/`](iac/). Tout passe par un seul script, avec deux modes :
+
+| Mode | Usage | Secrets | Données |
+|---|---|---|---|
+| `restore` | Reconstruire **à l'identique** toute l'architecture, une zone ou une seule VM (panne, sinistre) | Coffre actuel (dépôt privé `epitacorp-secrets`) | Dernière sauvegarde PBS de chaque VM |
+| `fresh` | Déployer l'entreprise **sur un serveur neuf**, sans rien de l'ancien serveur ni de ses sauvegardes | Coffre **neuf** généré par `generate-secrets` | Annuaire AD recréé depuis l'organigramme (`annuaire.json`), royaume SSO importé |
+
+```bash
+cd iac
+export PROXMOX_VE_ENDPOINT=https://<hôte-proxmox>:8006/
+
+# Simulation : terraform plan + ansible --check, rien n'est modifié
+./deploy.sh --mode restore --scope all --check
+
+# Restaurer une zone, ou une seule VM
+./deploy.sh --mode restore --scope zone:metier
+./deploy.sh --mode restore --scope vm:METIER-GLPI-01
+
+# Nouveau serveur : nouveaux secrets + une fiche de remise par employé, puis déploiement complet
+./deploy.sh generate-secrets --output ../epitacorp-secrets-neuf
+./deploy.sh --mode fresh --scope all --secrets ../epitacorp-secrets-neuf
+```
+
+| Option | Rôle |
+|---|---|
+| `--mode restore\|fresh` | Reconstruction à l'identique, ou entreprise neuve |
+| `--scope all\|zone:<nom>\|vm:<NOM>` | Tout, une zone (`dmz`, `core`, `metier`, `ia`, `data`, `users`, `windows`) ou une VM de l'inventaire |
+| `--secrets DIR` | Dossier du coffre (défaut `../epitacorp-secrets`) |
+| `--check` | Simulation sans modification |
+| `--skip-terraform` | Configuration seulement, sans toucher aux VM |
+| `--yes` | Sans confirmation |
+
+**Comment les secrets sont tenus hors du dépôt.** Les 38 fichiers de configuration qui contenaient un secret sont des modèles Jinja (`{{ vault_… }}`). Les valeurs vivent dans un **coffre unique** chiffré (`ansible-vault`), hors du dépôt. Une même variable sert partout où le secret apparaît : avec des valeurs neuves, les services restent donc cohérents entre eux (même secret de client dans Keycloak et dans l'application). [`vault.example.yml`](iac/ansible/vault.example.yml) décrit chaque variable et la manière de la générer.
+
+**Arrivée d'un employé (mode `fresh`).** `generate-secrets` donne à chaque personne de l'organigramme un mot de passe initial **unique** et une fiche de remise. Le compte AD est créé avec un changement de mot de passe imposé. À la première connexion SSO, Keycloak demande le nouveau mot de passe et l'écrit dans l'AD en LDAPS, puis impose l'enrôlement TOTP.
+
+**Portabilité.** Aucune adresse d'hôte ni aucun nom de stockage ne sont figés : `terraform/variables.tf` permet de faire correspondre les stockages et les ponts réseau du nouveau serveur (`stockages`, `ponts`).
+
 ## Interfaces
 
 Une identité visuelle commune a été appliquée à tous les services : logo, couleurs, polices auto-hébergées, interfaces en français avec bascule FR / EN.
@@ -284,6 +322,8 @@ Feuille de route complète : [Évolutions futures](docs/rapports/04-evolutions-f
 - [ ] Gestion des postes : déploiement, chiffrement BitLocker, EDR.
 - [ ] Conformité : RGPD, PSSI, démarche ISO 27001.
 - [ ] IA interne avec GPU et recherche dans la documentation interne (RAG).
+- [ ] Tester le mode `fresh` de bout en bout sur un serveur vierge. Deux étapes restent manuelles : la nouvelle autorité de certification (`step ca init`) et le magasin de confiance de Guacamole.
+- [ ] Passer la fédération LDAP du SSO **actuel** en écriture (`WRITABLE`), comme dans le modèle du mode `fresh`, pour le changement du mot de passe initial en libre-service.
 
 ## Équipe
 

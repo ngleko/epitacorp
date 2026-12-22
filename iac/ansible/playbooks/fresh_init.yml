@@ -1,0 +1,27 @@
+---
+# EpitaCorp — initialisation du contenu en mode « fresh » (lancé par deploy.sh avant site.yml).
+# Le royaume Keycloak est créé au premier démarrage (« start --import-realm ») à partir du modèle :
+# clients SSO, fédération LDAPS vers l'AD en écriture (changement du mot de passe initial à la
+# 1re connexion, écrit dans l'AD), TOTP obligatoire. Les secrets viennent du coffre.
+- name: SSO — royaume epitacorp à importer
+  hosts: CORE-IAM-01
+  become: true
+  tasks:
+    - name: Fichier d'import du royaume (ignoré par Keycloak si le royaume existe déjà)
+      ansible.builtin.template:
+        src: ../files/keycloak/realm-epitacorp.json.j2
+        dest: /opt/keycloak/realm-epitacorp.json
+        owner: "1000"
+        mode: "0600"
+      no_log: true
+
+- name: PKI — autorité de certification neuve
+  hosts: CORE-PKI-01
+  become: true
+  tasks:
+    - name: Étape manuelle
+      ansible.builtin.debug:
+        msg: >-
+          Nouvelle PKI : « step ca init » sur CORE-PKI-01 (nom EpitaCorp), puis reporter les deux
+          « encryptedKey » de /etc/step-ca/config.json dans le coffre (vault_stepca_provisioner*_encrypted_key)
+          et relancer ./deploy.sh --mode fresh --scope vm:CORE-PKI-01. Émettre ensuite les certificats des services (/root/issue.sh).

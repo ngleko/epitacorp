@@ -1,0 +1,15 @@
+network:
+  ethernets:
+    ens18:
+      addresses:
+      - 10.0.40.12/24
+      nameservers:
+        addresses:
+        - 10.0.20.16
+        - 10.0.20.10
+        search:
+        - epitacorp.local
+      routes:
+      - to: default
+        via: 10.0.40.1
+  version: 2

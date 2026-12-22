@@ -1,0 +1,57 @@
+# METIER-CHAT-01 : /etc/nginx/sites-available/chat puis lien dans sites-enabled (supprimer « default »)
+# Certificat Step-CA (CORE-PKI-01, profil servers-1y) avec SAN chat.epitacorp.local + matrix.epitacorp.local
+server {
+    listen 80 default_server;
+    server_name chat.epitacorp.local matrix.epitacorp.local;
+    return 301 https://$host$request_uri;
+}
+
+# Element (client web) — https://chat.epitacorp.local
+server {
+    listen 443 ssl http2;
+    server_name chat.epitacorp.local;
+
+    ssl_certificate     /etc/ssl/epitacorp/chat.crt;
+    ssl_certificate_key /etc/ssl/epitacorp/chat.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header Content-Security-Policy "frame-ancestors 'self'" always;
+
+    # Page d'accueil EpitaCorp (contourne le bug Element 1.12.36 : bouton Create account non masque)
+    location = /welcome-epitacorp.html { alias /var/www/chat/welcome-epitacorp.html; }
+    location = /logo-epitacorp.svg { alias /var/www/chat/logo-epitacorp.svg; }
+    # EpitaCorp (22/12/2026) : page d'accueil, logos et fond
+    location ^~ /epitacorp/ { alias /var/www/chat/epitacorp/; }
+    location / { proxy_pass http://127.0.0.1:8080; }
+}
+
+# API Matrix (Synapse) — https://matrix.epitacorp.local
+server {
+    listen 443 ssl http2;
+    server_name matrix.epitacorp.local;
+
+    ssl_certificate     /etc/ssl/epitacorp/chat.crt;
+    ssl_certificate_key /etc/ssl/epitacorp/chat.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    client_max_body_size 50M;
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_http_version 1.1;
+
+    location ~ ^(/_matrix|/_synapse/client) { proxy_pass http://127.0.0.1:8008; }
+    # Découverte du serveur par les clients (application mobile/bureau Element)
+    location = /.well-known/matrix/client {
+        default_type application/json;
+        add_header Access-Control-Allow-Origin *;
+        return 200 '{"m.homeserver":{"base_url":"https://matrix.epitacorp.local"}}';
+    }
+    # API d'administration (/_synapse/admin) jamais exposée : tunnel SSH vers 127.0.0.1:8008
+    location / { return 404; }
+}

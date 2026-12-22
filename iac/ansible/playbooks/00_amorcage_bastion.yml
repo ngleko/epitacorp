@@ -1,0 +1,59 @@
+---
+# EpitaCorp 2 — amorçage : fait de DMZ-BASTION-01 le contrôleur Ansible.
+# À lancer UNE fois, depuis le PC d'administration (accès Tailscale à l'hôte Proxmox) :
+#   ansible-playbook playbooks/00_amorcage_bastion.yml -k        (-k : mot de passe root de l'hôte)
+#
+# Ce qu'il fait, sans SSH vers les VM (tout passe par l'agent invité « qm guest exec ») :
+#   1. installe Ansible sur le bastion et lui crée une clé SSH dédiée (~epitacorp/.ssh/id_ed25519_ansible) ;
+#   2. ajoute la clé publique sur chaque serveur Linux, limitée à l'adresse du bastion (from="10.0.10.11") ;
+#   3. copie ce dossier iac/ansible sur le bastion (~epitacorp/iac/ansible).
+# Le mot de passe du coffre (ansible-vault) est à déposer à la main dans ~epitacorp/.epitacorp-vault-pass (droits 600).
+
+- name: Amorçage du contrôleur Ansible sur DMZ-BASTION-01
+  hosts: pve
+  gather_facts: false
+  vars:
+    bastion_vmid: 111
+    utilisateur_bastion: epitacorp
+    serveurs: "{{ groups['linux'] | difference(['DMZ-BASTION-01']) }}"
+  tasks:
+    - name: Ansible installé sur le bastion et clé dédiée créée
+      ansible.builtin.shell: >-
+        qm guest exec {{ bastion_vmid }} --timeout 600 -- bash -c
+        'DEBIAN_FRONTEND=noninteractive apt-get install -y ansible >/dev/null &&
+        sudo -u {{ utilisateur_bastion }} bash -c "test -f ~/.ssh/id_ed25519_ansible ||
+        ssh-keygen -q -t ed25519 -N \"\" -C ansible-bastion -f ~/.ssh/id_ed25519_ansible" &&
+        cat /home/{{ utilisateur_bastion }}/.ssh/id_ed25519_ansible.pub'
+      register: cle
+      changed_when: false
+
+    - name: Clé publique du bastion
+      ansible.builtin.set_fact:
+        cle_bastion: "{{ (cle.stdout | from_json)['out-data'] | trim }}"
+
+    - name: Clé du bastion autorisée sur chaque serveur (depuis 10.0.10.11 seulement)
+      ansible.builtin.shell: >-
+        qm guest exec {{ hostvars[item].vmid }} --timeout 60 -- bash -c
+        'u={{ hostvars[item].ansible_user | default("epitadmin") }}; f=/home/$u/.ssh/authorized_keys;
+        mkdir -p /home/$u/.ssh; touch $f;
+        grep -q ansible-bastion $f || echo "from=\"10.0.10.11\",no-agent-forwarding,no-X11-forwarding {{ cle_bastion }}" >> $f;
+        chown -R $u:$u /home/$u/.ssh; chmod 700 /home/$u/.ssh; chmod 600 $f; echo ok'
+      loop: "{{ serveurs }}"
+      register: autorisations
+      changed_when: false
+
+    - name: Archive du dossier Ansible (préparée sur le PC)
+      ansible.builtin.shell: "tar czf - -C {{ playbook_dir }}/.. . | base64 -w0"
+      delegate_to: localhost
+      register: archive
+      changed_when: false
+
+    - name: Dossier Ansible copié sur le bastion (~epitacorp/iac/ansible)
+      ansible.builtin.shell: >-
+        qm guest exec {{ bastion_vmid }} --pass-stdin 1 --timeout 120 -- bash -c
+        'mkdir -p /home/{{ utilisateur_bastion }}/iac/ansible &&
+        base64 -d | tar xz -C /home/{{ utilisateur_bastion }}/iac/ansible &&
+        chown -R {{ utilisateur_bastion }}: /home/{{ utilisateur_bastion }}/iac && echo ok'
+      args:
+        stdin: "{{ archive.stdout }}"
+      changed_when: true

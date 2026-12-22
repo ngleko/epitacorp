@@ -1,0 +1,86 @@
+---
+# EpitaCorp — modèle du coffre de secrets (AUCUNE valeur réelle ici).
+#
+# Le vrai coffre est un fichier unique chiffré avec ansible-vault, rangé HORS de ce dépôt :
+#   mode « restore » : epitacorp-secrets/ansible/vault.yml (dépôt privé : les secrets actuels)
+#   mode « fresh »   : produit par « ./deploy.sh generate-secrets » (nouvelles valeurs, nouveau serveur)
+#
+# Chaque valeur ci-dessous décrit comment generate-secrets la fabrique :
+#   <generate:alnum:N>   N caractères [A-Za-z0-9] (sûrs dans les URL, .env, YAML, INI et PHP)
+#   <generate:hex:N>     N caractères hexadécimaux
+#   <generate:sk:N>      « sk- » suivi de N caractères hexadécimaux (clés LiteLLM)
+#   <generate:base32:N>  N caractères base32 (secret TOTP)
+#   <same:NOM>           même valeur que la variable NOM
+#   <sha512crypt:NOM>    hash SHA-512 (crypt) du mot de passe NOM, pour cloud-init
+#   <provide:EXPLICATION> valeur qui ne peut pas être inventée : à saisir (voir l'explication)
+#   <employees>          un mot de passe initial unique par employé de files/ad/annuaire.json
+#
+# Une même variable sert partout où le secret apparaît (ex. le mot de passe de svc-mail-ldap
+# dans Dovecot et Postfix, le secret du client « synapse » dans Keycloak et Synapse) : les
+# services restent donc cohérents entre eux avec des valeurs neuves.
+
+# --- Active Directory ---------------------------------------------------------------------
+vault_mdp_dsrm: "<generate:alnum:24>"                  # mode de restauration des DC (DSRM)
+vault_mdp_admin_domaine: "<generate:alnum:24>"         # administrateur du domaine
+vault_mdp_initiaux: "<employees>"                      # { sam: mot de passe initial } + fiches de remise
+vault_ad_svc_keycloak_password: "<generate:alnum:32>"  # comptes de service (même nom que dans l'AD)
+vault_ad_svc_mail_ldap_password: "<generate:alnum:32>"
+vault_ad_svc_guacamole_password: "<generate:alnum:32>"
+vault_ad_svc_openwebui_password: "<generate:alnum:32>"
+vault_ad_svc_glpi_password: "<generate:alnum:32>"
+vault_ad_svc_wazuh_password: "<generate:alnum:32>"
+vault_ad_svc_monitoring_password: "<generate:alnum:32>"
+vault_ad_svc_pbs_password: "<generate:alnum:32>"
+vault_ad_svc_nas_join_password: "<generate:alnum:32>"
+vault_ad_svc_erp_ldap_password: "<generate:alnum:32>"
+vault_ad_svc_backup_password: "<generate:alnum:32>"
+
+# --- Serveurs Linux -----------------------------------------------------------------------
+vault_epitadmin_password: "<generate:alnum:24>"        # compte d'administration, console seulement (SSH par clé)
+vault_cloudinit_passwd_hashes: "<sha512crypt:vault_epitadmin_password>"
+
+# --- SSO (Keycloak) ------------------------------------------------------------------------
+vault_keycloak_admin_password: "<generate:alnum:24>"
+vault_keycloak_db_password: "<generate:alnum:32>"
+vault_kc_client_gitlab_secret: "<generate:alnum:64>"
+vault_kc_client_glpi_secret: "<generate:alnum:48>"
+vault_kc_client_odoo_secret: "<generate:alnum:64>"
+vault_kc_client_openwebui_secret: "<generate:alnum:43>"
+vault_kc_client_synapse_secret: "<generate:alnum:64>"
+vault_kc_client_vaultwarden_secret: "<generate:alnum:48>"
+
+# --- Applications -------------------------------------------------------------------------
+vault_guacamole_mysql_password: "<generate:alnum:32>"
+vault_guacamole_truststore_password: "<generate:alnum:24>"
+vault_zabbix_db_password: "<generate:alnum:24>"
+vault_zabbix_admin_password: "<generate:alnum:24>"
+vault_glpi_db_password: "<generate:alnum:48>"
+vault_glpi_admin_password: "<generate:alnum:24>"
+vault_glpi_agent_password: "<generate:alnum:40>"
+vault_glpi_inventory_basic_password: "<same:vault_glpi_agent_password>"
+vault_glpi_support_mailbox_password: "<generate:alnum:24>"
+vault_glpi_oauth2_proxy_cookie_secret: "<generate:alnum:32>"   # oauth2-proxy : exactement 32 octets
+vault_roundcube_des_key: "<generate:alnum:24>"                 # Roundcube : exactement 24 caractères
+vault_roundcube_des_key_2: "<generate:alnum:24>"
+vault_odoo_master_password: "<generate:alnum:24>"
+vault_synapse_db_password: "<generate:alnum:48>"
+vault_synapse_admin_password: "<generate:alnum:24>"
+vault_synapse_registration_shared_secret: "<generate:hex:64>"
+vault_synapse_macaroon_secret_key: "<generate:hex:64>"
+vault_synapse_form_secret: "<generate:hex:64>"
+vault_vaultwarden_admin_token: "<generate:hex:64>"
+vault_litellm_master_key: "<generate:sk:48>"
+vault_litellm_salt_key: "<generate:sk:48>"
+vault_litellm_db_password: "<generate:alnum:24>"
+vault_openwebui_litellm_api_key: "<same:vault_litellm_master_key>"
+vault_openwebui_secret_key: "<generate:hex:64>"
+
+# --- Infrastructure -----------------------------------------------------------------------
+vault_opnsense_root_totp_secret: "<generate:base32:32>"
+vault_pbs_root_password: "<generate:alnum:24>"
+vault_pbs_backup_password: "<generate:alnum:24>"
+vault_proxmox_root_password: "<provide:mot de passe root du nouvel hôte Proxmox (variable PROXMOX_VE_PASSWORD)>"
+vault_netbird_url: "<provide:adresse publique du serveur NetBird, ex. https://vpn.example.com>"
+vault_netbird_api_token: "<provide:jeton d'API du serveur NetBird (console NetBird → Personal Access Tokens)>"
+vault_stepca_provisioner1_encrypted_key: "<provide:produit par « step ca init » sur CORE-PKI-01 (playbooks/fresh_init.yml)>"
+vault_stepca_provisioner2_encrypted_key: "<provide:produit par « step ca init » sur CORE-PKI-01 (playbooks/fresh_init.yml)>"

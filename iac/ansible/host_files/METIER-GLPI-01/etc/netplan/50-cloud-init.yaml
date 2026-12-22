@@ -1,0 +1,18 @@
+network:
+  version: 2
+  ethernets:
+    eth0:
+      match:
+        macaddress: "bc:24:11:26:08:ea"
+      addresses:
+      - "10.0.30.15/24"
+      nameservers:
+        addresses:
+        - 10.0.20.16
+        - 10.0.20.10
+        search:
+        - epitacorp.local
+      set-name: "eth0"
+      routes:
+      - to: "default"
+        via: "10.0.30.1"

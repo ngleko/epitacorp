@@ -1,0 +1,13 @@
+network:
+  version: 2
+  ethernets:
+    ens18:
+      addresses:
+      - "10.0.10.11/24"
+      nameservers:
+        addresses:
+        - 10.0.10.1
+        search: []
+      routes:
+      - to: "default"
+        via: "10.0.10.1"

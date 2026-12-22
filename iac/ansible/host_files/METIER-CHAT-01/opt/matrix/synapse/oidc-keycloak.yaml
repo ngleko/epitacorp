@@ -1,0 +1,15 @@
+# Bloc ajouté à homeserver.yaml par enable-sso.sh — CHANGEME_OIDC_CLIENT_SECRET = SYNAPSE_CLIENT_SECRET côté Keycloak
+oidc_providers:
+  - idp_id: keycloak
+    idp_name: "SSO EpitaCorp"
+    issuer: "https://sso.epitacorp.local/realms/epitacorp"
+    client_id: "synapse"
+    client_secret: "{{ vault_kc_client_synapse_secret }}"   # = SYNAPSE_CLIENT_SECRET côté Keycloak
+    scopes: ["openid", "profile", "email"]
+    allow_existing_users: true
+    backchannel_logout_enabled: true
+    user_mapping_provider:
+      config:
+        localpart_template: "{{ '{{' }} user.preferred_username }}"
+        display_name_template: "{{ '{{' }} user.name }}"
+        email_template: "{{ '{{' }} user.email }}"

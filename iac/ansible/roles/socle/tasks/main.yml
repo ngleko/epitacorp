@@ -1,0 +1,95 @@
+---
+# Socle commun à tous les serveurs Linux : dépôts, miroir apt, certificat EpitaCorp, paquets, pare-feu.
+
+- name: Fichiers indispensables avant les paquets (miroir apt, dépôts, certificat racine)
+  ansible.builtin.copy:
+    src: "{{ inventory_dir }}/../host_files/{{ inventory_hostname }}{{ item.path }}"
+    dest: "{{ item.path }}"
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+  loop: "{{ fichiers_config | selectattr('path', 'match', '^/etc/apt/|^/usr/local/share/ca-certificates/') | list }}"
+  loop_control: { label: "{{ item.path }}" }
+  register: base
+
+- name: Clés publiques des dépôts tiers (Zabbix, Wazuh, NetBird, Odoo, Proxmox)
+  ansible.builtin.copy:
+    src: "keyrings/{{ item.fichier }}"
+    dest: "{{ item.dest }}"
+    mode: "0644"
+  loop:
+    - { fichier: zabbix.gpg, dest: /usr/share/keyrings/zabbix.gpg }
+    - { fichier: wazuh.gpg, dest: /usr/share/keyrings/wazuh.gpg }
+    - { fichier: netbird-archive-keyring.gpg, dest: /usr/share/keyrings/netbird-archive-keyring.gpg }
+    - { fichier: odoo.gpg, dest: /etc/apt/keyrings/odoo.gpg }
+    - { fichier: proxmox-release-bookworm.gpg, dest: /etc/apt/trusted.gpg.d/proxmox-release-bookworm.gpg }
+  loop_control: { label: "{{ item.dest }}" }
+
+- name: Certificat racine EpitaCorp reconnu par le système
+  ansible.builtin.command: update-ca-certificates
+  when: base.results | selectattr('changed') | map(attribute='item.path') | select('match', '^/usr/local/share/ca-certificates/') | list | length > 0
+
+- name: Agent Wazuh déjà installé ?
+  ansible.builtin.command: dpkg-query -W -f '${Status}' wazuh-agent
+  register: wazuh_installe
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Dépôt Wazuh actif le temps de l'installation (le fichier relevé sur les serveurs est commenté pour bloquer les mises à jour)
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/wazuh-installation.list
+    content: "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/apt/ stable main\n"
+    mode: "0644"
+  register: wazuh_tmp
+  when: "'wazuh_serveur' not in services and 'install ok installed' not in wazuh_installe.stdout"
+
+- name: Paquets du socle
+  ansible.builtin.apt:
+    # Sur le serveur Wazuh, le gestionnaire remplace l'agent.
+    # wazuh-agent épinglé sur la version du serveur Wazuh (un agent plus récent que le serveur est refusé).
+    name: "{{ paquets_socle | reject('in', ['wazuh-agent', 'glpi-agent']) | list + ([] if 'wazuh_serveur' in services else ['wazuh-agent=' ~ wazuh_version]) }}"
+    state: present
+    update_cache: true
+    # Dépôts ajoutés juste avant (Zabbix, Wazuh…) : rafraîchir tout de suite, sinon apt les ignore
+    # pendant 1 h (défaut corrigé au test IaC du 11/12/2026).
+    cache_valid_time: "{{ 0 if (base is changed or wazuh_tmp is changed) else 3600 }}"
+
+- name: "Agent GLPI (pas de dépôt, paquet officiel 1.21 rangé dans files/paquets/, SHA-256 a17c94e6…)"
+  ansible.builtin.copy:
+    src: "{{ inventory_dir }}/../files/paquets/glpi-agent_1.21-1_all.deb"
+    dest: /var/cache/apt/archives/glpi-agent_1.21-1_all.deb
+    mode: "0644"
+
+- name: Agent GLPI installé (ses dépendances Perl viennent du miroir Ubuntu)
+  ansible.builtin.apt:
+    deb: /var/cache/apt/archives/glpi-agent_1.21-1_all.deb
+    state: present
+
+- name: Dépôt Wazuh retiré après l'installation
+  ansible.builtin.file:
+    path: /etc/apt/sources.list.d/wazuh-installation.list
+    state: absent
+
+- name: Services du socle démarrés au boot
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop: [qemu-guest-agent, chrony, fail2ban]
+
+# Les agents de supervision ne démarrent qu'en fin de playbook (site.yml), une fois leur vraie
+# configuration copiée par fichiers_hote : l'agent Wazuh refuse de démarrer avec le fichier
+# d'usine (MANAGER_IP), constaté au test IaC du 11/12/2026.
+- name: Agents de supervision activés au boot (démarrés en fin de playbook)
+  ansible.builtin.service:
+    name: "{{ item }}"
+    enabled: true
+  loop: "{{ agents_socle }}"
+
+- name: Pare-feu local actif (règles dans /etc/ufw/user.rules, copiées par le rôle fichiers_hote)
+  ansible.builtin.command: ufw --force enable
+  register: ufw
+  changed_when: "'already' not in ufw.stdout and 'active' not in ufw.stdout"
+  check_mode: false
+  when: ansible_check_mode is false

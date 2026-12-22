@@ -1,0 +1,11 @@
+uris = ldaps://core-ad-02.epitacorp.local ldaps://core-ad-01.epitacorp.local
+dn = svc-mail-ldap@epitacorp.local
+dnpass = {{ vault_ad_svc_mail_ldap_password }}
+ldap_version = 3
+tls_ca_cert_file = /etc/ssl/certs/ca-certificates.crt
+tls_require_cert = demand
+auth_bind = yes
+base = OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local
+scope = subtree
+pass_attrs = mail=user
+pass_filter = (&(objectClass=user)(objectCategory=person)(mail=%Lu)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))

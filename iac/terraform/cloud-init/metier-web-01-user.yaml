@@ -1,0 +1,62 @@
+#cloud-config
+hostname: metier-web-01
+fqdn: metier-web-01.epitacorp.local
+manage_etc_hosts: true
+timezone: Europe/Paris
+ssh_pwauth: false
+disable_root: true
+users:
+  - name: epitadmin
+    gecos: EpitaCorp admin
+    shell: /bin/bash
+    lock_passwd: false
+    passwd: "__EPITADMIN_PASSWD_HASH__"
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILL152Nqg5urJDPwmbSogAtTKtDEdWCLQnK16GBXOiVA clement@clement-ThinkBook-16-G7-ARP
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGHUUOSwBJeerzVpUR28AJJyBfyLNAN/5JARPVFDnMHH keynox@kali
+package_update: true
+package_upgrade: true
+packages:
+  - qemu-guest-agent
+  - ufw
+  - chrony
+  - unattended-upgrades
+  - fail2ban
+  - nginx
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      AllowUsers epitadmin
+      MaxAuthTries 3
+      X11Forwarding no
+  - path: /etc/chrony/sources.d/epitacorp.sources
+    content: |
+      server 10.0.30.1 iburst
+  - path: /etc/fail2ban/jail.d/sshd.local
+    content: |
+      [sshd]
+      enabled = true
+      maxretry = 4
+      bantime = 1h
+runcmd:
+  - [sed, -i, 's/^pool /#pool /', /etc/chrony/chrony.conf]
+  - [systemctl, enable, --now, qemu-guest-agent]
+  - [systemctl, restart, ssh]
+  - [systemctl, restart, chrony]
+  - [systemctl, restart, fail2ban]
+  - [ufw, default, deny, incoming]
+  - [ufw, default, allow, outgoing]
+  - [ufw, allow, from, 10.0.10.11, to, any, port, '22', proto, tcp]
+  - [ufw, allow, from, 10.0.20.0/24, to, any, port, '22', proto, tcp]
+  - [ufw, allow, from, 10.0.20.13, to, any, port, '10050', proto, tcp]
+  - [ufw, allow, from, 10.0.10.10, to, any, port, '443', proto, tcp]
+  - [ufw, allow, from, 10.0.50.0/24, to, any, port, '443', proto, tcp]
+  - [ufw, allow, from, 10.0.20.0/24, to, any, port, '443', proto, tcp]
+  - [ufw, allow, from, 10.0.30.0/24, to, any, port, '443', proto, tcp]
+  - [ufw, allow, from, 10.0.10.10, to, any, port, '80', proto, tcp]
+  - [ufw, allow, from, 10.0.50.0/24, to, any, port, '80', proto, tcp]
+  - [ufw, --force, enable]

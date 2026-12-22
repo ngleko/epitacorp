@@ -1,0 +1,28 @@
+network:
+  version: 2
+  ethernets:
+    NM-e2cd89b9-c9ef-4fd1-b724-5429d7787c0b:
+      renderer: NetworkManager
+      match:
+        name: "ens18"
+      addresses:
+      - "10.0.20.13/24"
+      nameservers:
+        addresses:
+        - 10.0.20.16
+        - 10.0.20.10
+      dhcp6: true
+      wakeonlan: true
+      networkmanager:
+        uuid: "e2cd89b9-c9ef-4fd1-b724-5429d7787c0b"
+        name: "ens18"
+        passthrough:
+          connection.timestamp: "1796754329"
+          ethernet._: ""
+          ipv4.address1: "10.0.20.13/24,10.0.20.1"
+          ipv4.dns-search: "epitacorp.local;"
+          ipv4.ignore-auto-dns: "true"
+          ipv4.method: "manual"
+          ipv6.addr-gen-mode: "default"
+          ipv6.ip6-privacy: "-1"
+          proxy._: ""

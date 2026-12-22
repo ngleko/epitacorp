@@ -1,0 +1,105 @@
+---
+# Catalogue des services applicatifs : paquets, installation particulière, services systemd, projets Docker.
+# Un serveur reçoit les entrées listées dans sa variable « services » (inventory/hosts.yml).
+# installer : commande lancée une seule fois (« cree » = fichier présent une fois installé).
+# note : étape qui reste manuelle (secret, donnée ou inscription à faire une fois).
+catalogue_services:
+  nginx:
+    paquets: [nginx]
+    systemd: [nginx]
+  guacamole:
+    paquets: [docker.io, docker-compose]
+    systemd: [docker]
+    compose: /home/epitacorp/guacamole
+    note: "Base MySQL de Guacamole (connexions, droits) : restaurer depuis PBS ; le schéma initial est dans init/."
+  netbird:
+    paquets: [netbird]
+    systemd: [netbird]
+    note: "Inscription du routeur : netbird up --setup-key <clé> --management-url <URL du serveur NetBird> (clé créée dans la console NetBird)."
+  step_ca:
+    installer:
+      - cmd: "curl -fsSLo /tmp/step-ca.deb https://dl.smallstep.com/certificates/docs-ca-install/latest/step-ca_amd64.deb && apt-get install -y /tmp/step-ca.deb"
+        cree: /usr/bin/step-ca
+      - cmd: "curl -fsSLo /tmp/step-cli.deb https://dl.smallstep.com/cli/docs-ca-install/latest/step-cli_amd64.deb && apt-get install -y /tmp/step-cli.deb"
+        cree: /usr/bin/step
+    systemd: [step-ca]
+    note: "Clés privées de la CA (racine + intermédiaire) et password.txt : à restaurer depuis la sauvegarde PBS de CORE-PKI-01, jamais dans le code."
+  zabbix_serveur:
+    paquets: [postgresql, zabbix-server-pgsql, zabbix-frontend-php, php8.3-pgsql, php8.3-fpm, zabbix-sql-scripts, snmpd]
+    systemd: [postgresql, zabbix-server, php8.3-fpm, snmpd]
+    note: "Base Zabbix locale (hôtes, modèles, historique) : restaurer depuis PBS."
+  apt_cacher:
+    paquets: [apt-cacher-ng]
+    systemd: [apt-cacher-ng]
+  uptime_kuma:
+    paquets: [docker.io]
+    systemd: [docker]
+    installer:
+      - cmd: "docker run -d --name uptime-kuma --restart unless-stopped -p 127.0.0.1:3001:3001 -v /opt/uptime-kuma:/app/data -v /usr/local/share/ca-certificates:/certs:ro -e NODE_EXTRA_CA_CERTS=/certs/epitacorp-root-ca.crt louislam/uptime-kuma:2"
+        cree: /opt/uptime-kuma
+    note: "Sondes et page d'état : données de /opt/uptime-kuma, à restaurer depuis PBS."
+  keycloak:
+    paquets: [docker.io, docker-compose-v2]
+    systemd: [docker]
+    compose: /opt/keycloak
+    note: "Royaume epitacorp (fédération LDAP, clients SSO) : importer l'export JSON du royaume ou restaurer la VM."
+  messagerie:
+    paquets: [postfix, postfix-ldap, dovecot-imapd, dovecot-lmtpd, dovecot-ldap, roundcube, roundcube-sqlite3, php8.3-fpm]
+    systemd: [postfix, dovecot, php8.3-fpm]
+    note: "Boîtes aux lettres (/var/mail ou /var/vmail) : restaurer depuis PBS."
+  samba:
+    paquets: [samba, sssd-ad, sssd-tools, realmd, adcli, krb5-user, libnss-sss, libpam-sss]
+    systemd: [smbd, sssd]
+    note: "Jonction au domaine (une fois) : realm join -U adm-<nom> epitacorp.local ; fichiers des partages : restaurer depuis PBS."
+  odoo:
+    paquets: [postgresql, odoo]
+    systemd: [postgresql, odoo]
+    note: "Base « epitacorp » de l'ERP : restaurer le dump Odoo ou la VM."
+  matrix:
+    paquets: [docker.io, docker-compose-v2]
+    systemd: [docker]
+    compose: /opt/matrix
+    note: "Clé de signature Synapse et médias : restaurer depuis PBS (jamais dans le code). Base synapse sur DATA-SGBD-01."
+  glpi:
+    paquets: [mariadb-server, php8.3-fpm, php8.3-mysql, php8.3-curl, php8.3-gd, php8.3-intl, php8.3-xml, php8.3-mbstring, php8.3-zip, php8.3-bz2, php8.3-ldap, php8.3-bcmath]
+    systemd: [mariadb, php8.3-fpm, oauth2-proxy-glpi]
+    note: "Application GLPI (/var/www/glpi), base MariaDB et binaire oauth2-proxy : restaurer depuis PBS (tickets et inventaire sont des données)."
+  vaultwarden:
+    paquets: [docker.io, docker-compose-v2]
+    systemd: [docker]
+    compose: /opt/vaultwarden
+    note: "Coffre (données chiffrées des utilisateurs, /opt/vaultwarden/data) : restaurer depuis PBS."
+  gitlab:
+    # Ajouté le 22/12/2026 : forge Git (GitLab CE Omnibus), dépôt de paquets officiel GitLab.
+    installer:
+      - cmd: "curl -fsSL https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh | bash && apt-get install -y gitlab-ce"
+        cree: /opt/gitlab/bin/gitlab-ctl
+    note: "Dépôts, utilisateurs et /etc/gitlab/gitlab-secrets.json : restaurer depuis PBS (gitlab-backup) ; sans eux, la forge repart vide."
+  llm_stack:
+    paquets: [docker.io, docker-compose-v2]
+    systemd: [docker]
+    compose: /opt/llm-stack
+  ollama:
+    installer:
+      - cmd: "curl -fsSL https://ollama.com/install.sh | sh"
+        cree: /usr/local/bin/ollama
+      - cmd: "ollama pull llama3.2:3b && ollama pull llama-guard3:1b"
+        cree: /usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/llama-guard3
+    systemd: [ollama]
+  postgresql:
+    paquets: [postgresql-16]
+    systemd: [postgresql]
+    note: "Bases synapse et litellm : restaurer les dumps ou la VM."
+  pbs:
+    paquets: [proxmox-backup-server]
+    systemd: [proxmox-backup, proxmox-backup-proxy]
+    note: "Datastore store1 = second disque monté sur /mnt/datastore/store1 : le rattacher, les sauvegardes réapparaissent."
+  wazuh_serveur:
+    installer:
+      - cmd: "curl -fsSLo /root/wazuh-install.sh https://packages.wazuh.com/4.x/wazuh-install.sh && bash /root/wazuh-install.sh -a -i"
+        cree: /var/ossec/bin/wazuh-control
+    systemd: [wazuh-manager, wazuh-indexer, wazuh-dashboard]
+  poste_linux:
+    paquets: [sssd-ad, sssd-tools, realmd, adcli, krb5-user, libnss-sss, libpam-sss]
+    systemd: [sssd]
+    note: "Jonction au domaine (une fois) : realm join -U adm-<nom> epitacorp.local."

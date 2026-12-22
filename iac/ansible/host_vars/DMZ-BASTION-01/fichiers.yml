@@ -1,0 +1,24 @@
+---
+# GÉNÉRÉ par iac/tools/generer_host_vars.py — fichiers de configuration relevés sur la VM.
+# secret: true = modèle Jinja ({{ vault_* }}) rendu avec le coffre (epitacorp-secrets).
+fichiers_config:
+  - { path: "/etc/apt/apt.conf.d/01proxy-epitacorp", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/ubuntu.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/wazuh.list", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/zabbix.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/cloud/templates/hosts.debian.tmpl", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/hosts", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/netplan/50-cloud-init.yaml", owner: root, group: root, mode: "0600" }
+  - { path: "/etc/nginx/sites-available/default", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/nginx/sites-available/guacamole", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/nginx/sites-available/guacamole-https", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/ssh/sshd_config.d/50-cloud-init.conf", owner: root, group: root, mode: "0600" }
+  - { path: "/etc/ufw/user.rules", owner: root, group: root, mode: "0640" }
+  - { path: "/etc/ufw/user6.rules", owner: root, group: root, mode: "0640" }
+  - { path: "/etc/zabbix/zabbix_agent2.conf", owner: root, group: zabbix, mode: "0640" }
+  - { path: "/home/epitacorp/guacamole/docker-compose.yml", owner: epitacorp, group: epitacorp, mode: "0600", secret: true }
+  - { path: "/home/epitacorp/guacamole/guacamole-home/extensions/zz-epitacorp.jar", owner: root, group: root, mode: "0644" }
+  - { path: "/home/epitacorp/guacamole/guacamole-home/ldap-servers.yml", owner: root, group: root, mode: "0644" }
+  - { path: "/home/epitacorp/guacamole/init/initdb.sql", owner: epitacorp, group: epitacorp, mode: "0664" }
+  - { path: "/home/epitacorp/guacamole/ldap.env", owner: epitacorp, group: epitacorp, mode: "0600", secret: true }
+  - { path: "/var/ossec/etc/ossec.conf", owner: root, group: wazuh, mode: "0660" }

@@ -1,0 +1,23 @@
+# EpitaCorp - service IA (cree le 08/12/2026). Versions FIGEES : ne pas passer en latest/main.
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.13.5
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    env_file: ./open-webui/.env
+    extra_hosts: ["sso.epitacorp.local:10.0.20.15"]
+    volumes:
+      - open-webui-data:/app/backend/data
+      - /usr/local/share/ca-certificates/epitacorp-root-ca.crt:/etc/ssl/certs/epitacorp-root-ca.crt:ro
+      - /opt/llm-stack/ca-bundle-epitacorp.crt:/etc/ssl/certs/ca-bundle-epitacorp.crt:ro
+    depends_on: [litellm]
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.112.2
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    ports: ["127.0.0.1:4000:4000"]
+    env_file: ./litellm/.env
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
+volumes:
+  open-webui-data:

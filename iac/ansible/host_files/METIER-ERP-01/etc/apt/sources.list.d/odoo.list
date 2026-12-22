@@ -1,0 +1,1 @@
+deb [signed-by=/etc/apt/keyrings/odoo.gpg] https://nightly.odoo.com/19.0/nightly/deb/ ./

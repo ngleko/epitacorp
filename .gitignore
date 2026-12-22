@@ -32,3 +32,6 @@ __pycache__/
 .vscode/
 *.swp
 .DS_Store
+
+# Modèles de configuration de l’IaC : les secrets y sont des variables {{ vault_* }} (coffre hors dépôt).
+!iac/ansible/host_files/**/.env

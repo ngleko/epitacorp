@@ -1,0 +1,74 @@
+_meta:
+  type: rolesmapping
+  config_version: 2
+all_access:
+  reserved: true
+  hidden: false
+  backend_roles:
+  - admin
+  - GG_IT_Admins_Serveurs
+  hosts: []
+  users: []
+  and_backend_roles: []
+  description: Maps admin to all_access
+own_index:
+  reserved: false
+  hidden: false
+  backend_roles: []
+  hosts: []
+  users:
+  - '*'
+  and_backend_roles: []
+  description: Allow full access to an index named like the username
+logstash:
+  reserved: false
+  hidden: false
+  backend_roles:
+  - logstash
+  hosts: []
+  users: []
+  and_backend_roles: []
+readall:
+  reserved: true
+  hidden: false
+  backend_roles:
+  - readall
+  - APP_SIEM_Analystes
+  hosts: []
+  users: []
+  and_backend_roles: []
+manage_snapshots:
+  reserved: true
+  hidden: false
+  backend_roles:
+  - snapshotrestore
+  hosts: []
+  users: []
+  and_backend_roles: []
+kibana_server:
+  reserved: true
+  hidden: false
+  backend_roles: []
+  hosts: []
+  users:
+  - kibanaserver
+  and_backend_roles: []
+kibana_user:
+  reserved: false
+  hidden: false
+  backend_roles:
+  - kibanauser
+  - APP_SIEM_Analystes
+  - GG_IT_Admins_Serveurs
+  hosts: []
+  users: []
+  and_backend_roles: []
+  description: Maps kibanauser to kibana_user
+manage_wazuh_index:
+  reserved: true
+  hidden: false
+  backend_roles: []
+  hosts: []
+  users:
+  - kibanaserver
+  and_backend_roles: []

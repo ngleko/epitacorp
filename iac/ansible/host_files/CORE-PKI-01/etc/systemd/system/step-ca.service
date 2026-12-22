@@ -1,0 +1,16 @@
+[Unit]
+Description=Smallstep CA (EpitaCorp)
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=step
+Group=step
+Environment=STEPPATH=/etc/step-ca
+ExecStart=/usr/bin/step-ca /etc/step-ca/config.json --password-file /etc/step-ca/password.txt
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/etc/step-ca/db
+[Install]
+WantedBy=multi-user.target

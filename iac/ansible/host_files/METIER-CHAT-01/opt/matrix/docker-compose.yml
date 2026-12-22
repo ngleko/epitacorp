@@ -1,0 +1,25 @@
+# METIER-CHAT-01 (VMID 314, 10.0.30.14, VLAN 30) — /opt/matrix/docker-compose.yml
+# TLS terminé par nginx sur la VM (certificat Step-CA) ; les conteneurs n'écoutent que sur 127.0.0.1
+# (Docker contourne ufw : ne jamais publier ces ports sur 0.0.0.0).
+# Base PostgreSQL : DATA-SGBD-01 (10.0.40.10, TLS obligatoire), base « synapse ».
+# Versions épinglées au déploiement du 08/12/2026 (mettre à jour volontairement, après snapshot).
+services:
+  synapse:
+    image: matrixdotorg/synapse:v1.167.0
+    restart: unless-stopped
+    environment:
+      SYNAPSE_CONFIG_PATH: /data/homeserver.yaml
+      # Faire confiance à la CA interne (OIDC vers sso.epitacorp.local)
+      SSL_CERT_FILE: /data/ca-bundle.crt
+    volumes:
+      - ./synapse:/data
+    ports:
+      - "127.0.0.1:8008:8008"
+
+  element:
+    image: vectorim/element-web:v1.12.36
+    restart: unless-stopped
+    volumes:
+      - ./element/config.json:/app/config.json:ro
+    ports:
+      - "127.0.0.1:8080:80"

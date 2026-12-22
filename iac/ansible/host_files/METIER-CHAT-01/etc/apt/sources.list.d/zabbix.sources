@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://repo.zabbix.com/zabbix/7.0/ubuntu
+Suites: noble
+Components: main
+Signed-By: /usr/share/keyrings/zabbix.gpg

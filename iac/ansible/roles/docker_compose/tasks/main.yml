@@ -1,0 +1,10 @@
+---
+# Démarre les projets Docker Compose du serveur, une fois leurs fichiers en place.
+- name: Projets Docker Compose démarrés
+  ansible.builtin.command: "{{ 'docker-compose' if item == 'guacamole' else 'docker compose' }} up -d"
+  args:
+    chdir: "{{ catalogue_services[item].compose }}"
+  loop: "{{ services | select('in', catalogue_services) | list }}"
+  when: catalogue_services[item].compose is defined
+  register: compose
+  changed_when: "'Started' in compose.stderr or 'Creat' in compose.stderr or 'Recreat' in compose.stderr"

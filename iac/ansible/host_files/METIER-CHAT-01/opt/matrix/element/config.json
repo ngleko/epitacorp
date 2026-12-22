@@ -1,0 +1,74 @@
+{
+  "default_server_config": {
+    "m.homeserver": {
+      "base_url": "https://matrix.epitacorp.local",
+      "server_name": "matrix.epitacorp.local"
+    }
+  },
+  "brand": "Messagerie EpitaCorp",
+  "disable_custom_urls": true,
+  "disable_guests": true,
+  "disable_3pid_login": true,
+  "default_country_code": "FR",
+  "default_theme": "custom-EpitaCorp",
+  "show_labs_settings": false,
+  "room_directory": {
+    "servers": [
+      "matrix.epitacorp.local"
+    ]
+  },
+  "setting_defaults": {
+    "UIFeature.registration": false,
+    "UIFeature.passwordReset": false,
+    "UIFeature.thirdPartyId": false,
+    "language": "fr",
+    "custom_themes": [
+      {
+        "name": "EpitaCorp",
+        "is_dark": true,
+        "colors": {
+          "accent-color": "#9DB2FF",
+          "primary-color": "#9DB2FF",
+          "warning-color": "#F27272",
+          "sidebar-color": "#060912",
+          "roomlist-background-color": "#0A0F1E",
+          "roomlist-text-color": "#EEF1FA",
+          "roomlist-text-secondary-color": "#A3ACC4",
+          "roomlist-highlights-color": "#131B34",
+          "roomlist-separator-color": "#1D2642",
+          "timeline-background-color": "#0E1428",
+          "timeline-text-color": "#EEF1FA",
+          "timeline-text-secondary-color": "#A3ACC4",
+          "timeline-highlights-color": "#131B34",
+          "username-colors": [
+            "#9DB2FF",
+            "#B4C6FF",
+            "#8E98FF",
+            "#A78BFA",
+            "#5BD6A2",
+            "#F2B45A",
+            "#F27272",
+            "#7DD3FC"
+          ],
+          "avatar-background-colors": [
+            "#3B4FB8",
+            "#7B62F0",
+            "#2B3A8C"
+          ]
+        }
+      }
+    ],
+    "feature_custom_themes": true
+  },
+  "sso_redirect_options": {
+    "immediate": false
+  },
+  "embedded_pages": {
+    "login_for_welcome": true
+  },
+  "branding": {
+    "auth_header_logo_url": "/epitacorp/logo-encre.svg",
+    "welcome_background_url": "/epitacorp/fond.svg",
+    "auth_footer_links": []
+  }
+}

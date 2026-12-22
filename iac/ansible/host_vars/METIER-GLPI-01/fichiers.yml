@@ -1,0 +1,56 @@
+---
+# GÉNÉRÉ par iac/tools/generer_host_vars.py — fichiers de configuration relevés sur la VM.
+# secret: true = modèle Jinja ({{ vault_* }}) rendu avec le coffre (epitacorp-secrets).
+fichiers_config:
+  - { path: "/etc/apt/apt.conf.d/01proxy-epitacorp", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/ubuntu.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/wazuh.list", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/zabbix-tools.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/zabbix.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/chrony/sources.d/README", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/chrony/sources.d/epitacorp.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/cloud/templates/hosts.debian.tmpl", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/fail2ban/jail.d/defaults-debian.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/fail2ban/jail.d/sshd.local", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/agent.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/basic-authentication-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/conf.d/00-install.cfg", owner: root, group: root, mode: "0600", secret: true }
+  - { path: "/etc/glpi-agent/inventory-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/proxy-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/proxy2-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/server-test-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/ssl-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi/config_db.php", owner: www-data, group: www-data, mode: "0664", secret: true }
+  - { path: "/etc/glpi/local_define.php", owner: www-data, group: www-data, mode: "0640" }
+  - { path: "/etc/glpi/oauth.pub", owner: www-data, group: www-data, mode: "0660" }
+  - { path: "/etc/hosts", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/50-client.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/50-mysql-clients.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/50-mysqld_safe.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/50-server.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/60-galera.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/99-epitacorp.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/provider_bzip2.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/provider_lz4.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/provider_lzma.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/provider_lzo.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/mysql/mariadb.conf.d/provider_snappy.cnf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/netplan/50-cloud-init.yaml", owner: root, group: root, mode: "0600" }
+  - { path: "/etc/nginx/sites-available/default", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/nginx/sites-available/glpi", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/oauth2-proxy/glpi.cfg", owner: root, group: oauth2-proxy, mode: "0640" }
+  - { path: "/etc/oauth2-proxy/glpi.env", owner: root, group: oauth2-proxy, mode: "0640", secret: true }
+  - { path: "/etc/php/8.3/fpm/pool.d/www.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/ssh/sshd_config.d/50-cloud-init.conf", owner: root, group: root, mode: "0600" }
+  - { path: "/etc/ssh/sshd_config.d/60-cloudimg-settings.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/ssh/sshd_config.d/99-hardening.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/systemd/system/oauth2-proxy-glpi.service", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/ufw/user.rules", owner: root, group: root, mode: "0640" }
+  - { path: "/etc/ufw/user6.rules", owner: root, group: root, mode: "0640" }
+  - { path: "/etc/zabbix/zabbix_agent2.conf", owner: root, group: zabbix, mode: "0640" }
+  - { path: "/opt/glpi-config/configure-glpi-sso.php", owner: root, group: www-data, mode: "0640" }
+  - { path: "/opt/glpi-config/configure-glpi.php", owner: root, group: www-data, mode: "0640" }
+  - { path: "/opt/glpi-config/epitacorp-glpi.css", owner: root, group: www-data, mode: "0640" }
+  - { path: "/usr/local/share/ca-certificates/epitacorp-intermediate-ca.crt", owner: root, group: root, mode: "0644" }
+  - { path: "/usr/local/share/ca-certificates/epitacorp-root-ca.crt", owner: root, group: root, mode: "0644" }
+  - { path: "/var/ossec/etc/ossec.conf", owner: root, group: wazuh, mode: "0660" }

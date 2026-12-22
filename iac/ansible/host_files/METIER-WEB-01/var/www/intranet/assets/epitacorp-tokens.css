@@ -1,0 +1,46 @@
+/* EpitaCorp — jetons de la charte graphique
+   Polices auto-hébergées (licence SIL OFL) : Space Grotesk (titres), IBM Plex Sans (texte), IBM Plex Mono (étiquettes). */
+
+@font-face { font-family: "Space Grotesk"; src: url("../polices/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../polices/ibm-plex-sans.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../polices/ibm-plex-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../polices/ibm-plex-mono-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  /* Fonds */
+  --ec-nuit: #060912;        /* fond principal */
+  --ec-nuit-2: #0A0F1E;      /* sections alternées */
+  --ec-surface: #0E1428;     /* cartes */
+  --ec-surface-2: #131B34;   /* cartes au survol */
+  --ec-trait: #1D2642;       /* bordures */
+  --ec-trait-fort: #2C3864;
+
+  /* Textes */
+  --ec-texte: #EEF1FA;
+  --ec-texte-2: #A3ACC4;
+  --ec-texte-3: #6E7893;
+
+  /* Accents : bleu pervenche → violet */
+  --ec-bleu-clair: #B4C6FF;
+  --ec-bleu: #9DB2FF;        /* bouton principal */
+  --ec-pervenche: #8E98FF;
+  --ec-violet: #7B62F0;
+  --ec-degrade: linear-gradient(95deg, #B4C6FF 0%, #8E98FF 55%, #7B62F0 100%);
+  --ec-halo: rgba(110, 130, 255, .18);
+
+  /* États */
+  --ec-succes: #5BD6A2;
+  --ec-alerte: #F2B45A;
+  --ec-danger: #F27272;
+
+  /* Typographie */
+  --ec-titre: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --ec-texte-police: "IBM Plex Sans", system-ui, sans-serif;
+  --ec-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Formes */
+  --ec-rayon: 10px;
+  --ec-rayon-petit: 6px;
+  --ec-rayon-pilule: 999px;
+  --ec-largeur: 1240px;
+}

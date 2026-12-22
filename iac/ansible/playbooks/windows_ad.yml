@@ -1,0 +1,167 @@
+---
+# EpitaCorp 2 — Active Directory : contrôleurs de domaine, OU, groupes, comptes, DNS, GPO, LAPS.
+# Données : files/ad/annuaire.json (exporté de CORE-AD-02 le 10/12/2026, sans aucun mot de passe)
+#           files/ad/gpo-sauvegarde.zip (Backup-GPO -All des 13 GPO).
+#
+# Prérequis : collections « ansible-galaxy collection install microsoft.ad ansible.windows »,
+# WinRM ouvert vers les DC depuis le contrôleur, et ces secrets (fichier chiffré, voir README) :
+#   vault_mdp_dsrm            mot de passe du mode de restauration AD (DSRM)
+#   vault_mdp_admin_domaine   mot de passe de l'administrateur du domaine
+#   vault_mdp_initiaux        mot de passe initial UNIQUE de chaque employé ({ sam: mot de passe }), écrit par
+#                             « deploy.sh generate-secrets » avec une fiche de remise par personne. À la première
+#                             connexion SSO, Keycloak impose le changement (pwdLastSet = 0) et l'écrit dans l'AD
+#                             en LDAPS, puis l'enrôlement TOTP.
+#   vault_ad_svc_<compte>_password  mot de passe des comptes de service (svc-mail-ldap → vault_ad_svc_mail_ldap_password…),
+#                             les mêmes que ceux des fichiers de configuration des services.
+# Reconstruction à partir de rien : lancer d'abord avec le compte administrateur LOCAL du serveur
+#   -e ansible_user=Administrateur -e ansible_winrm_transport=ntlm
+#
+# Non testé de bout en bout : à valider sur des VM de test avant un vrai sinistre.
+
+- name: Premier contrôleur de domaine et contenu de l'annuaire
+  hosts: windows
+  gather_facts: false
+  vars:
+    annuaire: "{{ lookup('file', playbook_dir ~ '/../files/ad/annuaire.json') | from_json }}"
+    # Toutes les variables vault_* chargées (accès par nom calculé pour les comptes de service).
+    vault: "{{ dict(query('ansible.builtin.varnames', '^vault_') | zip(query('ansible.builtin.vars', *query('ansible.builtin.varnames', '^vault_')))) }}"
+  tasks:
+    - name: Rôle AD DS et outils installés
+      ansible.windows.win_feature:
+        name: [AD-Domain-Services, DNS, RSAT-AD-PowerShell]
+        include_management_tools: true
+
+    - name: Création de la forêt epitacorp.local (premier DC)
+      microsoft.ad.domain:
+        dns_domain_name: "{{ annuaire.domaine }}"
+        domain_netbios_name: "{{ annuaire.netbios }}"
+        domain_mode: "{{ annuaire.niveau_domaine }}"
+        forest_mode: "{{ annuaire.niveau_foret }}"
+        safe_mode_password: "{{ vault_mdp_dsrm }}"
+        reboot: true
+      when: role_dc == 'premier'
+
+    - name: Second contrôleur de domaine (réplique)
+      microsoft.ad.domain_controller:
+        dns_domain_name: "{{ annuaire.domaine }}"
+        domain_admin_user: "Administrateur@{{ annuaire.domaine }}"
+        domain_admin_password: "{{ vault_mdp_admin_domaine }}"
+        safe_mode_password: "{{ vault_mdp_dsrm }}"
+        state: domain_controller
+        reboot: true
+      when: role_dc == 'second'
+
+- name: Contenu de l'annuaire (sur le premier DC, répliqué ensuite)
+  hosts: windows
+  gather_facts: false
+  vars:
+    annuaire: "{{ lookup('file', playbook_dir ~ '/../files/ad/annuaire.json') | from_json }}"
+  tasks:
+    - name: Le reste ne s'applique qu'au premier DC
+      ansible.builtin.meta: end_host
+      when: role_dc != 'premier'
+
+    - name: Politique de mots de passe (longueur, complexité, verrouillage après 3 échecs)
+      ansible.windows.win_powershell:
+        script: |
+          $p = Get-ADDefaultDomainPasswordPolicy
+          $v = @{ MinPasswordLength = {{ annuaire.politique_mdp.longueur_min }}; ComplexityEnabled = ${{ annuaire.politique_mdp.complexite | lower }};
+                  LockoutThreshold = {{ annuaire.politique_mdp.verrouillage_seuil }}; PasswordHistoryCount = {{ annuaire.politique_mdp.historique }};
+                  LockoutDuration = [TimeSpan]::FromMinutes({{ annuaire.politique_mdp.verrouillage_duree_min }});
+                  LockoutObservationWindow = [TimeSpan]::FromMinutes({{ annuaire.politique_mdp.verrouillage_duree_min }});
+                  MaxPasswordAge = [TimeSpan]::FromDays({{ annuaire.politique_mdp.age_max_jours }}) }
+          if ($p.MinPasswordLength -ne $v.MinPasswordLength -or $p.LockoutThreshold -ne $v.LockoutThreshold -or $p.PasswordHistoryCount -ne $v.PasswordHistoryCount) {
+            Set-ADDefaultDomainPasswordPolicy -Identity '{{ annuaire.domaine }}' @v; $Ansible.Changed = $true
+          } else { $Ansible.Changed = $false }
+
+    - name: Unités d'organisation (des parents vers les enfants)
+      microsoft.ad.ou:
+        name: "{{ item.name }}"
+        path: "{{ item.dn.split(',', 1)[1] }}"
+        description: "{{ item.description | default(omit, true) }}"
+        protect_from_deletion: "{{ item.protege }}"
+      loop: "{{ annuaire.ous }}"  # déjà triées des parents vers les enfants à l'export
+      loop_control: { label: "{{ item.dn }}" }
+
+    - name: Groupes
+      microsoft.ad.group:
+        name: "{{ item.name }}"
+        path: "{{ item.dn.split(',', 1)[1] }}"
+        scope: "{{ {'DomainLocal': 'domainlocal', 'Global': 'global', 'Universal': 'universal'}[item.scope] }}"
+        category: "{{ item.category | lower }}"
+        description: "{{ item.description | default(omit, true) }}"
+      loop: "{{ annuaire.groupes }}"
+      loop_control: { label: "{{ item.name }}" }
+
+    - name: Comptes (mot de passe initial à changer à la première connexion)
+      microsoft.ad.user:
+        name: "{{ item.sam }}"
+        sam_account_name: "{{ item.sam }}"
+        upn: "{{ item.upn | default(omit, true) }}"
+        firstname: "{{ item.prenom | default(omit, true) }}"
+        surname: "{{ item.nom | default(omit, true) }}"
+        display_name: "{{ item.affichage | default(omit, true) }}"
+        email: "{{ item.mail | default(omit, true) }}"
+        description: "{{ item.description | default(omit, true) }}"
+        path: "{{ item.ou }}"
+        enabled: "{{ item.actif }}"
+        password: "{{ vault['vault_ad_' ~ (item.sam | replace('-', '_')) ~ '_password'] if item.sam.startswith('svc-')
+                      else vault_mdp_initiaux[item.sam] }}"
+        update_password: on_create
+        password_never_expires: "{{ item.mdp_n_expire_jamais }}"
+        # Employés et administrateurs : changement imposé à la première connexion. Comptes de service : non.
+        password_expired: "{{ not item.sam.startswith('svc-') }}"
+        attributes:
+          set: "{{ {'title': item.titre, 'department': item.service} | dict2items | rejectattr('value', 'none') | items2dict }}"
+      loop: "{{ annuaire.utilisateurs }}"
+      loop_control: { label: "{{ item.sam }}" }
+      no_log: true
+
+    - name: Membres des groupes (comptes et groupes imbriqués)
+      microsoft.ad.group:
+        name: "{{ item.name }}"
+        members:
+          add: "{{ item.membres }}"
+      loop: "{{ annuaire.groupes | selectattr('membres') | list }}"
+      loop_control: { label: "{{ item.name }}" }
+
+    - name: Enregistrements DNS A de la zone epitacorp.local
+      ansible.windows.win_powershell:
+        script: |
+          $r = Get-DnsServerResourceRecord -ZoneName '{{ annuaire.domaine }}' -Name '{{ item.nom }}' -RRType A -ErrorAction SilentlyContinue
+          if (-not $r) { Add-DnsServerResourceRecordA -ZoneName '{{ annuaire.domaine }}' -Name '{{ item.nom }}' -IPv4Address '{{ item.ip }}'; $Ansible.Changed = $true }
+          else { $Ansible.Changed = $false }
+      loop: "{{ annuaire.dns_a }}"
+      loop_control: { label: "{{ item.nom }} -> {{ item.ip }}" }
+
+    - name: Sauvegarde des GPO copiée sur le DC
+      ansible.windows.win_copy:
+        src: "{{ playbook_dir }}/../files/ad/gpo-sauvegarde.zip"
+        dest: C:\Windows\Temp\gpo-sauvegarde.zip
+
+    - name: Import des 13 GPO et de leurs liens
+      ansible.windows.win_powershell:
+        script: |
+          $d = 'C:\Windows\Temp\gpo-iac'; Expand-Archive C:\Windows\Temp\gpo-sauvegarde.zip $d -Force
+          $changed = $false
+          {% for g in annuaire.gpo %}
+          if (-not (Get-GPO -Name '{{ g.nom }}' -ErrorAction SilentlyContinue)) {
+            Import-GPO -BackupId '{{ g.id }}' -Path $d -TargetName '{{ g.nom }}' -CreateIfNeeded | Out-Null; $changed = $true }
+          {% for l in g.liens %}
+          $ou = '{{ l }}'.Split('/', 2)[1]
+          if ($ou) {
+            $dn = ($ou.Split('/') | ForEach-Object { "OU=$_" }) ; [array]::Reverse($dn)
+            $cible = ($dn -join ',') + ',' + (Get-ADDomain).DistinguishedName
+          } else { $cible = (Get-ADDomain).DistinguishedName }
+          if (-not ((Get-GPInheritance -Target $cible).GpoLinks | Where-Object DisplayName -eq '{{ g.nom }}')) {
+            New-GPLink -Name '{{ g.nom }}' -Target $cible | Out-Null; $changed = $true }
+          {% endfor %}
+          {% endfor %}
+          $Ansible.Changed = $changed
+
+    - name: LAPS (schéma et droits d'écriture des postes)
+      ansible.windows.win_powershell:
+        script: |
+          Update-LapsADSchema -Confirm:$false
+          Set-LapsADComputerSelfPermission -Identity 'OU=EpitaCorp,{{ annuaire.ous | map(attribute='dn') | select('match', '^OU=EpitaCorp,') | first | regex_replace('^OU=EpitaCorp,', '') }}' | Out-Null
+          $Ansible.Changed = $false

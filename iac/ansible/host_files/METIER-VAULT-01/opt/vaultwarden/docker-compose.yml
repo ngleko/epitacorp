@@ -1,0 +1,20 @@
+# METIER-VAULT-01 — /opt/vaultwarden/docker-compose.yml
+# Vaultwarden (serveur compatible Bitwarden) ; écoute uniquement sur 127.0.0.1:8000, publié par nginx (TLS).
+# Image épinglée (version + empreinte) : mise à jour = changer les deux, puis docker compose pull && up -d.
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f
+    container_name: vaultwarden
+    restart: unless-stopped
+    env_file: /opt/vaultwarden/vaultwarden.env     # 600 root, secrets : voir vaultwarden.env.example
+    volumes:
+      - /opt/vaultwarden/data:/data
+      # magasin de certificats de l'hôte (contient la racine EpitaCorp) : Keycloak et SMTP en TLS vérifié
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+    ports:
+      - "127.0.0.1:8000:80"
+    extra_hosts:
+      # Keycloak en direct (CORE-IAM-01) : le DNS AD répond 10.0.10.10 (proxy DMZ), injoignable depuis Métier
+      - "sso.epitacorp.local:10.0.20.15"
+    security_opt:
+      - no-new-privileges:true

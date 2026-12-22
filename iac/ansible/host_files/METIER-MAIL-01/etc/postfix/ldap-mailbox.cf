@@ -1,0 +1,12 @@
+server_host = ldaps://core-ad-02.epitacorp.local ldaps://core-ad-01.epitacorp.local
+version = 3
+bind = yes
+bind_dn = svc-mail-ldap@epitacorp.local
+bind_pw = {{ vault_ad_svc_mail_ldap_password }}
+tls_ca_cert_file = /etc/ssl/certs/ca-certificates.crt
+tls_require_cert = yes
+domain = epitacorp.fr
+search_base = OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local
+scope = sub
+query_filter = (&(objectClass=user)(objectCategory=person)(mail=%s)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))
+result_attribute = mail

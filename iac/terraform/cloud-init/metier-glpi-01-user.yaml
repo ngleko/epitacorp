@@ -1,0 +1,113 @@
+#cloud-config
+# METIER-GLPI-01 (VMID 315, 10.0.30.15, VLAN 30) — GLPI : helpdesk + inventaire du parc
+# nginx + PHP-FPM 8.3 + MariaDB locale (GLPI ne supporte pas PostgreSQL, d'où pas de DATA-SGBD-01)
+hostname: metier-glpi-01
+fqdn: metier-glpi-01.epitacorp.local
+manage_etc_hosts: true
+timezone: Europe/Paris
+ssh_pwauth: false
+disable_root: true
+users:
+  - name: epitadmin
+    gecos: EpitaCorp admin
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILL152Nqg5urJDPwmbSogAtTKtDEdWCLQnK16GBXOiVA clement@clement-ThinkBook-16-G7-ARP
+package_update: true
+package_upgrade: true
+packages:
+  - qemu-guest-agent
+  - ufw
+  - chrony
+  - unattended-upgrades
+  - fail2ban
+  - nginx
+  - mariadb-server
+  - php8.3-fpm
+  - php8.3-cli
+  - php8.3-mysql
+  - php8.3-curl
+  - php8.3-gd
+  - php8.3-intl
+  - php8.3-xml
+  - php8.3-mbstring
+  - php8.3-zip
+  - php8.3-bz2
+  - php8.3-ldap
+  - php8.3-bcmath
+  - php8.3-opcache
+  - php8.3-apcu
+  - php8.3-imap
+  - jq
+  - curl
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      AllowUsers epitadmin
+      MaxAuthTries 3
+      X11Forwarding no
+  - path: /etc/chrony/sources.d/epitacorp.sources
+    content: |
+      server 10.0.30.1 iburst
+  - path: /etc/fail2ban/jail.d/sshd.local
+    content: |
+      [sshd]
+      enabled = true
+      maxretry = 4
+      bantime = 1h
+  # MariaDB : socket + localhost uniquement
+  - path: /etc/mysql/mariadb.conf.d/99-epitacorp.cnf
+    content: |
+      [mysqld]
+      bind-address = 127.0.0.1
+      skip-name-resolve
+      character-set-server = utf8mb4
+      collation-server = utf8mb4_unicode_ci
+      innodb_buffer_pool_size = 512M
+      max_connections = 60
+  # PHP : réglages recommandés par GLPI (session.cookie_httponly/secure, fuseau)
+  - path: /etc/php/8.3/fpm/conf.d/99-glpi.ini
+    content: |
+      memory_limit = 256M
+      upload_max_filesize = 20M
+      post_max_size = 22M
+      max_execution_time = 120
+      date.timezone = Europe/Paris
+      session.cookie_httponly = On
+      session.cookie_secure = On
+      session.cookie_samesite = Lax
+      expose_php = Off
+  - path: /etc/php/8.3/cli/conf.d/99-glpi.ini
+    content: |
+      memory_limit = 512M
+      date.timezone = Europe/Paris
+runcmd:
+  - [sed, -i, 's/^pool /#pool /', /etc/chrony/chrony.conf]
+  - [systemctl, enable, --now, qemu-guest-agent]
+  - [systemctl, restart, ssh]
+  - [systemctl, restart, chrony]
+  - [systemctl, restart, fail2ban]
+  - [systemctl, restart, mariadb]
+  - [systemctl, restart, php8.3-fpm]
+  - [mkdir, -p, /etc/ssl/epitacorp]
+  - [ufw, default, deny, incoming]
+  - [ufw, default, allow, outgoing]
+  # Administration : bastion + zone Core
+  - [ufw, allow, from, 10.0.10.11, to, any, port, '22', proto, tcp]
+  - [ufw, allow, from, 10.0.20.0/24, to, any, port, '22', proto, tcp]
+  # HTTPS : interface web (postes, Core) + remontées des agents d'inventaire (toutes les zones serveurs)
+  - [ufw, allow, from, 10.0.50.0/24, to, any, port, '443', proto, tcp]
+  - [ufw, allow, from, 10.0.20.0/24, to, any, port, '443', proto, tcp]
+  - [ufw, allow, from, 10.0.30.0/24, to, any, port, '443', proto, tcp]
+  - [ufw, allow, from, 10.0.40.0/24, to, any, port, '443', proto, tcp]
+  - [ufw, allow, from, 10.0.10.0/24, to, any, port, '443', proto, tcp]
+  - [ufw, allow, from, 10.0.35.0/24, to, any, port, '443', proto, tcp]   # zone IA (opt6)
+  - [ufw, allow, from, any, to, any, port, '80', proto, tcp]
+  # Supervision
+  - [ufw, allow, from, 10.0.20.13, to, any, port, '10050', proto, tcp]
+  - [ufw, --force, enable]

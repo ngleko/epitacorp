@@ -1,0 +1,31 @@
+---
+# Installe et démarre un service du catalogue (group_vars/all/services.yml).
+# Variable d'entrée : nom_service.
+- name: "{{ nom_service }} : définition"
+  ansible.builtin.set_fact:
+    def_service: "{{ catalogue_services[nom_service] }}"
+
+- name: "{{ nom_service }} : paquets"
+  ansible.builtin.apt:
+    name: "{{ def_service.paquets }}"
+    state: present
+  when: def_service.paquets is defined
+
+- name: "{{ nom_service }} : installation particulière"
+  ansible.builtin.shell: "{{ item.cmd }}"
+  args:
+    creates: "{{ item.cree }}"
+  loop: "{{ def_service.installer | default([]) }}"
+  loop_control: { label: "{{ item.cree }}" }
+
+- name: "{{ nom_service }} : services démarrés au boot"
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop: "{{ def_service.systemd | default([]) }}"
+
+- name: "{{ nom_service }} : étape manuelle"
+  ansible.builtin.debug:
+    msg: "{{ def_service.note }}"
+  when: def_service.note is defined

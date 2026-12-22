@@ -1,0 +1,36 @@
+# À déposer sur DMZ-PROXY-01 (10.0.10.10) : /etc/nginx/sites-available/sso.epitacorp.local puis lien dans sites-enabled
+# Certificat : CA interne (CORE-PKI-01, non créée) ; en attendant, auto-signé avec SAN sso.epitacorp.local.
+upstream keycloak { server 10.0.20.15:8080; }
+
+server {
+    listen 80;
+    server_name sso.epitacorp.local;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name sso.epitacorp.local;
+
+    ssl_certificate     /etc/ssl/epitacorp/sso.epitacorp.local.crt;
+    ssl_certificate_key /etc/ssl/epitacorp/sso.epitacorp.local.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+
+    proxy_buffer_size 128k;
+    proxy_buffers 4 256k;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Port 443;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+
+    # Console d'admin et métriques : jamais exposées via le proxy
+    location /admin/master/ { return 403; }
+    location /metrics       { return 403; }
+    location /health        { return 403; }
+    location /              { proxy_pass http://keycloak; }
+}

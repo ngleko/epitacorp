@@ -1,0 +1,43 @@
+# CORE-IAM-01 (10.0.20.15) : /etc/nginx/sites-available/sso puis lien dans sites-enabled (« default » retiré)
+# HTTPS interne pour Keycloak : sso.epitacorp.local → 10.0.20.15 dans le DNS AD.
+# Postes (Users), applis (Métier) et Core joignent Keycloak ici en 443 (flux « Users/Métier → Core 443 (SSO) » de la matrice).
+# DMZ-PROXY-01 reste le chemin de publication externe (il continue d'utiliser 10.0.20.15:8080).
+# Certificat Step-CA servers-1y (SAN sso, core-iam-01, 10.0.20.15), valide jusqu'au 08/12/2027.
+upstream keycloak { server 10.0.20.15:8080; }
+
+server {
+    listen 80;
+    server_name sso.epitacorp.local core-iam-01.epitacorp.local;
+    return 301 https://sso.epitacorp.local$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name sso.epitacorp.local core-iam-01.epitacorp.local;
+
+    ssl_certificate     /etc/ssl/epitacorp/sso.crt;
+    ssl_certificate_key /etc/ssl/epitacorp/sso.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+
+    proxy_buffer_size 128k;
+    proxy_buffers 4 256k;
+    proxy_set_header Host sso.epitacorp.local;
+    proxy_set_header X-Forwarded-Host sso.epitacorp.local;
+    proxy_set_header X-Forwarded-Port 443;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+
+    # Console et API d'administration : zone Core uniquement (poste d'admin)
+    location /admin/ {
+        allow 10.0.20.0/24;
+        deny all;
+        proxy_pass http://keycloak;
+    }
+    location /metrics { return 403; }
+    location /health  { return 403; }
+    location /        { proxy_pass http://keycloak; }
+}

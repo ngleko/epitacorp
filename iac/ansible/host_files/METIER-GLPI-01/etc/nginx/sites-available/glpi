@@ -1,0 +1,122 @@
+# METIER-GLPI-01 — /etc/nginx/sites-available/glpi
+# https://glpi.epitacorp.local (certificat Step-CA servers-1y, renouveler avant le 09/12/2027)
+#
+# SSO Keycloak : chaque requête est vérifiée par oauth2-proxy (127.0.0.1:4180, auth_request).
+# L'identifiant obtenu est passé à PHP dans GLPI_SSO_USER (variable « Authentification externe » de GLPI).
+# Ce nom n'a pas de préfixe HTTP_ : un client ne peut pas le forger par un en-tête. Ne PAS utiliser
+# REMOTE_USER : fastcgi_params le remplit avec $remote_user, tiré de l'en-tête Basic envoyé par le client.
+#
+# Sans SSO (pas de GLPI_SSO_USER -> formulaire de connexion GLPI habituel, AD ou local) :
+#   - agents GLPI (User-Agent GLPI-Agent*, inventaire en Basic auth) et chemins machine (inventaire, API, /deploy/) ;
+#   - le LAN d'admin 10.0.20.0/24 : accès de secours si Keycloak (CORE-IAM-01) est indisponible.
+# Contourner le SSO ne donne aucun droit : GLPI exige alors son propre login.
+
+geo $glpi_sso_admin_lan {
+    default       0;
+    10.0.20.0/24  1;
+}
+
+map $http_user_agent $glpi_sso_agent {
+    default         0;
+    ~^GLPI-Agent    1;
+}
+
+map "$glpi_sso_admin_lan$glpi_sso_agent:$request_uri" $glpi_sso_bypass {
+    default 0;
+    ~^1     1;
+    ~^01    1;
+    "~^00:/(front/inventory\.php|api\.php|apirest\.php|deploy/)"  1;
+}
+
+server {
+    listen 80;
+    server_name glpi.epitacorp.local metier-glpi-01.epitacorp.local 10.0.30.15;
+    return 301 https://glpi.epitacorp.local$request_uri;
+}
+
+server {
+    listen 443 ssl http2;   # nginx 1.24 (Ubuntu 24.04) : pas de directive « http2 on; »
+    server_name glpi.epitacorp.local metier-glpi-01.epitacorp.local 10.0.30.15;
+
+    ssl_certificate     /etc/ssl/epitacorp/glpi.crt;
+    ssl_certificate_key /etc/ssl/epitacorp/glpi.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy same-origin always;
+    server_tokens off;
+
+    root /var/www/glpi/public;
+    client_max_body_size 22M;
+
+    access_log /var/log/nginx/glpi.access.log;
+    error_log  /var/log/nginx/glpi.error.log;
+
+    # --- SSO (oauth2-proxy) ---
+    auth_request     /oauth2/auth;
+    auth_request_set $glpi_sso_user   $upstream_http_x_auth_request_preferred_username;
+    auth_request_set $glpi_sso_cookie $upstream_http_set_cookie;
+    error_page 401 = @glpi_sso_login;
+
+    location = /oauth2/auth {
+        internal;
+        auth_request off;
+        if ($glpi_sso_bypass) { return 204; }
+        proxy_pass http://127.0.0.1:4180;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host  $host;
+        proxy_set_header X-Forwarded-Uri   $request_uri;
+        proxy_set_header Content-Length    "";
+        proxy_pass_request_body off;
+    }
+
+    # start / callback / sign_out
+    location /oauth2/ {
+        auth_request off;
+        proxy_pass http://127.0.0.1:4180;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host  $host;
+        proxy_set_header X-Forwarded-Uri   $request_uri;
+        proxy_buffer_size 16k;
+        proxy_buffers 8 16k;
+    }
+
+    location @glpi_sso_login {
+        return 302 https://glpi.epitacorp.local/oauth2/start?rd=$request_uri;
+    }
+
+    # Paquets de l'agent GLPI + racine CA (installation sur les VMs, y compris la zone Data sans Internet)
+    location ^~ /deploy/ {
+        auth_request off;
+        alias /var/www/glpi-deploy/;
+        autoindex on;
+    }
+
+    # Front controller GLPI (>= 10.0.7) : tout passe par public/index.php
+    location / {
+        try_files $uri /index.php$is_args$args;
+    }
+
+    location ~ ^/index\.php$ {
+        add_header Set-Cookie $glpi_sso_cookie;   # rafraîchissement du cookie SSO
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy same-origin always;
+
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_split_path_info ^(.+\.php)(/.*)$;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param HTTPS on;
+        fastcgi_param GLPI_SSO_USER $glpi_sso_user if_not_empty;
+        fastcgi_read_timeout 300;
+    }
+}

@@ -1,0 +1,27 @@
+# Guacamole (bastion) — HTTPS Step-CA, cree par Claude le 09/12/2026
+server {
+	listen 80;
+	server_name guacamole.epitacorp.local bastion.epitacorp.local bastion.epitacorp.fr dmz-bastion-01.epitacorp.local;
+	return 301 https://guacamole.epitacorp.local$request_uri;
+}
+server {
+	listen 443 ssl http2;
+	server_name guacamole.epitacorp.local bastion.epitacorp.local bastion.epitacorp.fr dmz-bastion-01.epitacorp.local;
+	ssl_certificate     /etc/ssl/guacamole/guacamole.crt;
+	ssl_certificate_key /etc/ssl/guacamole/guacamole.key;
+	ssl_protocols TLSv1.2 TLSv1.3;
+	server_tokens off;
+	add_header Strict-Transport-Security "max-age=31536000" always;
+	add_header X-Content-Type-Options nosniff always;
+	location / {
+		proxy_pass http://10.0.10.11:8080/guacamole/;
+		proxy_buffering off;
+		proxy_http_version 1.1;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Forwarded-Proto https;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection $http_connection;
+		proxy_cookie_path /guacamole/ /;
+		client_max_body_size 50m;
+	}
+}

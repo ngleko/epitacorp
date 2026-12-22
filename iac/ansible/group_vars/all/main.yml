@@ -1,0 +1,62 @@
+---
+domaine: epitacorp.local
+dns_serveurs: [10.0.20.16, 10.0.20.10]
+miroir_apt: http://apt.epitacorp.local:3142
+serveur_zabbix: 10.0.20.13
+serveur_wazuh: 10.0.40.12
+
+# Paquets du socle (tous les serveurs Linux)
+# Version de l'agent Wazuh = version du serveur DATA-SIEM-01 (relevée le 11/12/2026).
+wazuh_version: "4.14.11-1"
+
+paquets_socle:
+  - qemu-guest-agent
+  - ufw
+  - chrony
+  - fail2ban
+  - unattended-upgrades
+  - ca-certificates
+  - zabbix-agent2
+  - wazuh-agent
+  - glpi-agent
+
+# Agents démarrés en fin de playbook, après la copie de leur configuration.
+agents_socle: ["zabbix-agent2", "{{ 'wazuh-manager' if 'wazuh_serveur' in services else 'wazuh-agent' }}", "glpi-agent"]
+
+# Après copie des fichiers de configuration : action à lancer si un fichier sous ce chemin a changé.
+# L'ordre compte (daemon-reload avant les redémarrages).
+actions_apres_modif:
+  - { prefixe: "^/etc/systemd/system/", cmd: "systemctl daemon-reload" }
+  - { prefixe: "^/usr/local/share/ca-certificates/", cmd: "update-ca-certificates" }
+  - { prefixe: "^/etc/sysctl.d/", cmd: "sysctl --system" }
+  - { prefixe: "^/etc/netplan/", cmd: "netplan apply" }
+  - { prefixe: "^/etc/ssh/", cmd: "systemctl reload ssh" }
+  - { prefixe: "^/etc/chrony/", cmd: "systemctl restart chrony" }
+  - { prefixe: "^/etc/fail2ban/", cmd: "systemctl restart fail2ban" }
+  - { prefixe: "^/etc/ufw/", cmd: "ufw reload" }
+  - { prefixe: "^/etc/zabbix/zabbix_agent2", cmd: "systemctl restart zabbix-agent2" }
+  - { prefixe: "^/etc/zabbix/zabbix_server", cmd: "systemctl restart zabbix-server" }
+  - { prefixe: "^/var/ossec/etc/", cmd: "systemctl restart {{ 'wazuh-manager' if 'wazuh_serveur' in services else 'wazuh-agent' }}" }
+  - { prefixe: "^/etc/glpi-agent/", cmd: "systemctl restart glpi-agent" }
+  - { prefixe: "^/etc/nginx/", cmd: "systemctl reload nginx" }
+  - { prefixe: "^/etc/php/", cmd: "systemctl restart php8.3-fpm" }
+  - { prefixe: "^/etc/postfix/", cmd: "systemctl reload postfix" }
+  - { prefixe: "^/etc/dovecot/", cmd: "systemctl restart dovecot" }
+  - { prefixe: "^/etc/samba/", cmd: "systemctl restart smbd" }
+  - { prefixe: "^/etc/sssd/", cmd: "systemctl restart sssd" }
+  - { prefixe: "^/etc/postgresql/", cmd: "systemctl restart postgresql" }
+  - { prefixe: "^/etc/apt-cacher-ng/", cmd: "systemctl restart apt-cacher-ng" }
+  - { prefixe: "^/etc/snmp/", cmd: "systemctl restart snmpd" }
+  - { prefixe: "^/etc/odoo/", cmd: "systemctl restart odoo" }
+  - { prefixe: "^/etc/oauth2-proxy/", cmd: "systemctl restart oauth2-proxy-glpi" }
+  - { prefixe: "^/etc/mysql/", cmd: "systemctl restart mariadb" }
+  - { prefixe: "^/etc/step-ca/", cmd: "systemctl restart step-ca" }
+  - { prefixe: "^/etc/wazuh-dashboard/", cmd: "systemctl restart wazuh-dashboard" }
+  - { prefixe: "^/etc/wazuh-indexer/opensearch-security/", cmd: "bash /usr/share/wazuh-indexer/bin/indexer-security-init.sh" }
+  - { prefixe: "^/etc/wazuh-indexer/opensearch.yml", cmd: "systemctl restart wazuh-indexer" }
+  - { prefixe: "^/opt/keycloak/", cmd: "docker compose -f /opt/keycloak/docker-compose.yml up -d" }
+  - { prefixe: "^/opt/matrix/", cmd: "docker compose -f /opt/matrix/docker-compose.yml up -d --force-recreate" }
+  - { prefixe: "^/etc/gitlab/gitlab.rb", cmd: "gitlab-ctl reconfigure" }
+  - { prefixe: "^/opt/vaultwarden/", cmd: "docker compose -f /opt/vaultwarden/docker-compose.yml up -d" }
+  - { prefixe: "^/opt/llm-stack/", cmd: "docker compose -f /opt/llm-stack/docker-compose.yml up -d" }
+  - { prefixe: "^/home/epitacorp/guacamole/", cmd: "docker compose -f /home/epitacorp/guacamole/docker-compose.yml up -d" }

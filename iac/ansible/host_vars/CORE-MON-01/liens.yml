@@ -1,0 +1,9 @@
+---
+# GÉNÉRÉ par iac/tools/capturer_configs.py --liens : liens symboliques relevés sur la VM.
+liens_config:
+  - { path: "/etc/apt-cacher-ng/backends_debian.default", cible: "/var/lib/apt-cacher-ng/backends_debian.default" }
+  - { path: "/etc/apt-cacher-ng/backends_gentoo.default", cible: "/usr/lib/apt-cacher-ng/backends_gentoo.default" }
+  - { path: "/etc/apt-cacher-ng/backends_kali.default", cible: "/usr/lib/apt-cacher-ng/backends_kali.default" }
+  - { path: "/etc/apt-cacher-ng/backends_ubuntu.default", cible: "/var/lib/apt-cacher-ng/backends_ubuntu.default" }
+  - { path: "/etc/nginx/conf.d/zabbix.conf", cible: "/etc/zabbix/nginx.conf" }
+  - { path: "/etc/nginx/sites-enabled/redirect-https", cible: "/etc/nginx/sites-available/redirect-https" }

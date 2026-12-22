@@ -1,0 +1,21 @@
+# This file is generated from information provided by the datasource.  Changes
+# to it will not persist across an instance reboot.  To disable cloud-init's
+# network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    version: 2
+    ethernets:
+        eth0:
+            addresses:
+            - 10.0.40.13/24
+            gateway4: 10.0.40.1
+            match:
+                macaddress: bc:24:11:38:74:52
+            nameservers:
+                addresses:
+                - 10.0.20.16
+                - 10.0.20.10
+                search:
+                - epitacorp.local
+            set-name: eth0

@@ -1,0 +1,56 @@
+# CORE-IAM-01 (VMID 215, 10.0.20.15, VLAN 20) — /opt/keycloak/docker-compose.yml
+# Secrets dans /opt/keycloak/.env (chmod 600, non versionné) — voir .env.example
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak"]
+      interval: 10s
+      retries: 5
+    networks: [internal]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    restart: unless-stopped
+    command: ["start", "--import-realm"]
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      # TLS terminé sur DMZ-PROXY-01 ; Keycloak parle HTTP en interne uniquement
+      KC_HOSTNAME: https://sso.epitacorp.local
+      KC_HOSTNAME_ADMIN: https://core-iam-01.epitacorp.local
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+      # Secrets injectés dans le realm importé
+      AD_BIND_PASSWORD: ${AD_BIND_PASSWORD}
+      ODOO_CLIENT_SECRET: ${ODOO_CLIENT_SECRET}
+      SYNAPSE_CLIENT_SECRET: ${SYNAPSE_CLIENT_SECRET}
+    volumes:
+      - ./realm-epitacorp.json:/opt/keycloak/data/import/realm-epitacorp.json:ro
+      # CA interne pour valider LDAPS vers l'AD
+      - ./epitacorp-ca.crt:/opt/keycloak/conf/truststores/epitacorp-ca.crt:ro
+      # Thème de connexion EpitaCorp (charte du 22/12/2026)
+      - ./themes/epitacorp:/opt/keycloak/themes/epitacorp:ro
+    ports:
+      - "10.0.20.15:8080:8080"
+    networks: [internal]
+
+volumes:
+  pgdata:
+networks:
+  internal:

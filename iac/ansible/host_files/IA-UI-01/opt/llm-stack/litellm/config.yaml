@@ -1,0 +1,15 @@
+model_list:
+  - model_name: assistant-epitacorp
+    litellm_params:
+      model: ollama_chat/assistant-epitacorp
+      api_base: http://10.0.35.10:11434
+  - model_name: llama-guard
+    litellm_params:
+      model: ollama_chat/llama-guard3:1b
+      api_base: http://10.0.35.10:11434
+litellm_settings:
+  drop_params: true
+  request_timeout: 300
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

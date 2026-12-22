@@ -1,0 +1,83 @@
+---
+# Copie à l'identique les fichiers de configuration relevés sur la VM (host_files/<VM>/),
+# avec leur propriétaire et leurs droits réels (host_vars/<VM>/fichiers.yml).
+# Les fichiers chiffrés par ansible-vault sont déchiffrés à la volée par Ansible.
+
+# Sur un serveur neuf, certains dossiers n'existent pas encore (ex. /var/www/intranet) : on les crée
+# (root, 0755). Un dossier déjà présent n'est pas modifié (ajout du 11/12/2026, test IaC).
+- name: Dossiers des fichiers de configuration
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+  loop: "{{ fichiers_config | map(attribute='path') | map('dirname') | unique | list }}"
+
+- name: Fichiers de configuration (copiés tels quels)
+  ansible.builtin.copy:
+    src: "{{ inventory_dir }}/../host_files/{{ inventory_hostname }}{{ item.path }}"
+    dest: "{{ item.path }}"
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+  loop: "{{ fichiers_config | rejectattr('secret', 'defined') | list }}"
+  loop_control: { label: "{{ item.path }}" }
+  register: copies_simples
+
+# Fichiers qui contiennent des secrets : ce sont des modèles Jinja ({{ vault_* }}). Les valeurs viennent
+# du coffre unique (dépôt epitacorp-secrets, ou coffre neuf de « deploy.sh generate-secrets »). Depuis le 22/12/2026.
+- name: Fichiers de configuration avec secrets (modèles rendus avec le coffre)
+  ansible.builtin.template:
+    src: "{{ inventory_dir }}/../host_files/{{ inventory_hostname }}{{ item.path }}"
+    dest: "{{ item.path }}"
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+  loop: "{{ fichiers_config | selectattr('secret', 'defined') | list }}"
+  loop_control: { label: "{{ item.path }}" }
+  # Mode « fresh » : un fichier qui dépend d'une valeur encore « <provide:…> » (ex. clés step-ca avant
+  # « step ca init ») n'est pas écrit ; il le sera au passage suivant, une fois la valeur saisie.
+  when: "'<provide:' not in lookup('ansible.builtin.template', inventory_dir ~ '/../host_files/' ~ inventory_hostname ~ item.path)"
+  no_log: true
+  register: copies_secrets
+
+- name: Résultat des copies
+  ansible.builtin.set_fact:
+    copies: { results: "{{ copies_simples.results + (copies_secrets.results | rejectattr('skipped', 'defined') | list) }}" }
+
+# Liens symboliques relevés (host_vars/<VM>/liens.yml, ex. sites nginx activés). Ajout du 11/12/2026.
+- name: Liens symboliques
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    src: "{{ item.cible }}"
+    state: link
+    force: true
+  loop: "{{ liens_config | default([]) }}"
+  loop_control: { label: "{{ item.path }} -> {{ item.cible }}" }
+  register: liens
+
+- name: Sites nginx activés sur la VM
+  ansible.builtin.find:
+    paths: /etc/nginx/sites-enabled
+    file_type: any
+  register: sites_actifs
+  when: liens_config is defined and 'nginx' in services
+
+# Ex. le site « default » d'un nginx neuf, absent du serveur d'origine (il entrerait en conflit).
+- name: Sites nginx activés absents du relevé retirés
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop: "{{ sites_actifs.files | default([]) | map(attribute='path') | difference(liens_config | default([]) | map(attribute='path')) }}"
+  register: sites_retires
+  when: liens_config is defined and 'nginx' in services
+
+- name: Liste des fichiers modifiés
+  ansible.builtin.set_fact:
+    fichiers_modifies: "{{ (copies.results | selectattr('changed') | map(attribute='item.path') | list)
+                           + (liens.results | default([]) | selectattr('changed') | map(attribute='item.path') | list)
+                           + (sites_retires.results | default([]) | selectattr('changed') | map(attribute='item') | list) }}"
+
+- name: Actions après modification (rechargement des services concernés)
+  ansible.builtin.command: "{{ item.cmd }}"
+  loop: "{{ actions_apres_modif }}"
+  loop_control: { label: "{{ item.cmd }}" }
+  when: fichiers_modifies | select('match', item.prefixe) | list | length > 0

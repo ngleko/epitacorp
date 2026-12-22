@@ -1,0 +1,77 @@
+# Géré par Ansible (rôle bastion_guacamole) - ne pas modifier à la main
+# /home/epitacorp/guacamole/docker-compose.yml  -  DMZ-BASTION-01 (10.0.10.11)
+# Bastion d'accès Apache Guacamole, publié UNIQUEMENT via DMZ-PROXY-01
+# (règle iptables DOCKER-USER : seul 10.0.10.10 peut joindre le 8080).
+#
+# Authentification :
+#   1. mysql : comptes locaux (guacadmin = compte de secours « bris de glace »)
+#   2. ldap  : comptes Active Directory epitacorp.local (paramètres dans ldap.env)
+# Les droits sont portés par des groupes Guacamole (MySQL) qui portent
+# EXACTEMENT le nom des groupes AD APP_GUAC_* : l'appartenance AD donne
+# l'accès, aucune gestion manuelle d'utilisateurs dans Guacamole.
+version: '3'
+services:
+    guacd:
+      image: guacamole/guacd
+      restart: always
+      volumes:
+        # Enregistrement vidéo des sessions (traçabilité des accès admin)
+        - ./recordings:/var/lib/guacamole/recordings
+
+    # Base pour utilisateurs locaux, connexions, droits et historique (LOGS)
+    guacamole-db:
+      image: mysql:8.0
+      restart: always
+      environment:
+        MYSQL_ROOT_PASSWORD: '{{ vault_guacamole_mysql_password }}'
+        MYSQL_DATABASE: 'guacamol-db'
+        MYSQL_USER: 'epitacorp'
+        MYSQL_PASSWORD: '{{ vault_guacamole_mysql_password }}'
+      volumes:
+        - ./init:/docker-entrypoint-initdb.d
+        - ./data:/var/lib/mysql
+
+    guacamole:
+      image: guacamole/guacamole
+      restart: always
+      ports:
+        - "10.0.10.11:8080:8080"
+      env_file:
+        - ./ldap.env              # extension LDAP (contient le mot de passe de svc-guacamole, chmod 600)
+      # Le conteneur ne passe pas par le DNS de l'AD : nom du DC figé ici (doit
+      # correspondre au certificat LDAPS, SAN core-ad-01.epitacorp.local).
+      extra_hosts:
+        - "core-ad-01.epitacorp.local:10.0.20.10"
+      environment:
+        GUACD_HOSTNAME: guacd
+        MYSQL_HOSTNAME: guacamole-db
+        MYSQL_DATABASE: 'guacamol-db'
+        MYSQL_USER: 'epitacorp'
+        MYSQL_PASSWORD: '{{ vault_guacamole_mysql_password }}'
+        # Un utilisateur AD qui se connecte reçoit automatiquement un compte
+        # MySQL « miroir » : historique de connexions et préférences conservés.
+        MYSQL_AUTO_CREATE_ACCOUNTS: 'true'
+        # Derrière le reverse proxy, Guacamole voyait TOUS les clients comme
+        # 10.0.10.10 : le module anti-bruteforce (ban après 5 échecs) aurait
+        # banni tout le monde à cause d'un seul utilisateur. La « Remote IP
+        # Valve » lit la vraie IP dans X-Forwarded-For, uniquement si la
+        # requête vient du proxy (anti-usurpation).
+        REMOTE_IP_VALVE_ENABLED: 'true'
+        # 12/12/2026 : le nginx du bastion (10.0.10.11) est aussi un relais de confiance.
+        PROXY_ALLOWED_IPS_REGEX: '10\.0\.10\.(10|11)'
+        PROXY_IP_HEADER: 'X-Forwarded-For'
+        PROXY_PROTOCOL_HEADER: 'X-Forwarded-Proto'
+        # Langues proposées (français par défaut via l'extension EpitaCorp)
+        ALLOWED_LANGUAGES: 'fr, en'
+        # Lecture des enregistrements depuis l'historique de l'interface web
+        RECORDING_SEARCH_PATH: /var/lib/guacamole/recordings
+        # LDAPS : Java ne connaît pas la PKI EpitaCorp. On lui donne un truststore =
+        # autorités publiques du JDK + racine EpitaCorp (construit par Ansible).
+        CATALINA_OPTS: "-Djavax.net.ssl.trustStore=/etc/guacamole-certs/truststore.p12 -Djavax.net.ssl.trustStoreType=PKCS12 -Djavax.net.ssl.trustStorePassword={{ vault_guacamole_truststore_password }}"
+      volumes:
+        - ./recordings:/var/lib/guacamole/recordings:ro
+        - ./certs:/etc/guacamole-certs:ro
+        - ./guacamole-home:/etc/guacamole:ro   # ldap-servers.yml, 2 DC - Claude 10/12/2026
+      depends_on:
+        - guacd
+        - guacamole-db

@@ -1,0 +1,1973 @@
+{
+  "domaine": "epitacorp.local",
+  "netbios": "EPITACORP",
+  "niveau_domaine": "Windows2016Domain",
+  "niveau_foret": "Windows2016Forest",
+  "politique_mdp": {
+    "longueur_min": 10,
+    "complexite": true,
+    "verrouillage_seuil": 3,
+    "verrouillage_duree_min": 15,
+    "historique": 24,
+    "age_max_jours": 30
+  },
+  "ous": [
+    {
+      "dn": "OU=Domain Controllers,DC=epitacorp,DC=local",
+      "name": "Domain Controllers",
+      "description": "Default container for domain controllers",
+      "protege": false
+    },
+    {
+      "dn": "OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "EpitaCorp",
+      "description": "Racine des objets EpitaCorp",
+      "protege": true
+    },
+    {
+      "dn": "OU=Desactives,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Desactives",
+      "description": "Comptes désactivés (départs) conservés 90 jours avant suppression",
+      "protege": true
+    },
+    {
+      "dn": "OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Groupe",
+      "description": "Groupes de sécurité et de distribution",
+      "protege": true
+    },
+    {
+      "dn": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Comptes-Service",
+      "description": "Comptes techniques svc-* utilisés par les applications",
+      "protege": true
+    },
+    {
+      "dn": "OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Utilisateurs",
+      "description": "Comptes nominatifs des employés (un sous-OU par service)",
+      "protege": true
+    },
+    {
+      "dn": "OU=Ordinateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Ordinateurs",
+      "description": "Comptes ordinateurs",
+      "protege": true
+    },
+    {
+      "dn": "OU=Comptes-Admin,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Comptes-Admin",
+      "description": "Comptes à privilèges adm-* (séparés des comptes du quotidien)",
+      "protege": true
+    },
+    {
+      "dn": "OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Globaux",
+      "description": "GG_* : groupes globaux = rôles métier (qui sont les gens)",
+      "protege": true
+    },
+    {
+      "dn": "OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Applications",
+      "description": "APP_* : accès aux applications (ERP, Guacamole, SIEM...)",
+      "protege": true
+    },
+    {
+      "dn": "OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Ressources",
+      "description": "GDL_* : groupes domaine local = droits sur une ressource",
+      "protege": true
+    },
+    {
+      "dn": "OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Distribution",
+      "description": "DL_* : listes de diffusion mail",
+      "protege": true
+    },
+    {
+      "dn": "OU=Admin,OU=Ordinateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Admin",
+      "description": "Postes d'administration (PAW) - CORE-ADMIN-01",
+      "protege": true
+    },
+    {
+      "dn": "OU=Serveurs,OU=Ordinateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Serveurs",
+      "description": "Serveurs membres",
+      "protege": true
+    },
+    {
+      "dn": "OU=Commercial,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Commercial",
+      "description": "Employés du service Commercial",
+      "protege": true
+    },
+    {
+      "dn": "OU=Marketing,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Marketing",
+      "description": "Employés du service Marketing",
+      "protege": true
+    },
+    {
+      "dn": "OU=Finance,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Finance",
+      "description": "Employés du service Finance",
+      "protege": true
+    },
+    {
+      "dn": "OU=Direction,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Direction",
+      "description": "Employés du service Direction",
+      "protege": true
+    },
+    {
+      "dn": "OU=RH,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "RH",
+      "description": "Employés du service RH",
+      "protege": true
+    },
+    {
+      "dn": "OU=Postes,OU=Ordinateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Postes",
+      "description": "Postes de travail utilisateurs (Windows et Linux)",
+      "protege": true
+    },
+    {
+      "dn": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Informatique",
+      "description": "Employés du service Informatique",
+      "protege": true
+    },
+    {
+      "dn": "OU=Logistique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Logistique",
+      "description": "Employés du service Logistique",
+      "protege": true
+    },
+    {
+      "dn": "OU=DMZ,OU=Serveurs,OU=Ordinateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "DMZ",
+      "description": "Serveurs zone DMZ (VLAN 10)",
+      "protege": true
+    },
+    {
+      "dn": "OU=Core,OU=Serveurs,OU=Ordinateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Core",
+      "description": "Serveurs zone Core (VLAN 20)",
+      "protege": true
+    },
+    {
+      "dn": "OU=Data,OU=Serveurs,OU=Ordinateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Data",
+      "description": "Serveurs zone Data (VLAN 40)",
+      "protege": true
+    },
+    {
+      "dn": "OU=Metier,OU=Serveurs,OU=Ordinateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "name": "Metier",
+      "description": "Serveurs zone Metier (VLAN 30)",
+      "protege": true
+    }
+  ],
+  "groupes": [
+    {
+      "name": "GG_Tous_Employes",
+      "dn": "CN=GG_Tous_Employes,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Tous les employés (imbrique tous les GG_<service>)",
+      "membres": [
+        "GG_RH",
+        "GG_Marketing",
+        "GG_Logistique",
+        "GG_Informatique",
+        "GG_Finance",
+        "GG_Direction",
+        "GG_Commercial"
+      ]
+    },
+    {
+      "name": "GDL_FS_Direction_RO",
+      "dn": "CN=GDL_FS_Direction_RO,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Direction : lecture seule",
+      "membres": []
+    },
+    {
+      "name": "GDL_FS_Direction_RW",
+      "dn": "CN=GDL_FS_Direction_RW,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Direction : modification",
+      "membres": [
+        "GG_Direction"
+      ]
+    },
+    {
+      "name": "GDL_FS_RH_RO",
+      "dn": "CN=GDL_FS_RH_RO,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\RH : lecture seule",
+      "membres": []
+    },
+    {
+      "name": "GDL_FS_RH_RW",
+      "dn": "CN=GDL_FS_RH_RW,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\RH : modification",
+      "membres": [
+        "GG_RH"
+      ]
+    },
+    {
+      "name": "GDL_FS_Finance_RW",
+      "dn": "CN=GDL_FS_Finance_RW,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Finance : modification",
+      "membres": [
+        "GG_Finance"
+      ]
+    },
+    {
+      "name": "GDL_FS_Commercial_RW",
+      "dn": "CN=GDL_FS_Commercial_RW,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Commercial : modification",
+      "membres": [
+        "GG_Commercial"
+      ]
+    },
+    {
+      "name": "GDL_FS_Marketing_RW",
+      "dn": "CN=GDL_FS_Marketing_RW,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Marketing : modification",
+      "membres": [
+        "GG_Marketing"
+      ]
+    },
+    {
+      "name": "GDL_FS_Informatique_RO",
+      "dn": "CN=GDL_FS_Informatique_RO,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Informatique : lecture seule",
+      "membres": []
+    },
+    {
+      "name": "GDL_FS_Informatique_RW",
+      "dn": "CN=GDL_FS_Informatique_RW,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Informatique : modification",
+      "membres": [
+        "GG_Informatique"
+      ]
+    },
+    {
+      "name": "GDL_FS_Logistique_RW",
+      "dn": "CN=GDL_FS_Logistique_RW,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Logistique : modification",
+      "membres": [
+        "GG_Logistique"
+      ]
+    },
+    {
+      "name": "GDL_FS_Commun_RW",
+      "dn": "CN=GDL_FS_Commun_RW,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Commun : modification (tous)",
+      "membres": [
+        "GG_Tous_Employes"
+      ]
+    },
+    {
+      "name": "GDL_FS_Logiciels_RO",
+      "dn": "CN=GDL_FS_Logiciels_RO,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Logiciels : lecture (installeurs)",
+      "membres": [
+        "GG_Tous_Employes"
+      ]
+    },
+    {
+      "name": "GDL_FS_Logiciels_RW",
+      "dn": "CN=GDL_FS_Logiciels_RW,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Logiciels : modification (DSI)",
+      "membres": [
+        "GG_Informatique"
+      ]
+    },
+    {
+      "name": "GDL_FS_Finance_RO",
+      "dn": "CN=GDL_FS_Finance_RO,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Finance : lecture seule",
+      "membres": [
+        "GG_Direction"
+      ]
+    },
+    {
+      "name": "GDL_FS_Commercial_RO",
+      "dn": "CN=GDL_FS_Commercial_RO,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Commercial : lecture seule",
+      "membres": [
+        "GG_Marketing",
+        "GG_Direction"
+      ]
+    },
+    {
+      "name": "GDL_FS_Marketing_RO",
+      "dn": "CN=GDL_FS_Marketing_RO,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Marketing : lecture seule",
+      "membres": [
+        "GG_Commercial"
+      ]
+    },
+    {
+      "name": "GDL_FS_Logistique_RO",
+      "dn": "CN=GDL_FS_Logistique_RO,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Partage Services\\Logistique : lecture seule",
+      "membres": [
+        "GG_Finance",
+        "GG_Commercial"
+      ]
+    },
+    {
+      "name": "GDL_RDP_Postes",
+      "dn": "CN=GDL_RDP_Postes,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Bureau à distance sur les postes (télétravail via Guacamole)",
+      "membres": [
+        "GG_IT_Helpdesk",
+        "GG_IT_Admins_Serveurs",
+        "GG_Tous_Employes"
+      ]
+    },
+    {
+      "name": "GDL_ADM_Postes",
+      "dn": "CN=GDL_ADM_Postes,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Administrateur local des postes de travail",
+      "membres": [
+        "GG_IT_Helpdesk",
+        "GG_IT_Admins_Serveurs"
+      ]
+    },
+    {
+      "name": "GDL_ADM_Serveurs",
+      "dn": "CN=GDL_ADM_Serveurs,OU=Ressources,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "DomainLocal",
+      "category": "Security",
+      "description": "Administrateur local des serveurs membres",
+      "membres": [
+        "GG_IT_Admins_Serveurs"
+      ]
+    },
+    {
+      "name": "GG_Commercial",
+      "dn": "CN=GG_Commercial,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Membres du service Commercial",
+      "membres": [
+        "afaure",
+        "scohen",
+        "hlambert",
+        "cmercier",
+        "nfournier"
+      ]
+    },
+    {
+      "name": "DL_Commercial",
+      "dn": "CN=DL_Commercial,OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Universal",
+      "category": "Distribution",
+      "description": "Liste commercial@epitacorp.fr",
+      "membres": [
+        "afaure",
+        "scohen",
+        "hlambert",
+        "cmercier",
+        "nfournier"
+      ]
+    },
+    {
+      "name": "GG_Direction",
+      "dn": "CN=GG_Direction,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Membres du service Direction",
+      "membres": [
+        "edubois",
+        "crousseau",
+        "imoreau",
+        "mlefevre"
+      ]
+    },
+    {
+      "name": "DL_Direction",
+      "dn": "CN=DL_Direction,OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Universal",
+      "category": "Distribution",
+      "description": "Liste direction@epitacorp.fr",
+      "membres": [
+        "edubois",
+        "crousseau",
+        "imoreau",
+        "mlefevre"
+      ]
+    },
+    {
+      "name": "GG_Finance",
+      "dn": "CN=GG_Finance,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Membres du service Finance",
+      "membres": [
+        "lsimon",
+        "khaddad",
+        "elaurent",
+        "tgirard"
+      ]
+    },
+    {
+      "name": "DL_Finance",
+      "dn": "CN=DL_Finance,OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Universal",
+      "category": "Distribution",
+      "description": "Liste compta@epitacorp.fr",
+      "membres": [
+        "lsimon",
+        "khaddad",
+        "elaurent",
+        "tgirard"
+      ]
+    },
+    {
+      "name": "GG_Informatique",
+      "dn": "CN=GG_Informatique,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Membres du service Informatique",
+      "membres": [
+        "atiene",
+        "choyaux",
+        "lkoman",
+        "mlopez",
+        "rperrin",
+        "iroux",
+        "lblanc",
+        "ymansouri",
+        "knguyen",
+        "bmartin"
+      ]
+    },
+    {
+      "name": "DL_Informatique",
+      "dn": "CN=DL_Informatique,OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Universal",
+      "category": "Distribution",
+      "description": "Liste support@epitacorp.fr",
+      "membres": [
+        "atiene",
+        "choyaux",
+        "lkoman",
+        "mlopez",
+        "rperrin",
+        "iroux",
+        "lblanc",
+        "ymansouri",
+        "knguyen",
+        "bmartin"
+      ]
+    },
+    {
+      "name": "GG_Logistique",
+      "dn": "CN=GG_Logistique,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Membres du service Logistique",
+      "membres": [
+        "clemoine",
+        "dmorel",
+        "mfontaine",
+        "pgauthier"
+      ]
+    },
+    {
+      "name": "DL_Logistique",
+      "dn": "CN=DL_Logistique,OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Universal",
+      "category": "Distribution",
+      "description": "Liste logistique@epitacorp.fr",
+      "membres": [
+        "clemoine",
+        "dmorel",
+        "mfontaine",
+        "pgauthier"
+      ]
+    },
+    {
+      "name": "GG_Marketing",
+      "dn": "CN=GG_Marketing,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Membres du service Marketing",
+      "membres": [
+        "phenry",
+        "lrobin",
+        "mchevalier",
+        "jgarnier"
+      ]
+    },
+    {
+      "name": "DL_Marketing",
+      "dn": "CN=DL_Marketing,OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Universal",
+      "category": "Distribution",
+      "description": "Liste marketing@epitacorp.fr",
+      "membres": [
+        "phenry",
+        "lrobin",
+        "mchevalier",
+        "jgarnier"
+      ]
+    },
+    {
+      "name": "GG_RH",
+      "dn": "CN=GG_RH,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Membres du service RH",
+      "membres": [
+        "nbenali",
+        "spetit",
+        "jbernard",
+        "adupont"
+      ]
+    },
+    {
+      "name": "DL_RH",
+      "dn": "CN=DL_RH,OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Universal",
+      "category": "Distribution",
+      "description": "Liste rh@epitacorp.fr",
+      "membres": [
+        "nbenali",
+        "spetit",
+        "jbernard",
+        "adupont"
+      ]
+    },
+    {
+      "name": "GG_Managers",
+      "dn": "CN=GG_Managers,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Responsables de service (valident congés, achats)",
+      "membres": [
+        "pgauthier",
+        "bmartin",
+        "jgarnier",
+        "hlambert",
+        "nfournier",
+        "tgirard",
+        "adupont",
+        "imoreau",
+        "mlefevre"
+      ]
+    },
+    {
+      "name": "DL_Managers",
+      "dn": "CN=DL_Managers,OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Universal",
+      "category": "Distribution",
+      "description": "Liste managers@epitacorp.fr",
+      "membres": [
+        "pgauthier",
+        "bmartin",
+        "jgarnier",
+        "hlambert",
+        "nfournier",
+        "tgirard",
+        "adupont",
+        "imoreau",
+        "mlefevre"
+      ]
+    },
+    {
+      "name": "GG_Stagiaires",
+      "dn": "CN=GG_Stagiaires,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Stagiaires et alternants (comptes à date d'expiration)",
+      "membres": [
+        "mlopez"
+      ]
+    },
+    {
+      "name": "DL_Tous",
+      "dn": "CN=DL_Tous,OU=Distribution,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Universal",
+      "category": "Distribution",
+      "description": "Liste tous@epitacorp.fr",
+      "membres": [
+        "atiene",
+        "choyaux",
+        "lkoman",
+        "clemoine",
+        "dmorel",
+        "mfontaine",
+        "pgauthier",
+        "mlopez",
+        "rperrin",
+        "iroux",
+        "lblanc",
+        "ymansouri",
+        "knguyen",
+        "bmartin",
+        "phenry",
+        "lrobin",
+        "mchevalier",
+        "jgarnier",
+        "afaure",
+        "scohen",
+        "hlambert",
+        "cmercier",
+        "nfournier",
+        "lsimon",
+        "khaddad",
+        "elaurent",
+        "tgirard",
+        "nbenali",
+        "spetit",
+        "jbernard",
+        "adupont",
+        "edubois",
+        "crousseau",
+        "imoreau",
+        "mlefevre"
+      ]
+    },
+    {
+      "name": "APP_GUAC_Teletravail",
+      "dn": "CN=APP_GUAC_Teletravail,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Guacamole : accès à distance aux postes utilisateurs",
+      "membres": [
+        "atiene",
+        "choyaux",
+        "lkoman",
+        "adm-lblanc",
+        "clemoine",
+        "dmorel",
+        "mfontaine",
+        "pgauthier",
+        "mlopez",
+        "rperrin",
+        "iroux",
+        "lblanc",
+        "ymansouri",
+        "knguyen",
+        "bmartin",
+        "phenry",
+        "lrobin",
+        "mchevalier",
+        "jgarnier",
+        "afaure",
+        "scohen",
+        "hlambert",
+        "cmercier",
+        "nfournier",
+        "lsimon",
+        "khaddad",
+        "elaurent",
+        "tgirard",
+        "nbenali",
+        "spetit",
+        "jbernard",
+        "adupont",
+        "edubois",
+        "crousseau",
+        "imoreau",
+        "mlefevre"
+      ]
+    },
+    {
+      "name": "APP_ERP_Utilisateurs",
+      "dn": "CN=APP_ERP_Utilisateurs,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Odoo (METIER-ERP-01) : utilisateurs",
+      "membres": [
+        "atiene",
+        "choyaux",
+        "lkoman",
+        "clemoine",
+        "dmorel",
+        "mfontaine",
+        "pgauthier",
+        "afaure",
+        "scohen",
+        "hlambert",
+        "cmercier",
+        "nfournier",
+        "lsimon",
+        "khaddad",
+        "elaurent",
+        "tgirard",
+        "edubois",
+        "crousseau",
+        "imoreau",
+        "mlefevre"
+      ]
+    },
+    {
+      "name": "APP_Intranet_Editeurs",
+      "dn": "CN=APP_Intranet_Editeurs,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Intranet : publication de contenus",
+      "membres": [
+        "phenry",
+        "lrobin",
+        "mchevalier",
+        "jgarnier",
+        "nbenali",
+        "spetit",
+        "jbernard",
+        "adupont"
+      ]
+    },
+    {
+      "name": "APP_Monitoring_Lecteurs",
+      "dn": "CN=APP_Monitoring_Lecteurs,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Zabbix/Grafana (CORE-MON-01) : consultation",
+      "membres": [
+        "atiene",
+        "choyaux",
+        "lkoman",
+        "mlopez",
+        "rperrin",
+        "iroux",
+        "lblanc",
+        "ymansouri",
+        "knguyen",
+        "bmartin"
+      ]
+    },
+    {
+      "name": "GG_IT_Dev",
+      "dn": "CN=GG_IT_Dev,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Développeurs applications métier / ERP",
+      "membres": [
+        "mlopez",
+        "rperrin",
+        "iroux"
+      ]
+    },
+    {
+      "name": "APP_ERP_Admins",
+      "dn": "CN=APP_ERP_Admins,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Odoo : administrateurs fonctionnels",
+      "membres": [
+        "rperrin",
+        "iroux"
+      ]
+    },
+    {
+      "name": "APP_SIEM_Analystes",
+      "dn": "CN=APP_SIEM_Analystes,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Wazuh (DATA-SIEM-01) : analystes sécurité",
+      "membres": [
+        "ymansouri",
+        "adm-ymansouri"
+      ]
+    },
+    {
+      "name": "GG_IT_Admins_Serveurs",
+      "dn": "CN=GG_IT_Admins_Serveurs,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Administrateurs systèmes (comptes adm-*)",
+      "membres": [
+        "adm-knguyen",
+        "adm-clement",
+        "adm-leonce",
+        "adm-abel"
+      ]
+    },
+    {
+      "name": "APP_GUAC_Admins",
+      "dn": "CN=APP_GUAC_Admins,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Guacamole : administrateurs de la plateforme bastion",
+      "membres": [
+        "adm-knguyen",
+        "adm-clement",
+        "adm-leonce",
+        "adm-abel"
+      ]
+    },
+    {
+      "name": "APP_GUAC_Serveurs",
+      "dn": "CN=APP_GUAC_Serveurs,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Guacamole : accès SSH/RDP aux serveurs",
+      "membres": [
+        "adm-knguyen",
+        "adm-clement",
+        "adm-leonce",
+        "adm-abel",
+        "adm-ymansouri"
+      ]
+    },
+    {
+      "name": "APP_Linux_Sudo",
+      "dn": "CN=APP_Linux_Sudo,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "sudo sur les machines Linux jointes (sssd)",
+      "membres": [
+        "adm-knguyen",
+        "adm-clement",
+        "adm-leonce",
+        "adm-abel"
+      ]
+    },
+    {
+      "name": "GG_IT_Securite",
+      "dn": "CN=GG_IT_Securite,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Équipe sécurité / SOC : lecture des journaux",
+      "membres": [
+        "adm-ymansouri"
+      ]
+    },
+    {
+      "name": "GG_IT_Helpdesk",
+      "dn": "CN=GG_IT_Helpdesk,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Support N1/N2 : reset mot de passe, déverrouillage, admin des postes",
+      "membres": [
+        "adm-lblanc"
+      ]
+    },
+    {
+      "name": "GG_Comptes_Service",
+      "dn": "CN=GG_Comptes_Service,OU=Globaux,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Tous les comptes svc-* (porte la PSO_Services)",
+      "membres": [
+        "svc-glpi",
+        "svc-openwebui",
+        "svc-keycloak",
+        "svc-guacamole",
+        "svc-mail-ldap",
+        "svc-backup",
+        "svc-monitoring",
+        "svc-erp-ldap"
+      ]
+    },
+    {
+      "name": "GG-LLM-Users",
+      "dn": "CN=GG-LLM-Users,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Utilisateurs autorises de l assistant IA (Open WebUI)",
+      "membres": [
+        "GG_Tous_Employes"
+      ]
+    },
+    {
+      "name": "GG-LLM-DataScientists",
+      "dn": "CN=GG-LLM-DataScientists,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Utilisateurs IA avances (modeles, prompts systeme)",
+      "membres": [
+        "GG_IT_Dev"
+      ]
+    },
+    {
+      "name": "GG-LLM-Admins",
+      "dn": "CN=GG-LLM-Admins,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "Administrateurs du service IA",
+      "membres": [
+        "GG_IT_Admins_Serveurs"
+      ]
+    },
+    {
+      "name": "APP_GLPI_Techniciens",
+      "dn": "CN=APP_GLPI_Techniciens,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "GLPI (METIER-GLPI-01) : profil Technicien - traitement des tickets et gestion du parc",
+      "membres": [
+        "atiene",
+        "choyaux",
+        "lkoman",
+        "lblanc",
+        "ymansouri",
+        "knguyen",
+        "bmartin"
+      ]
+    },
+    {
+      "name": "APP_GLPI_Admins",
+      "dn": "CN=APP_GLPI_Admins,OU=Applications,OU=Groupe,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "scope": "Global",
+      "category": "Security",
+      "description": "GLPI (METIER-GLPI-01) : profil Super-Admin - comptes d administration adm-*",
+      "membres": [
+        "adm-knguyen",
+        "adm-clement",
+        "adm-leonce",
+        "adm-abel"
+      ]
+    }
+  ],
+  "utilisateurs": [
+    {
+      "sam": "adm-ymansouri",
+      "upn": "adm-ymansouri@epitacorp.local",
+      "prenom": "Yasmine",
+      "nom": "Mansouri",
+      "affichage": "Yasmine Mansouri (admin)",
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Admin sécurité - Yasmine Mansouri (SOC)",
+      "ou": "OU=Comptes-Admin,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "adm-abel",
+      "upn": "adm-abel@epitacorp.local",
+      "prenom": "Abel",
+      "nom": null,
+      "affichage": "Abel  (admin)",
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Admin domaine - Abel  (DSI)",
+      "ou": "OU=Comptes-Admin,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "adm-leonce",
+      "upn": "adm-leonce@epitacorp.local",
+      "prenom": "Léonce",
+      "nom": null,
+      "affichage": "Léonce",
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": null,
+      "ou": "OU=Comptes-Admin,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "adm-clement",
+      "upn": "adm-clement@epitacorp.local",
+      "prenom": "Clement",
+      "nom": null,
+      "affichage": "Clement",
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": null,
+      "ou": "OU=Comptes-Admin,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "adm-knguyen",
+      "upn": "adm-knguyen@epitacorp.local",
+      "prenom": "Kevin",
+      "nom": "Nguyen",
+      "affichage": "Kevin Nguyen (admin)",
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Admin domaine - Kevin Nguyen (sysadmin)",
+      "ou": "OU=Comptes-Admin,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "mlefevre",
+      "upn": "marc.lefevre@epitacorp.fr",
+      "prenom": "Marc",
+      "nom": "Lefèvre",
+      "affichage": "Marc Lefèvre",
+      "mail": "marc.lefevre@epitacorp.fr",
+      "titre": "Président-Directeur Général",
+      "service": "Direction",
+      "description": null,
+      "ou": "OU=Direction,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "imoreau",
+      "upn": "isabelle.moreau@epitacorp.fr",
+      "prenom": "Isabelle",
+      "nom": "Moreau",
+      "affichage": "Isabelle Moreau",
+      "mail": "isabelle.moreau@epitacorp.fr",
+      "titre": "Directrice Générale Déléguée",
+      "service": "Direction",
+      "description": null,
+      "ou": "OU=Direction,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "crousseau",
+      "upn": "claire.rousseau@epitacorp.fr",
+      "prenom": "Claire",
+      "nom": "Rousseau",
+      "affichage": "Claire Rousseau",
+      "mail": "claire.rousseau@epitacorp.fr",
+      "titre": "Assistante de direction",
+      "service": "Direction",
+      "description": null,
+      "ou": "OU=Direction,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "edubois",
+      "upn": "elise.dubois@epitacorp.fr",
+      "prenom": "Élise",
+      "nom": "Dubois",
+      "affichage": "Élise Dubois",
+      "mail": "elise.dubois@epitacorp.fr",
+      "titre": "Juriste d'entreprise",
+      "service": "Direction",
+      "description": null,
+      "ou": "OU=Direction,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "adupont",
+      "upn": "alice.dupont@epitacorp.fr",
+      "prenom": "Alice",
+      "nom": "Dupont",
+      "affichage": "Alice Dupont",
+      "mail": "alice.dupont@epitacorp.fr",
+      "titre": "Directrice des Ressources Humaines",
+      "service": "RH",
+      "description": null,
+      "ou": "OU=RH,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "jbernard",
+      "upn": "julien.bernard@epitacorp.fr",
+      "prenom": "Julien",
+      "nom": "Bernard",
+      "affichage": "Julien Bernard",
+      "mail": "julien.bernard@epitacorp.fr",
+      "titre": "Chargé de recrutement",
+      "service": "RH",
+      "description": null,
+      "ou": "OU=RH,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "spetit",
+      "upn": "sophie.petit@epitacorp.fr",
+      "prenom": "Sophie",
+      "nom": "Petit",
+      "affichage": "Sophie Petit",
+      "mail": "sophie.petit@epitacorp.fr",
+      "titre": "Gestionnaire paie",
+      "service": "RH",
+      "description": null,
+      "ou": "OU=RH,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "nbenali",
+      "upn": "nadia.benali@epitacorp.fr",
+      "prenom": "Nadia",
+      "nom": "Benali",
+      "affichage": "Nadia Benali",
+      "mail": "nadia.benali@epitacorp.fr",
+      "titre": "Chargée de formation",
+      "service": "RH",
+      "description": null,
+      "ou": "OU=RH,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "tgirard",
+      "upn": "thomas.girard@epitacorp.fr",
+      "prenom": "Thomas",
+      "nom": "Girard",
+      "affichage": "Thomas Girard",
+      "mail": "thomas.girard@epitacorp.fr",
+      "titre": "Directeur Administratif et Financier",
+      "service": "Finance",
+      "description": null,
+      "ou": "OU=Finance,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "elaurent",
+      "upn": "emilie.laurent@epitacorp.fr",
+      "prenom": "Émilie",
+      "nom": "Laurent",
+      "affichage": "Émilie Laurent",
+      "mail": "emilie.laurent@epitacorp.fr",
+      "titre": "Comptable générale",
+      "service": "Finance",
+      "description": null,
+      "ou": "OU=Finance,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "khaddad",
+      "upn": "karim.haddad@epitacorp.fr",
+      "prenom": "Karim",
+      "nom": "Haddad",
+      "affichage": "Karim Haddad",
+      "mail": "karim.haddad@epitacorp.fr",
+      "titre": "Contrôleur de gestion",
+      "service": "Finance",
+      "description": null,
+      "ou": "OU=Finance,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "lsimon",
+      "upn": "laura.simon@epitacorp.fr",
+      "prenom": "Laura",
+      "nom": "Simon",
+      "affichage": "Laura Simon",
+      "mail": "laura.simon@epitacorp.fr",
+      "titre": "Comptable fournisseurs",
+      "service": "Finance",
+      "description": null,
+      "ou": "OU=Finance,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "nfournier",
+      "upn": "nicolas.fournier@epitacorp.fr",
+      "prenom": "Nicolas",
+      "nom": "Fournier",
+      "affichage": "Nicolas Fournier",
+      "mail": "nicolas.fournier@epitacorp.fr",
+      "titre": "Directeur Commercial",
+      "service": "Commercial",
+      "description": null,
+      "ou": "OU=Commercial,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "cmercier",
+      "upn": "camille.mercier@epitacorp.fr",
+      "prenom": "Camille",
+      "nom": "Mercier",
+      "affichage": "Camille Mercier",
+      "mail": "camille.mercier@epitacorp.fr",
+      "titre": "Ingénieure commerciale",
+      "service": "Commercial",
+      "description": null,
+      "ou": "OU=Commercial,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "hlambert",
+      "upn": "hugo.lambert@epitacorp.fr",
+      "prenom": "Hugo",
+      "nom": "Lambert",
+      "affichage": "Hugo Lambert",
+      "mail": "hugo.lambert@epitacorp.fr",
+      "titre": "Responsable grands comptes",
+      "service": "Commercial",
+      "description": null,
+      "ou": "OU=Commercial,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "scohen",
+      "upn": "sarah.cohen@epitacorp.fr",
+      "prenom": "Sarah",
+      "nom": "Cohen",
+      "affichage": "Sarah Cohen",
+      "mail": "sarah.cohen@epitacorp.fr",
+      "titre": "Commerciale sédentaire",
+      "service": "Commercial",
+      "description": null,
+      "ou": "OU=Commercial,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "afaure",
+      "upn": "antoine.faure@epitacorp.fr",
+      "prenom": "Antoine",
+      "nom": "Faure",
+      "affichage": "Antoine Faure",
+      "mail": "antoine.faure@epitacorp.fr",
+      "titre": "Assistant administration des ventes",
+      "service": "Commercial",
+      "description": null,
+      "ou": "OU=Commercial,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "jgarnier",
+      "upn": "julie.garnier@epitacorp.fr",
+      "prenom": "Julie",
+      "nom": "Garnier",
+      "affichage": "Julie Garnier",
+      "mail": "julie.garnier@epitacorp.fr",
+      "titre": "Directrice Marketing et Communication",
+      "service": "Marketing",
+      "description": null,
+      "ou": "OU=Marketing,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "mchevalier",
+      "upn": "maxime.chevalier@epitacorp.fr",
+      "prenom": "Maxime",
+      "nom": "Chevalier",
+      "affichage": "Maxime Chevalier",
+      "mail": "maxime.chevalier@epitacorp.fr",
+      "titre": "Chef de produit",
+      "service": "Marketing",
+      "description": null,
+      "ou": "OU=Marketing,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "lrobin",
+      "upn": "lea.robin@epitacorp.fr",
+      "prenom": "Léa",
+      "nom": "Robin",
+      "affichage": "Léa Robin",
+      "mail": "lea.robin@epitacorp.fr",
+      "titre": "Community manager",
+      "service": "Marketing",
+      "description": null,
+      "ou": "OU=Marketing,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "phenry",
+      "upn": "paul.henry@epitacorp.fr",
+      "prenom": "Paul",
+      "nom": "Henry",
+      "affichage": "Paul Henry",
+      "mail": "paul.henry@epitacorp.fr",
+      "titre": "Graphiste",
+      "service": "Marketing",
+      "description": null,
+      "ou": "OU=Marketing,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "bmartin",
+      "upn": "bob.martin@epitacorp.fr",
+      "prenom": "Bob",
+      "nom": "Martin",
+      "affichage": "Bob Martin",
+      "mail": "bob.martin@epitacorp.fr",
+      "titre": "Directeur des Systèmes d'Information",
+      "service": "Informatique",
+      "description": null,
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "knguyen",
+      "upn": "kevin.nguyen@epitacorp.fr",
+      "prenom": "Kevin",
+      "nom": "Nguyen",
+      "affichage": "Kevin Nguyen",
+      "mail": "kevin.nguyen@epitacorp.fr",
+      "titre": "Administrateur systèmes et réseaux",
+      "service": "Informatique",
+      "description": null,
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "ymansouri",
+      "upn": "yasmine.mansouri@epitacorp.fr",
+      "prenom": "Yasmine",
+      "nom": "Mansouri",
+      "affichage": "Yasmine Mansouri",
+      "mail": "yasmine.mansouri@epitacorp.fr",
+      "titre": "Ingénieure sécurité (SOC)",
+      "service": "Informatique",
+      "description": null,
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "lblanc",
+      "upn": "lucas.blanc@epitacorp.fr",
+      "prenom": "Lucas",
+      "nom": "Blanc",
+      "affichage": "Lucas Blanc",
+      "mail": "lucas.blanc@epitacorp.fr",
+      "titre": "Technicien support N1/N2",
+      "service": "Informatique",
+      "description": null,
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "iroux",
+      "upn": "ines.roux@epitacorp.fr",
+      "prenom": "Inès",
+      "nom": "Roux",
+      "affichage": "Inès Roux",
+      "mail": "ines.roux@epitacorp.fr",
+      "titre": "Développeuse applications métier",
+      "service": "Informatique",
+      "description": null,
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "rperrin",
+      "upn": "romain.perrin@epitacorp.fr",
+      "prenom": "Romain",
+      "nom": "Perrin",
+      "affichage": "Romain Perrin",
+      "mail": "romain.perrin@epitacorp.fr",
+      "titre": "Développeur ERP",
+      "service": "Informatique",
+      "description": null,
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "mlopez",
+      "upn": "mathis.lopez@epitacorp.fr",
+      "prenom": "Mathis",
+      "nom": "Lopez",
+      "affichage": "Mathis Lopez",
+      "mail": "mathis.lopez@epitacorp.fr",
+      "titre": "Stagiaire développeur",
+      "service": "Informatique",
+      "description": null,
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "pgauthier",
+      "upn": "pierre.gauthier@epitacorp.fr",
+      "prenom": "Pierre",
+      "nom": "Gauthier",
+      "affichage": "Pierre Gauthier",
+      "mail": "pierre.gauthier@epitacorp.fr",
+      "titre": "Responsable logistique",
+      "service": "Logistique",
+      "description": null,
+      "ou": "OU=Logistique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "mfontaine",
+      "upn": "manon.fontaine@epitacorp.fr",
+      "prenom": "Manon",
+      "nom": "Fontaine",
+      "affichage": "Manon Fontaine",
+      "mail": "manon.fontaine@epitacorp.fr",
+      "titre": "Gestionnaire des stocks",
+      "service": "Logistique",
+      "description": null,
+      "ou": "OU=Logistique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "dmorel",
+      "upn": "david.morel@epitacorp.fr",
+      "prenom": "David",
+      "nom": "Morel",
+      "affichage": "David Morel",
+      "mail": "david.morel@epitacorp.fr",
+      "titre": "Magasinier cariste",
+      "service": "Logistique",
+      "description": null,
+      "ou": "OU=Logistique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "clemoine",
+      "upn": "chloe.lemoine@epitacorp.fr",
+      "prenom": "Chloé",
+      "nom": "Lemoine",
+      "affichage": "Chloé Lemoine",
+      "mail": "chloe.lemoine@epitacorp.fr",
+      "titre": "Approvisionneuse",
+      "service": "Logistique",
+      "description": null,
+      "ou": "OU=Logistique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "omarchand",
+      "upn": "olivier.marchand@epitacorp.fr",
+      "prenom": "Olivier",
+      "nom": "Marchand",
+      "affichage": "Olivier Marchand",
+      "mail": "olivier.marchand@epitacorp.fr",
+      "titre": "Ancien commercial (parti le 30/09/2026)",
+      "service": "Commercial",
+      "description": "Départ le 30/09/2026 - suppression prévue le 31/12/2026",
+      "ou": "OU=Desactives,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": false,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "svc-erp-ldap",
+      "upn": "svc-erp-ldap@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": null,
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Bind LDAP lecture - Odoo (METIER-ERP-01 10.0.30.13, à venir)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "svc-monitoring",
+      "upn": "svc-monitoring@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": null,
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Compte de lecture LDAP pour Zabbix (CORE-MON-01)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "svc-backup",
+      "upn": "svc-backup@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": null,
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Sauvegardes (DATA-NAS-01)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "adm-lblanc",
+      "upn": "adm-lblanc@epitacorp.local",
+      "prenom": "Lucas",
+      "nom": "Blanc",
+      "affichage": "Lucas Blanc (admin)",
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Admin support - Lucas Blanc (helpdesk)",
+      "ou": "OU=Comptes-Admin,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "svc-mail-ldap",
+      "upn": "svc-mail-ldap@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": null,
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Bind LDAP lecture - Postfix/Dovecot (METIER-MAIL-01 10.0.30.10)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "svc-guacamole",
+      "upn": "svc-guacamole@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": null,
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Bind LDAP lecture - Guacamole (DMZ-BASTION-01 10.0.10.11)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "svc-keycloak",
+      "upn": "svc-keycloak@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": "svc-keycloak",
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Compte de lecture LDAP pour Keycloak (CORE-IAM-01)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "svc-openwebui",
+      "upn": "svc-openwebui@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": "svc-openwebui",
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Compte de lecture LDAP pour Open WebUI (IA-UI-01)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "lkoman",
+      "upn": "lkoman@epitacorp.local",
+      "prenom": "Léonce",
+      "nom": "Koman",
+      "affichage": "Léonce Koman",
+      "mail": "leonce.koman@epitacorp.fr",
+      "titre": "Administrateur systèmes et réseaux (équipe projet EpitaCorp)",
+      "service": "Informatique",
+      "description": "Compte utilisateur (usage quotidien) - créé par Claude le 09/12/2026 pour Léonce ; compte admin séparé : adm-leonce",
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "choyaux",
+      "upn": "choyaux@epitacorp.local",
+      "prenom": "Clément",
+      "nom": "Hoyaux",
+      "affichage": "Clément Hoyaux",
+      "mail": "clement.hoyaux@epitacorp.fr",
+      "titre": "Administrateur systèmes et réseaux (équipe projet EpitaCorp)",
+      "service": "Informatique",
+      "description": "Compte utilisateur (usage quotidien) - créé par Claude le 09/12/2026 pour Clément ; compte admin séparé : adm-clement",
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "atiene",
+      "upn": "atiene@epitacorp.local",
+      "prenom": "Abel",
+      "nom": "Tiene",
+      "affichage": "Abel Tiene",
+      "mail": "abel.tiene@epitacorp.fr",
+      "titre": "Administrateur systèmes et réseaux (équipe projet EpitaCorp)",
+      "service": "Informatique",
+      "description": "Compte utilisateur (usage quotidien) - créé par Claude le 09/12/2026 pour Abel ; compte admin séparé : adm-abel",
+      "ou": "OU=Informatique,OU=Utilisateurs,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": false
+    },
+    {
+      "sam": "svc-glpi",
+      "upn": "svc-glpi@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": null,
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Compte de lecture LDAP pour GLPI (METIER-GLPI-01)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "svc-wazuh",
+      "upn": "svc-wazuh@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": null,
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Compte de lecture LDAP pour Wazuh (DATA-SIEM-01)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "svc-pbs",
+      "upn": "svc-pbs@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": null,
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Compte de lecture LDAP pour Proxmox Backup Server (DATA-PBS-01)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    },
+    {
+      "sam": "svc-nas-join",
+      "upn": "svc-nas-join@epitacorp.local",
+      "prenom": null,
+      "nom": null,
+      "affichage": null,
+      "mail": null,
+      "titre": null,
+      "service": null,
+      "description": "Jonction du NAS DATA-NAS-01 au domaine uniquement (cree par Claude 09/12/2026)",
+      "ou": "OU=Comptes-Service,OU=EpitaCorp,DC=epitacorp,DC=local",
+      "actif": true,
+      "mdp_n_expire_jamais": true
+    }
+  ],
+  "dns_a": [
+    {
+      "nom": "apt",
+      "ip": "10.0.20.13"
+    },
+    {
+      "nom": "chat",
+      "ip": "10.0.30.14"
+    },
+    {
+      "nom": "core-ad-01",
+      "ip": "10.0.20.10"
+    },
+    {
+      "nom": "core-ad-02",
+      "ip": "10.0.20.16"
+    },
+    {
+      "nom": "core-admin-01",
+      "ip": "10.0.20.14"
+    },
+    {
+      "nom": "core-iam-01",
+      "ip": "10.0.20.15"
+    },
+    {
+      "nom": "core-mon-01",
+      "ip": "10.0.20.13"
+    },
+    {
+      "nom": "core-pki-01",
+      "ip": "10.0.20.12"
+    },
+    {
+      "nom": "data-nas-01",
+      "ip": "10.0.40.11"
+    },
+    {
+      "nom": "data-pbs-01",
+      "ip": "10.0.40.13"
+    },
+    {
+      "nom": "data-sgbd-01",
+      "ip": "10.0.40.10"
+    },
+    {
+      "nom": "data-siem-01",
+      "ip": "10.0.40.12"
+    },
+    {
+      "nom": "DESKTOP-DFBLTNA",
+      "ip": "10.0.20.14"
+    },
+    {
+      "nom": "dmz-bastion-01",
+      "ip": "10.0.10.11"
+    },
+    {
+      "nom": "dmz-proxy-01",
+      "ip": "10.0.10.10"
+    },
+    {
+      "nom": "erp",
+      "ip": "10.0.10.10"
+    },
+    {
+      "nom": "fichiers",
+      "ip": "10.0.30.11"
+    },
+    {
+      "nom": "glpi",
+      "ip": "10.0.30.15"
+    },
+    {
+      "nom": "gw-opnsense-01",
+      "ip": "10.0.99.1"
+    },
+    {
+      "nom": "ia",
+      "ip": "10.0.30.20"
+    },
+    {
+      "nom": "ia-ollama-01",
+      "ip": "10.0.35.10"
+    },
+    {
+      "nom": "ia-ui-01",
+      "ip": "10.0.30.20"
+    },
+    {
+      "nom": "intranet",
+      "ip": "10.0.30.12"
+    },
+    {
+      "nom": "matrix",
+      "ip": "10.0.30.14"
+    },
+    {
+      "nom": "metier-erp-01",
+      "ip": "10.0.30.13"
+    },
+    {
+      "nom": "metier-glpi-01",
+      "ip": "10.0.30.15"
+    },
+    {
+      "nom": "metier-mail-01",
+      "ip": "10.0.30.10"
+    },
+    {
+      "nom": "metier-smb-01",
+      "ip": "10.0.30.11"
+    },
+    {
+      "nom": "metier-vault-01",
+      "ip": "10.0.30.16"
+    },
+    {
+      "nom": "metier-web-01",
+      "ip": "10.0.30.12"
+    },
+    {
+      "nom": "pare-feu",
+      "ip": "10.0.99.1"
+    },
+    {
+      "nom": "pbs",
+      "ip": "10.0.40.13"
+    },
+    {
+      "nom": "pve",
+      "ip": "10.0.99.2"
+    },
+    {
+      "nom": "sgbd",
+      "ip": "10.0.40.10"
+    },
+    {
+      "nom": "sso",
+      "ip": "10.0.10.10"
+    },
+    {
+      "nom": "status",
+      "ip": "10.0.20.13"
+    },
+    {
+      "nom": "users-lnx-01",
+      "ip": "10.0.50.11"
+    },
+    {
+      "nom": "USERS-WIN-01",
+      "ip": "10.0.50.10"
+    },
+    {
+      "nom": "vault",
+      "ip": "10.0.30.16"
+    },
+    {
+      "nom": "webmail",
+      "ip": "10.0.30.10"
+    }
+  ],
+  "gpo": [
+    {
+      "nom": "EPC - C - Banniere legale",
+      "id": "0c607bbd-27c3-4491-a114-bd44467f401d",
+      "liens": [
+        "epitacorp.local"
+      ]
+    },
+    {
+      "nom": "EPC - C - Securite serveurs",
+      "id": "2d8d2b04-c6d0-48c8-b8e0-18cf37b68ef7",
+      "liens": [
+        "epitacorp.local/EpitaCorp/Ordinateurs/Serveurs"
+      ]
+    },
+    {
+      "nom": "EPC - C - LAPS",
+      "id": "30de5fce-2bb9-4e39-b12c-7ee4bfc11550",
+      "liens": [
+        "epitacorp.local/EpitaCorp/Ordinateurs"
+      ]
+    },
+    {
+      "nom": "Default Domain Policy",
+      "id": "31b2f340-016d-11d2-945f-00c04fb984f9",
+      "liens": [
+        "epitacorp.local"
+      ]
+    },
+    {
+      "nom": "EPC - C - Poste admin (PAW)",
+      "id": "389a3e84-c809-4ffd-9c41-17f27db9099c",
+      "liens": [
+        "epitacorp.local/EpitaCorp/Ordinateurs/Admin"
+      ]
+    },
+    {
+      "nom": "EPC - U - Restrictions hors DSI",
+      "id": "4a09e0d5-cf51-48d1-a5de-8bf8da4abb51",
+      "liens": [
+        "epitacorp.local/EpitaCorp/Utilisateurs"
+      ]
+    },
+    {
+      "nom": "EPC - C - Windows Update serveurs",
+      "id": "4dfc42ef-f5da-41e8-bc4f-f54027d9ef88",
+      "liens": [
+        "epitacorp.local/Domain Controllers",
+        "epitacorp.local/EpitaCorp/Ordinateurs/Serveurs"
+      ]
+    },
+    {
+      "nom": "EPC - C - Audit avance",
+      "id": "51b44d75-c4db-4e6d-8b98-bb61db489b5c",
+      "liens": [
+        "epitacorp.local/EpitaCorp/Ordinateurs/Postes",
+        "epitacorp.local/Domain Controllers",
+        "epitacorp.local/EpitaCorp/Ordinateurs/Serveurs",
+        "epitacorp.local/EpitaCorp/Ordinateurs/Admin"
+      ]
+    },
+    {
+      "nom": "Default Domain Controllers Policy",
+      "id": "6ac1786c-016f-11d2-945f-00c04fb984f9",
+      "liens": [
+        "epitacorp.local/Domain Controllers"
+      ]
+    },
+    {
+      "nom": "EPC - U - Environnement utilisateur",
+      "id": "7f835de3-ec05-402a-ac6e-1759df6cbc77",
+      "liens": [
+        "epitacorp.local/EpitaCorp/Utilisateurs"
+      ]
+    },
+    {
+      "nom": "EPC - C - Windows Update postes",
+      "id": "c168160e-191b-45e1-8ff0-b4a391d4875c",
+      "liens": [
+        "epitacorp.local/EpitaCorp/Ordinateurs/Postes",
+        "epitacorp.local/EpitaCorp/Ordinateurs/Admin"
+      ]
+    },
+    {
+      "nom": "EPC - C - Securite postes",
+      "id": "e274f645-656f-4619-80f5-2749e9ae175e",
+      "liens": [
+        "epitacorp.local/EpitaCorp/Ordinateurs/Postes",
+        "epitacorp.local/EpitaCorp/Ordinateurs/Admin"
+      ]
+    },
+    {
+      "nom": "EPC - U - Lecteurs reseau",
+      "id": "e86485ed-e5bb-4941-96fd-0bf11ce07b0c",
+      "liens": [
+        "epitacorp.local/EpitaCorp/Utilisateurs"
+      ]
+    }
+  ]
+}

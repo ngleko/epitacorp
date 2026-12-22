@@ -1,0 +1,72 @@
+---
+# GÉNÉRÉ par iac/tools/generer_host_vars.py — fichiers de configuration relevés sur la VM.
+# secret: true = modèle Jinja ({{ vault_* }}) rendu avec le coffre (epitacorp-secrets).
+fichiers_config:
+  - { path: "/etc/apt/apt.conf.d/01proxy-epitacorp", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/ubuntu.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/wazuh.list", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/zabbix-tools.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/zabbix.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/cloud/templates/hosts.debian.tmpl", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/10-auth.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/10-director.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/10-logging.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/10-mail.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/10-master.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/10-ssl.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/10-tcpwrapper.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/15-lda.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/15-mailboxes.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/20-imap.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/20-lmtp.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/90-acl.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/90-plugin.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/90-quota.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/99-epitacorp.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-checkpassword.conf.ext", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-deny.conf.ext", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-dict.conf.ext", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-ldap.conf.ext", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-ldap.conf.ext.ucf-dist", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-master.conf.ext", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-passwdfile.conf.ext", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-sql.conf.ext", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-static.conf.ext", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/conf.d/auth-system.conf.ext", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/dovecot/dovecot-ldap.conf.ext", owner: root, group: dovecot, mode: "0600", secret: true }
+  - { path: "/etc/dovecot/dovecot.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/agent.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/basic-authentication-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/conf.d/00-install.cfg", owner: root, group: root, mode: "0600", secret: true }
+  - { path: "/etc/glpi-agent/inventory-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/proxy-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/proxy2-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/server-test-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/ssl-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/hosts", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/netplan/01-network-manager-all.yaml", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/netplan/50-cloud-init.yaml", owner: root, group: root, mode: "0600" }
+  - { path: "/etc/netplan/90-NM-e2cd89b9-c9ef-4fd1-b724-5429d7787c0b.yaml", owner: root, group: root, mode: "0600" }
+  - { path: "/etc/nginx/sites-available/default", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/nginx/sites-available/webmail", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/php/8.3/fpm/pool.d/www.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/postfix/ldap-lists.cf", owner: root, group: postfix, mode: "0640", secret: true }
+  - { path: "/etc/postfix/ldap-mailbox.cf", owner: root, group: postfix, mode: "0640", secret: true }
+  - { path: "/etc/postfix/main.cf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/postfix/master.cf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/roundcube/config.inc.php", owner: root, group: www-data, mode: "0640", secret: true }
+  - { path: "/etc/roundcube/epitacorp.inc.php", owner: root, group: www-data, mode: "0640", secret: true }
+  - { path: "/etc/ssh/sshd_config.d/10-epitacorp.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/ufw/user.rules", owner: root, group: root, mode: "0640" }
+  - { path: "/etc/ufw/user6.rules", owner: root, group: root, mode: "0640" }
+  - { path: "/etc/zabbix/zabbix_agent2.conf", owner: root, group: zabbix, mode: "0640" }
+  - { path: "/usr/local/share/ca-certificates/epitacorp-root-ca.crt", owner: root, group: root, mode: "0644" }
+  - { path: "/usr/local/share/ca-certificates/epitacorp-root.crt", owner: root, group: root, mode: "0644" }
+  - { path: "/var/lib/roundcube/plugins/epitacorp/epitacorp.css", owner: root, group: root, mode: "0644" }
+  - { path: "/var/lib/roundcube/plugins/epitacorp/epitacorp.php", owner: root, group: root, mode: "0644" }
+  - { path: "/var/lib/roundcube/plugins/epitacorp/fonts/ibm-plex-sans.woff2", owner: root, group: root, mode: "0644" }
+  - { path: "/var/lib/roundcube/plugins/epitacorp/fonts/space-grotesk.woff2", owner: root, group: root, mode: "0644" }
+  - { path: "/var/lib/roundcube/plugins/epitacorp/logo-negatif.svg", owner: root, group: root, mode: "0644" }
+  - { path: "/var/lib/roundcube/plugins/epitacorp/logo.svg", owner: root, group: root, mode: "0644" }
+  - { path: "/var/lib/roundcube/plugins/epitacorp/symbole.svg", owner: root, group: root, mode: "0644" }
+  - { path: "/var/ossec/etc/ossec.conf", owner: root, group: wazuh, mode: "0660" }

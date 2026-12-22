@@ -1,0 +1,5 @@
+# AD (LDAPS) first; MariaDB virtual users remain as fallback for legacy test accounts
+passdb {
+  driver = ldap
+  args = /etc/dovecot/dovecot-ldap.conf.ext
+}

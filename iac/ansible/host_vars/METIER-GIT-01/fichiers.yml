@@ -1,0 +1,33 @@
+---
+# GÉNÉRÉ par iac/tools/generer_host_vars.py — fichiers de configuration relevés sur la VM.
+# secret: true = modèle Jinja ({{ vault_* }}) rendu avec le coffre (epitacorp-secrets).
+fichiers_config:
+  - { path: "/etc/apt/sources.list.d/gitlab_gitlab-ce.list", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/ubuntu.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/wazuh.list", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/zabbix-tools.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/apt/sources.list.d/zabbix.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/chrony/sources.d/README", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/chrony/sources.d/epitacorp.sources", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/cloud/templates/hosts.debian.tmpl", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/fail2ban/jail.d/defaults-debian.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/fail2ban/jail.d/sshd.local", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/gitlab/gitlab.rb", owner: root, group: root, mode: "0600", secret: true }
+  - { path: "/etc/glpi-agent/agent.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/basic-authentication-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/conf.d/00-install.cfg", owner: root, group: root, mode: "0600", secret: true }
+  - { path: "/etc/glpi-agent/inventory-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/proxy-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/proxy2-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/server-test-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/glpi-agent/ssl-server-plugin.cfg", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/hosts", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/netplan/50-cloud-init.yaml", owner: root, group: root, mode: "0600" }
+  - { path: "/etc/ssh/sshd_config.d/50-cloud-init.conf", owner: root, group: root, mode: "0600" }
+  - { path: "/etc/ssh/sshd_config.d/60-cloudimg-settings.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/ssh/sshd_config.d/99-hardening.conf", owner: root, group: root, mode: "0644" }
+  - { path: "/etc/ufw/user.rules", owner: root, group: root, mode: "0640" }
+  - { path: "/etc/ufw/user6.rules", owner: root, group: root, mode: "0640" }
+  - { path: "/etc/zabbix/zabbix_agent2.conf", owner: root, group: zabbix, mode: "0640" }
+  - { path: "/usr/local/share/ca-certificates/epitacorp-root-ca.crt", owner: root, group: root, mode: "0644" }
+  - { path: "/var/ossec/etc/ossec.conf", owner: root, group: wazuh, mode: "0660" }

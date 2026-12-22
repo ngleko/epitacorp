@@ -1,0 +1,40 @@
+---
+# EpitaCorp 2 — configuration de tous les serveurs Linux, depuis DMZ-BASTION-01.
+# Vérifier sans rien modifier :  ansible-playbook playbooks/site.yml --check --diff
+# Appliquer :                    ansible-playbook playbooks/site.yml [--limit NOM-VM]
+- name: Serveurs Linux EpitaCorp
+  hosts: linux
+  become: true
+  roles:
+    - socle
+  tasks:
+    - name: Services applicatifs
+      ansible.builtin.include_role:
+        name: service
+      vars:
+        nom_service: "{{ item }}"
+      loop: "{{ services }}"
+
+    - name: Fichiers de configuration à l'identique
+      ansible.builtin.include_role:
+        name: fichiers_hote
+
+    # Rattrapage : si un passage précédent a échoué après la copie des fichiers, leurs actions
+    # (rechargements) n'ont pas été relancées. nginx est donc vérifié et rechargé à chaque passage.
+    - name: nginx vérifié puis rechargé (rattrapage d'un passage interrompu)
+      ansible.builtin.shell: nginx -t -q && systemctl reload nginx
+      changed_when: false
+      when: "'nginx' in services and not ansible_check_mode"
+
+    - name: Agents de supervision démarrés (configuration réelle en place)
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop: "{{ agents_socle }}"
+      when: not ansible_check_mode
+
+    - name: Projets Docker
+      ansible.builtin.include_role:
+        name: docker_compose
+      when: not ansible_check_mode
